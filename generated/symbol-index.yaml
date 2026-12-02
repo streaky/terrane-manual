@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 9f1240be69560597f650970db973318aa7215a9f2fce7296ce7df812c58b745c
+  input-sha256: 4cf91a21f92fb99f05ee5da9b861653a8c14777023491a4807e076eadc65bfbe
 format: 1
 generated: true
 symbols:
@@ -2690,6 +2690,10 @@ symbols:
 - name: dependency
   record: std.logging
   section: dependency-bridge
+  declaration: dependency
+- name: dependency
+  record: tool.packages.rust-dependencies
+  section: resolution
   declaration: dependency
 - name: dependency-error
   record: app.error-boundaries
@@ -7338,6 +7342,10 @@ symbols:
 - name: owner
   record: book.identity-and-movement
   section: shared-references-and-ownership
+  declaration: owner
+- name: owner
+  record: tool.packages.rust-dependencies
+  section: resolution
   declaration: owner
 - name: owner/package
   record: manual.changelog.unreleased

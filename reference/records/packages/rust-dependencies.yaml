@@ -1378,8 +1378,22 @@ documentation:
             `.trn/dependencies/projection.json` holds the current projection, and
             `oracle.json` holds identity-scoped native proof batches. Cache fingerprints are
             stored inside those files; changed inputs regenerate and atomically replace
-            them. Supplemental owner documents use one stable
-            `owner-rustdoc/<crate-name>.json` record per distinct owner crate.
+            them. Under `.trn/dependencies/target/terrane-rustdoc-cache`, the `owner` and
+            `dependency` roles keep separate `<slot>/<crate>.json` records. A slot
+            identifies the Cargo package ID, crate and target, so two versions of the same
+            crate can coexist.
+
+            Each Rustdoc record validates the shared build inputs (including the manifest,
+            lock, Cargo configuration, environment and toolchain) and the package's resolved
+            dependency closure. A `registry+` or `sparse+` archive marked `.cargo-ok` is
+            identified by its resolved node and lock checksum. A closure containing only
+            such archives is independent of local source edits. Path, git, vendored and
+            path-override packages instead depend on their source-tree contents and the
+            aggregate local-source identity. This captures a build script or inclusion
+            directive reading another tracked local package, not arbitrary files outside
+            those trees. A successful local resolution prunes unused slots; exact and
+            published projection hits do not discard slots merely because those paths did
+            not need to read Rustdoc.
 
             Injecting exact recursive-owner and bound-owner edges deliberately rewrites only
             the generated Cargo manifest. `terrane-dependencies.lock` preserves the complete
