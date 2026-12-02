@@ -204,17 +204,17 @@ documentation:
                 one JSON request on stdin and returns one JSON response on stdout. Protocol
                 format is `1`. The request contains package identity and selected declaration
                 metadata. The response has `format`, `generated_sources`, and `diagnostics`;
-                each generated source supplies an `identity` and Terrane `source` text.
-                Generated identities are namespaced by consumer and must be safe, unique
-                relative identities. The compiler writes their source text beneath
-                `.trn/generated/<consumer>/<identity>.trn`, so diagnostics point to inspectable
-                files with stable identity-based names. Diagnostics carry a message and an
-                optional declaration span; selected source spans map to source or exported
-                origins, while a missing span reports against the package fallback without
-                losing the message. All returned diagnostics are retained. Consumer-reported
-                failures use `S2061`; process, malformed protocol, and invalid source/span
-                failures use `S2060`. Input, stdout, stderr, and declaration interfaces are
-                bounded to 16 MiB.
+                each generated source supplies an `identity` and either Terrane `source` text or
+                a reference to an output offered for reuse. Generated identities are namespaced
+                by consumer and must be safe, unique relative identities. The compiler writes
+                their source text beneath `.trn/generated/<consumer>/<identity>.trn`, so
+                diagnostics point to inspectable files with stable identity-based names.
+                Diagnostics carry a message and an optional declaration span; selected source
+                spans map to source or exported origins, while a missing span reports against
+                the package fallback without losing the message. All returned diagnostics are
+                retained. Consumer-reported failures use `S2061`; process, malformed protocol,
+                and invalid source/span failures use `S2060`. Input, stdout, stderr, and
+                declaration interfaces are bounded to 16 MiB.
             - type: markdown
               markdown: |-
                 A consumer may ignore the request and use only its own external inputs. If it
@@ -309,11 +309,26 @@ documentation:
                 executable is current but does not infer generator-specific input dependencies
                 or decide whether regeneration is needed. The request's `preparation` object
                 supplies `state_directory` and `tool_identity`, a content identity of the
-                executable. The consumer owns its freshness decision and optional persisted
-                state, accounting for its arguments, selected metadata, executable identity, and
-                all external inputs that affect generation. A fresh consumer still returns its
-                complete ordinary source response; returning no sources means removing its
-                outputs, not retaining them.
+                executable. The consumer decides whether its arguments, selected metadata, and
+                external inputs still match. A response always lists the complete current
+                inventory: omitting an identity retires that output, even on a warm build.
+            - type: markdown
+              markdown: |-
+                A compiler supporting per-output reuse supplies `preparation.reusable_sources`,
+                a map from identity to opaque consumer metadata. An empty map means no prior
+                output is available. To opt in, return `source` with a `cache_metadata` object
+                describing the inputs that matter to that output. On a later matching request,
+                return the offered `identity` with `reuse: true` instead of its source text. An
+                unoffered identity cannot be reused. When the capability is absent, return
+                ordinary source entries without cache metadata.
+            - type: markdown
+              markdown: |-
+                Terrane keeps a versioned `manifest.json` alongside the generated files. It
+                checks the tool identity and saved output before offering reuse; a missing or
+                damaged renderer must be supplied afresh. The manifest is compiler-owned:
+                consumers need not read generated files, store duplicate bodies, or know the
+                manifest layout. Editor preparation does not publish outputs or update the build
+                manifest.
             - type: markdown
               markdown: |-
                 The optional `source-cache` helper from `/core/build/consumer/cache` stores an
