@@ -139,10 +139,11 @@ documentation:
             - **Changed — generation freshness and editor preparation.** Consumers own
               generated-source freshness and are consulted on every preparation. A fresh
               consumer must still return its complete source inventory; returning no sources
-              removes its outputs. Semantic editor preparation executes consumers only with
-              explicit permission; in VS Code, trust the workspace to enable it. See
-              [[tool.build-time-tools#consumer-owned-freshness]] and
-              [[tool.build-time-tools#editor-preparation-and-trust]].
+              removes its outputs. Individual entries can now reference verified build
+              outputs instead of resending their source text. Semantic editor preparation
+              executes consumers only with explicit permission; in VS Code, trust the
+              workspace to enable it. See [[tool.build-time-tools#consumer-owned-freshness]]
+              and [[tool.build-time-tools#editor-preparation-and-trust]].
     # Compiler: 3319fa4b; subsequent reference validation fixes retain this syntax.
     - id: changes-2026-10-26
       title: "2026-10-26"

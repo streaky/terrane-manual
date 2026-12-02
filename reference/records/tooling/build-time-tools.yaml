@@ -325,10 +325,12 @@ documentation:
               markdown: |-
                 Terrane keeps a versioned `manifest.json` alongside the generated files. It
                 checks the tool identity and saved output before offering reuse; a missing or
-                damaged renderer must be supplied afresh. The manifest is compiler-owned:
-                consumers need not read generated files, store duplicate bodies, or know the
-                manifest layout. Editor preparation does not publish outputs or update the build
-                manifest.
+                damaged output must be supplied afresh. The manifest is compiler-owned:
+                consumers need not read generated files or store duplicate bodies. Editor
+                preparation may reuse verified outputs from the build inventory, but never
+                publishes to it or updates its manifest. When deciding freshness, account for
+                every input that affects the output, including selected declarations from
+                unsaved editor buffers, not just external files.
             - type: markdown
               markdown: |-
                 The optional `source-cache` helper from `/core/build/consumer/cache` stores an
