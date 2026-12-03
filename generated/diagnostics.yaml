@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 883ba695cfd9f4184de810e1bdd2067e5638e17d2c6a2a1bbdd6900bd7d1721a
+  input-sha256: 9530ace6caca9d69858ae8b004ed8f6791345cd58cbfb331d1323e1621d701bd
 format: 1
 generated: true
 diagnostics:
@@ -1001,20 +1001,20 @@ diagnostics:
   - package has no `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 497
+    line: 512
 - code: S2016
   messages:
   - package has more than one `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 516
+    line: 531
 - code: S2017
   messages:
   - Terrane library packages cannot declare a `main` function
   - cannot declare into compiler-owned namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 473
+    line: 488
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 920
   - path: crates/terrane-compiler/src/semantics/model.rs
@@ -1162,14 +1162,14 @@ diagnostics:
   - test function `{}` must be parameterless and return `none`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1057
+    line: 1076
 - code: S2052
   messages:
   - duplicate test identity `{}`
   - " },\n            if test_identity {\n                format!(\n                    "
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 923
+    line: 942
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 449
 - code: S2053
@@ -1210,7 +1210,7 @@ diagnostics:
   - 'in `{}`: {}'
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 585
+    line: 600
   - path: crates/terrane-compiler/src/consumer_tools.rs
     line: 459
   - path: crates/terrane-compiler/src/consumers.rs
@@ -1351,19 +1351,22 @@ diagnostics:
     line: 334
 - code: S9004
   messages:
+  - 'authored Rust module cannot be parsed: {error}'
   - 'generated Rust `{}` cannot be checked for canonical formatting: {error}'
   - generated Rust `{}` is not canonical
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1292
+    line: 130
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1320
+    line: 1315
+  - path: crates/terrane-compiler/src/compiler.rs
+    line: 1343
 - code: S9005
   messages:
   - this is an internal compiler defect; report the source program and compiler version
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 338
+    line: 353
 - code: T0001
   messages:
   - type parameter requires a name
