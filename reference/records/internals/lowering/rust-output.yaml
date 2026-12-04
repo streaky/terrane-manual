@@ -336,7 +336,9 @@ documentation:
             required parentheses follow Rust precedence. Canonical-format validation uses
             the same normalization and pinned formatting path. When validation detects a
             mismatch, it reports compiler defect `S9004` and does not repair or replace the
-            generated output.
+            generated output. Maintained Rust modules retain their authored text; validation
+            reports invalid module syntax as `S1133` at the authored location, not as a
+            compiler defect.
 
             Generated projects contain Cargo manifests, compiler and source metadata, and
             copied content-addressed support crates referenced by generated-project-relative

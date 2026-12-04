@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 9530ace6caca9d69858ae8b004ed8f6791345cd58cbfb331d1323e1621d701bd
+  input-sha256: c9085b71ce309d11c2519e22578dde4dd81e61488349ee2388ac4e61825fadaf
 format: 1
 generated: true
 diagnostics:
@@ -906,6 +906,12 @@ diagnostics:
   sources:
   - path: crates/terrane-compiler/src/parser/interpolated_string.rs
     line: 42
+- code: S1133
+  messages:
+  - 'authored Rust module cannot be parsed: {error}'
+  sources:
+  - path: crates/terrane-compiler/src/compiler.rs
+    line: 133
 - code: S2001
   messages: []
   sources:
@@ -1001,20 +1007,20 @@ diagnostics:
   - package has no `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 512
+    line: 579
 - code: S2016
   messages:
   - package has more than one `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 531
+    line: 598
 - code: S2017
   messages:
   - Terrane library packages cannot declare a `main` function
   - cannot declare into compiler-owned namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 488
+    line: 555
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 920
   - path: crates/terrane-compiler/src/semantics/model.rs
@@ -1162,14 +1168,14 @@ diagnostics:
   - test function `{}` must be parameterless and return `none`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1076
+    line: 1143
 - code: S2052
   messages:
   - duplicate test identity `{}`
   - " },\n            if test_identity {\n                format!(\n                    "
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 942
+    line: 1009
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 449
 - code: S2053
@@ -1210,7 +1216,7 @@ diagnostics:
   - 'in `{}`: {}'
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 600
+    line: 667
   - path: crates/terrane-compiler/src/consumer_tools.rs
     line: 459
   - path: crates/terrane-compiler/src/consumers.rs
@@ -1351,22 +1357,19 @@ diagnostics:
     line: 334
 - code: S9004
   messages:
-  - 'authored Rust module cannot be parsed: {error}'
   - 'generated Rust `{}` cannot be checked for canonical formatting: {error}'
   - generated Rust `{}` is not canonical
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 130
+    line: 1382
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1315
-  - path: crates/terrane-compiler/src/compiler.rs
-    line: 1343
+    line: 1410
 - code: S9005
   messages:
   - this is an internal compiler defect; report the source program and compiler version
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 353
+    line: 420
 - code: T0001
   messages:
   - type parameter requires a name
@@ -2278,7 +2281,7 @@ diagnostics:
     state
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 719
+    line: 713
 - code: T0074
   messages:
   - '`task-group` requires one child result type descriptor'
@@ -2336,9 +2339,9 @@ diagnostics:
   - task group cannot be copied, moved, borrowed, or returned; use its operations in the owning scope
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 821
+    line: 815
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 835
+    line: 829
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
     line: 31
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
@@ -2501,9 +2504,9 @@ diagnostics:
   - caller-supplied conversion callback must be synchronous
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 894
+    line: 888
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 908
+    line: 902
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 804
   - path: crates/terrane-compiler/src/semantics/expressions.rs

@@ -68,7 +68,7 @@ documentation:
             - flag: --lint-unused-functions
               effect: Emit `W4005` warnings for authored top-level functions with no resolved references.
             - flag: --require-canonical-rust
-              effect: Require generated Rust to match the bundled Rust formatter's canonical output; failure is an `S9004` error, not an advisory.
+              effect: Report `S9004` if generated Rust does not match the bundled formatter's canonical output, or `S1133` for a syntax error in an authored Rust module.
         - type: example
           id: optional-check-commands
           title: Check a source file
