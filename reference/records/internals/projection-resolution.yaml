@@ -166,7 +166,9 @@ documentation:
             published-artifact, and local-rustdoc paths, only full resolution applies local
             projection history and then publishes `terrane-dependencies.lock`, after
             resolving bound-owner dependencies and completing projection-cache work. The
-            transaction still holds the exclusive dependency workspace lock at publication.
+            exclusive dependency workspace lock serializes manifest writes, lock seeding,
+            Cargo execution, Rustdoc output, and cache writes for each package. Full
+            resolution holds that same lock through history and package-lock publication.
             Publishing the intermediate manifest-only graph would remove synthetic root
             dependency edges. Failures before this completion point must not replace an
             existing package lock or create an incomplete one. An unchanged complete graph
