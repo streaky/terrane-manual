@@ -150,9 +150,9 @@ documentation:
           markdown: |-
             `terrane-dependencies.lock` is the tracked Cargo-compatible lock for the
             complete resolved Rust graph, including recursive packages, exact versions,
-            sources, and checksums. Commit it with the application; the compiler seeds
-            subsequent resolution from it and regenerates it only through ordinary package
-            commands.
+            sources, and checksums. Commit it with the application. Both full and
+            demand-filtered resolution seed from it, but only full resolution can regenerate
+            it. Demand-filtered editor requests leave it untouched.
 
             Keep the lock as a regular file: changed publication replaces symlinks and prior
             file modes, so a read-only file can still be replaced when its directory permits
@@ -167,23 +167,23 @@ documentation:
             not change the projection contract; genuine metadata changes remain visible to
             replay validation.
 
-            The ignored `.trn/projection-cache.json` is disposable generated local
-            projection cache/history. It can retain removed-member and replay-mismatch
-            evidence while present; clearing it or using a fresh checkout regenerates
-            current projection state and loses historical removal context, not dependency
-            identity. Malformed JSON and unsupported cache formats are treated as misses and
-            replaced with current state. Filesystem access or publication errors remain
-            failures. A same-identity replay mismatch remains an error with the cache path:
-            investigate the drift before removing that disposable file to request fresh
-            projection. The ignored `.trn/terrane-projection.generated.trn` under the
-            package root is the current projection inventory and compiler-owned source
-            container. Ordinary commands deterministically refresh its required-first
-            report, application demand sites, and separately syntax-validated nominal source
-            units. Changed dependency version, feature set, target, rustdoc toolchain,
-            projection schema, generated private owner edge, or admitted/declined inventory
-            may change current projection output even when authored Terrane source is
-            unchanged. Never edit the dependency lock or generated inventory to manufacture
-            availability; regenerate them through the compiler.
+            The ignored `.trn/projection-cache.json` is disposable local projection history
+            that only full resolution updates. It can retain removed-member and
+            replay-mismatch evidence while present; clearing it or using a fresh checkout
+            loses historical removal context, not dependency identity. A full resolution
+            regenerates current history and treats malformed JSON and unsupported cache
+            formats as misses. Filesystem access or publication errors remain failures. A
+            same-identity replay mismatch is still an error and names the cache path:
+            investigate the drift before removing that file to request fresh projection. The
+            ignored `.trn/terrane-projection.generated.trn` under the package root is the
+            current projection inventory and compiler-owned source container. Ordinary
+            commands deterministically refresh its required-first report, application demand
+            sites, and separately syntax-validated nominal source units. Changed dependency
+            version, feature set, target, rustdoc toolchain, projection schema, generated
+            private owner edge, or admitted/declined inventory may change current projection
+            output even when authored Terrane source is unchanged. Never edit the dependency
+            lock or generated inventory to manufacture availability; regenerate them through
+            the compiler.
 
             The generated nominal-source inventory currently summarizes every fallible
             native member as `throws dependency-error`; that text does not identify its
@@ -1399,9 +1399,9 @@ documentation:
             the generated Cargo manifest. `terrane-dependencies.lock` preserves the complete
             pre-existing resolved graph; the generated edges use exact versions with no
             default-feature or feature widening. The private edge list is content-hashed and
-            recorded in `.trn/projection-cache.json`. These invariants permit Cargo's
-            offline post-resolution manifest rewrite without exposing recursive packages as
-            source imports.
+            recorded in `.trn/projection-cache.json` by full resolution. These invariants
+            permit Cargo's offline post-resolution manifest rewrite without exposing
+            recursive packages as source imports.
 
             Unsupported members remain explicit declines in the transferable projection
             artifact. The compiler does not replace one Rust API shape with a nearby Terrane

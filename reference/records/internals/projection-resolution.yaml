@@ -39,13 +39,14 @@ documentation:
             - rust-dependency-reqwest
             - projected-deep-rustdoc
           markdown: |-
-            A projection cache identity covers the package manifest,
-            `terrane-dependencies.lock` complete resolved graph, effective compilation
-            target, stable build toolchain, nightly rustdoc toolchain, rustdoc JSON format,
-            projection schema, containment tier, effective Cargo configuration, and content
-            identities of transitive local path and patch dependency inputs. Fields are
-            length-delimited before hashing; file timestamps do not establish source
-            identity. Registry packages retain Cargo's checksum/lock identity.
+            A projection cache identity covers the package manifest, the resolved Cargo
+            graph before bound-owner injection, the resolution mode and any source demands,
+            the effective compilation target, stable build toolchain, nightly rustdoc
+            toolchain, rustdoc JSON format, projection schema, containment tier, effective
+            Cargo configuration, and content identities of transitive local path and patch
+            dependency inputs. Fields are length-delimited before hashing; file timestamps
+            do not establish source identity. Registry packages retain Cargo's checksum/lock
+            identity.
 
             The effective target is selected from `CARGO_BUILD_TARGET`, then Cargo's
             `build.target`, then the pinned stable compiler's host. The project-local cache
@@ -159,13 +160,21 @@ documentation:
             attempted source records a status and reason, and the final projection records
             its resolution outcome.
 
-            Initial Cargo resolution updates only the private
-            `.trn/dependencies/Cargo.lock`. The package's `terrane-dependencies.lock` is
-            published after bound-owner dependencies are resolved, on the exact-cache,
-            published-artifact, and local-rustdoc paths. Publishing the intermediate
-            manifest-only graph would temporarily remove synthetic root dependency edges.
-            Failures before this completion point must not replace an existing package lock
-            or create an incomplete one. An unchanged complete graph is not rewritten.
+            Both full and demand-filtered resolution seed the private
+            `.trn/dependencies/Cargo.lock` from `terrane-dependencies.lock` when present.
+            Initial Cargo resolution updates only the private lock. On the exact-cache,
+            published-artifact, and local-rustdoc paths, only full resolution applies local
+            projection history and then publishes `terrane-dependencies.lock`, after
+            resolving bound-owner dependencies and completing projection-cache work. The
+            transaction still holds the exclusive dependency workspace lock at publication.
+            Publishing the intermediate manifest-only graph would remove synthetic root
+            dependency edges. Failures before this completion point must not replace an
+            existing package lock or create an incomplete one. An unchanged complete graph
+            is not rewritten.
+
+            Demand-filtered resolution neither creates nor replaces the package lock or
+            local projection history. It can still update the private Cargo workspace and
+            the exact projection cache at `.trn/dependencies/projection.json`.
 
             Changed complete locks are written to a temporary file in the package directory
             and atomically renamed over the published lock. Existing readers retain the old
@@ -263,46 +272,47 @@ documentation:
             retained separately so a facade alias cannot leak into an unrelated dependency.
             `project_rustdoc` replaces rustdoc's defining paths with the applicable declared
             owner or facade-fragment paths before creating projected items, so compiler
-            lookup, generated Rust, editor tooling, and local projection-cache history
-            expose one matching surface. Associated functions are recorded on their owning
-            foreign type and emitted as Terrane static members rather than duplicate
-            namespace functions. A single admitted concrete generic instantiation keeps the
-            readable type name; only multiple admitted instantiations require canonical hash
-            suffixes. Cached history records instance members as `Type.member` and static
-            members as `Type::member`, so method-level surface loss is visible while the
-            local cache remains.
+            lookup, generated Rust, editor tooling, and local projection-cache history use
+            consistent identities for the items they represent. Associated functions are
+            recorded on their owning foreign type and emitted as Terrane static members
+            rather than duplicate namespace functions. A single admitted concrete generic
+            instantiation keeps the readable type name; only multiple admitted
+            instantiations require canonical hash suffixes. Cached history records instance
+            members as `Type.member` and static members as `Type::member`, so method-level
+            surface loss is visible while the local cache remains.
 
-            Projection schema 63 also follows source-demanded public bindings whose concrete
-            definition is owned by another package in the resolved Cargo graph. External
-            module and glob re-exports preserve every public prefix long enough to expand
-            the owner's items; the final path preference is applied only after that
-            expansion. Supplemental owner rustdoc retains documentation-hidden generated
-            definitions, but those definitions become candidates only when an explicit
-            `/deps` import demands the facade binding. Owner documents are generated and
-            parsed at most once per projection run. Declared dependency paths may rewrite a
-            signature to another declared owner, while facade aliases are scoped to their
-            provider fragment. Unmapped private owner paths remain owner-rooted and are
-            declined by ordinary reachability checks; builtin, ambiguous, or unavailable
-            owners are skipped or declined rather than guessed. Emitted Rust continues to
-            name the declared facade.
+            Projection also follows public re-exports whose concrete definition is owned by
+            another package in the resolved Cargo graph. External module and glob re-exports
+            preserve every public prefix long enough to expand the owner's items; the final
+            path preference is applied only after that expansion. Supplemental owner Rustdoc
+            retains documentation-hidden generated definitions so a public facade binding
+            can expose them. Full resolution considers those bindings without filtering by
+            authored imports; demand-filtered resolution selects re-exports using source
+            demand and can retain paths needed by their signatures. Owner documents are
+            generated and parsed at most once per projection run. Declared dependency paths
+            may rewrite a signature to another declared owner, while facade aliases are
+            scoped to their provider fragment. Unmapped private owner paths remain
+            owner-rooted and are declined by ordinary reachability checks; builtin,
+            ambiguous, or unavailable owners are skipped or declined rather than guessed.
+            Emitted Rust continues to name the declared facade.
 
-            Source demand is part of projection identity and durable lock contents. Adding,
-            removing, or renaming a `/deps` import can intentionally change the lock even
-            when `package.toml` and `package-lock.toml` are unchanged. The compiler and
-            language server derive the same demand set from current authored source; editor
-            requests overlay the unsaved document before resolving. Rustdoc metadata has a
-            separate cache so projection schema or source-demand changes need not rerun
-            Rustdoc. Its identity includes the generated Cargo manifest and lock, local Rust
-            source and effective Cargo configuration identity, inherited environment, exact
-            package and crate, target, hidden-item mode, containment, and pinned Rustdoc
-            toolchain and format. Public dependency and supplemental owner records are
-            separate. A miss generates and validates the document before replacing its
-            record atomically. Workspace resolution serializes manifest, Rustdoc output, and
-            projection history writes for a package.
+            Full compiler package analysis, including the language server's full diagnostics
+            analysis, resolves without a source-demand filter. For editor requests that use
+            a filtered projection, the language server overlays the unsaved document before
+            deriving `/deps` demands. The filter and its demand set affect projection
+            identity, not the durable lock or removal history.
 
-            A cache hit skips Cargo entirely. Build scripts can read arbitrary inherited
-            variables, so environments that differ only in incidental shell or editor
-            variables can still miss the same Rustdoc record.
+            Rustdoc metadata has a separate cache so projection schema or source-demand
+            changes need not rerun Rustdoc. Its identity includes the generated Cargo
+            manifest and lock, local Rust source and effective Cargo configuration identity,
+            inherited environment, exact package and crate, target, hidden-item mode,
+            containment, and pinned Rustdoc toolchain and format. Public dependency and
+            supplemental owner records are separate. A miss generates and validates the
+            document before replacing its record atomically.
+
+            A Rustdoc cache hit skips Cargo for that document. Build scripts can read
+            arbitrary inherited variables, so environments that differ only in incidental
+            shell or editor variables can still miss the same Rustdoc record.
 
             Trait recovery indexes defining Rustdoc trait declarations and prepares
             signature path maps once per document. Discovery considers all admissible
@@ -1133,13 +1143,13 @@ documentation:
             completion as well; temporary-node synthesis inside inference must preserve that
             lifetime or revisit the node-key strategy.
 
-            Projection-history format 4 records those exact bound-owner edges. Their
-            deliberate manifest rewrite resolves offline without Cargo's `--locked` flag;
-            integrity comes from the pre-injection manifest and lock in the projection
-            identity plus the content-hashed exact edge list. Generated wrappers declare and
-            pass every destination-selected generic in native parameter order. Lowering
-            applies the complete concrete substitution and the existing recursive result
-            conversion without a boxed universal value.
+            Full resolution records those exact bound-owner edges in projection-history
+            format 4. Their deliberate manifest rewrite resolves offline without Cargo's
+            `--locked` flag; integrity comes from the pre-injection manifest and lock in the
+            projection identity plus the content-hashed exact edge list. Generated wrappers
+            declare and pass every destination-selected generic in native parameter order.
+            Lowering applies the complete concrete substitution and the existing recursive
+            result conversion without a boxed universal value.
 
             Explicit native result arguments and written destinations agree when their
             concrete Rust representations agree, including `int` and `int64` selecting
@@ -1688,18 +1698,18 @@ documentation:
             `.trn/terrane-projection.generated.trn` rooted at the package; `package.toml`
             and `terrane-dependencies.lock` remain at package root, and ignored
             `.trn/projection-cache.json` stores disposable local projection cache/history.
-            It remains restricted to current imports. The file orders demanded unavailable
-            declarations and a required-admitted index first, active compiler-owned Terrane
-            source second, and the unreachable unavailable inventory last. Every physical
-            line of native inventory metadata, including multiline Rust paths and
-            signatures, remains a comment. Only `Generated source unit` markers at the start
-            of a line introduce active source. Each marker starts an ordinary one-namespace
-            virtual source unit, so a single physical artifact may contain `/deps/iced`,
-            `/deps/iced/application`, and other namespaces without weakening the
-            authored-source `S2002` rule. Package analysis splits and syntax-validates every
-            unit before replacing the artifact; namespace dependency cycles do not prevent
-            independent unit generation. Native identity and Terrane source naming are
-            separate. Canonical public re-exports and repeated observations of one exact
+            The generated source remains restricted to current imports. It orders demanded
+            unavailable declarations and a required-admitted index first, active
+            compiler-owned Terrane source second, and the unreachable unavailable inventory
+            last. Every physical line of native inventory metadata, including multiline Rust
+            paths and signatures, remains a comment. Only `Generated source unit` markers at
+            the start of a line introduce active source. Each marker starts an ordinary
+            one-namespace virtual source unit, so a single physical artifact may contain
+            `/deps/iced`, `/deps/iced/application`, and other namespaces without weakening
+            the authored-source `S2002` rule. Package analysis splits and syntax-validates
+            every unit before replacing the artifact; namespace dependency cycles do not
+            prevent independent unit generation. Native identity and Terrane source naming
+            are separate. Canonical public re-exports and repeated observations of one exact
             Rust type share one readable nominal declaration. A unique closed generic uses
             its constructor name; actual collisions first gain deterministic path-derived
             qualifiers and use a short digest only if those qualifiers still collide. Closed
@@ -1856,6 +1866,10 @@ documentation:
             member names by namespace and records removals, injected exact private owner
             dependencies, content origin, rustdoc format, projection schema, cache identity,
             verified content hash, and resolution events.
+
+            Only full resolution reads and updates this history for replay and removal
+            tracking. A demand-filtered projection can omit still-available re-exports;
+            those omissions must not become removals or replace the full replay baseline.
 
             An exact-cache hit for unchanged content preserves its original local or
             published content origin rather than rewriting it as cache provenance. If the
