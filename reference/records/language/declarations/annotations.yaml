@@ -111,7 +111,7 @@ documentation:
             from /annotation-cli import command, command-option
             from /annotation-codec import external-name
 
-            /// Options for running the report command.
+            @[doc; Options for running the report command.]
             @[command; name = 'report', summary = 'Run the report command']
             function run int; (
                 @[command-option; long-name = '--output', help = 'Write results to this path']
@@ -120,9 +120,11 @@ documentation:
                 return 0
 
             class export-record
-                /**
-                 * Stable exported record identifier.
-                 */
+                @[doc;
+                    Stable exported record identifier.
+
+                    Published under `record_id` in the wire format.
+                ]
                 @[external-name; 'record_id']
                 id int
           response: null
@@ -138,28 +140,55 @@ documentation:
       blocks:
         - type: markdown
           markdown: |-
-            A `///` line documentation block or `/** ... */` block documentation comment
-            attached to an annotation block documents the declaration that follows; it does
-            not document or alter the annotation value. Ordinary `#` (including `##`), `//`,
-            and `/* ... */` comments remain non-exported. Documentation and annotations are
-            separate declaration metadata, each exposed through declaration descriptors.
+            Declaration documentation uses `@[doc; text]` or the multiline form in the
+            preceding example. `doc` in this form is built into the language; it requires no
+            import, takes raw text rather than annotation arguments, and creates no
+            annotation value. Documentation describes the declaration, not any of its
+            annotations.
 
-            Consecutive `///` lines form one documentation block. The canonical block
-            documentation examples use leading `*` decoration; undecorated `/** ... */`
-            blocks are equally accepted and require no warning. Extraction removes the
-            delimiters and surrounding blank lines, strips common source-layout indentation,
-            then removes each decorative leading `*` and at most one following space.
-            Paragraph breaks and meaningful indentation after the decoration are retained.
-            Empty `///` lines likewise retain paragraph boundaries. Normalization affects
-            extracted documentation only, not the original lossless syntax-tree comment. The
-            illustrated field comment returns exactly `Stable exported record identifier.`;
-            its undecorated spelling returns the same text.
+            Begin the directive at the first non-indentation position on a line. Write
+            `@[doc;` exactly. In the inline form the last non-space/tab character on the
+            physical line must be `]`; that bracket closes the directive. Earlier brackets,
+            quotation marks, comment markers, and backslashes are ordinary payload text.
+            Remove exactly one leading ASCII space after the semicolon if present. All other
+            payload whitespace is significant.
 
-            A contiguous documentation block attaches to the next declaration across its
-            annotation block. A plain blank source line outside the comment, ordinary
-            comment, or unrelated declaration ends the attachment opportunity. A dangling
-            documentation block is diagnosed. Documentation retains the originating
-            declaration and source span rather than transferring to aliases or overrides.
+            In the multiline form, put `@[doc;` on its own line and `]` on its own line with
+            the same indentation as the opener. Spaces and tabs may follow either multiline
+            delimiter. Every nonblank body line starts with the exact opener indentation
+            plus four ASCII spaces for a space-indented opener, or one tab for a
+            tab-indented opener. When the opener is unindented, either prefix is allowed on
+            each body line, independently of the file's code indentation. A `]` after a
+            valid body prefix is payload. Remove only the structural prefix; retain any
+            additional indentation and trailing spaces. Blank body lines need no
+            indentation; keep their whitespace. Normalize internal line endings to LF. No
+            escaping, interpolation, or Markdown parsing occurs in either form. Malformed
+            delimiters or invalid body indentation produce `L0016`.
+
+            Documentation can attach to a class, interface, trait, enum, enum variant,
+            associated type, typed binding, field, named callable, or parameter. A parameter
+            directive must start its own line within the parameter list.
+
+            One documentation directive attaches to the following declaration. It may appear
+            before, between, or after annotation applications in the same contiguous prefix.
+            A blank source line outside the directive or an intervening ordinary comment
+            breaks attachment. The compiler reports `S1124` for detached or duplicate
+            documentation, or when the following statement cannot carry documentation (for
+            example, an untyped assignment, even if it initializes a function).
+
+            The lossless syntax retains the original source. Declaration metadata exposes
+            normalized `documentation` and `documentation_span`, a half-open source-byte
+            span of the raw body. Inline, the span starts after the semicolon and optional
+            separator space and ends before the closing bracket. In the multiline form, it
+            starts after the opener's line ending and excludes the line ending immediately
+            before the closer; it retains source indentation and internal line endings. An
+            empty body has an empty span. Documentation retains its originating declaration;
+            aliases and overrides do not inherit a copy.
+
+            The declaration and its signature's documented parameters expose this text/span
+            pair in format 1 consumer requests and interfaces. `documentation` is null for
+            an undocumented declaration; `documentation_span` is omitted when unavailable. A
+            raw span locates the body; it does not replace the declaration or origin span.
 
             Named local callables retain their enclosing callable identity, and interface
             and trait methods retain their declaring owner identity. For example, a local
@@ -241,5 +270,7 @@ provenance:
     - tests/conformance/run/annotation-source-free
     - tests/conformance/run/declaration-annotations
   compiler:
+    - crates/terrane-compiler/src/lexer.rs
+    - crates/terrane-compiler/src/parser/documentation.rs
     - crates/terrane-compiler/src/semantics/annotations.rs
     - crates/terrane-compiler/src/semantics/model.rs

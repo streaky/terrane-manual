@@ -59,6 +59,12 @@ documentation:
             `L0003 indentation style`. A dedent must return to an established indentation
             level; otherwise, the lexer reports `L0004 inconsistent dedent`.
 
+            Where source layout is active, the opening line of a raw documentation directive
+            participates in source indentation. Its body and closing delimiter do not open
+            or close code blocks or set the file's indentation style. See
+            [[lang.declarations.annotations#docs-and-metadata|documentation indentation]]
+            for the structural body prefix and how it is removed.
+
             An indented body may be empty wherever the grammar permits an empty block.
             Terrane has no `pass` or other no-op statement that must be inserted to satisfy
             layout. Syntax recovery occurs at newline and dedent boundaries so that a

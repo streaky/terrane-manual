@@ -33,6 +33,12 @@ documentation:
             reuse compiler data rather than relying on a separate editor-only language
             model.
 
+            Semantic hover uses the normalized `@[doc; ...]` documentation of the resolved
+            declaration, after its declaration details and annotations. Clients that prefer
+            Markdown receive it as Markdown; clients that prefer plain text see the raw
+            documentation as literal text. The compiler does not parse Markdown or infer
+            declaration facts from it.
+
             The VS Code extension starts one `terrane-language-server` child process. By
             default it resolves that executable inside the installed extension at
             `server/terrane-language-server` (`server/terrane-language-server.exe` on
@@ -79,6 +85,14 @@ documentation:
             are highlighted in their declaration roles, while booleans and `none` use
             literal scopes. TextMate highlighting is recovery-oriented, not syntax
             validation; compiler diagnostics remain authoritative.
+
+            The TextMate grammar highlights the body of `@[doc; ...]` as Markdown, including
+            fenced code. This is display-only: neither Markdown layout nor code in a fence
+            affects the enclosing Terrane declaration.
+
+            The language server leaves documentation unclassified by semantic tokens so they
+            do not override the Markdown scopes. Clients relying only on semantic tokens
+            display documentation without documentation-specific highlighting.
 
             Tail- and block-text highlighting follow lexer expression-start boundaries,
             including operators and opening brackets/braces but excluding pipe and colon
