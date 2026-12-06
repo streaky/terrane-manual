@@ -142,6 +142,27 @@ documentation:
                 This illustrative fragment belongs to the `example/generator` library. The
                 export must point to a real executable package within that library.
             - type: example
+              id: class-graph-export
+              title: Export a tool that takes class roots
+              language: toml
+              mode: illustrative
+              target: null
+              timeout-ms: null
+              source: |-
+                [consumer-tools.generate]
+                path = "consumer/package.toml"
+                selection = "class-graph"
+              response: null
+              diagnostic: null
+              markdown: |-
+                In this variant the caller names a root class, not every individual member. The
+                compiler supplies the class, its fields and methods, and classes reachable
+                through field types, including optional and collection element types. Shared
+                descendants are included once. An unrelated annotated class or a class used only
+                in a method signature is not selected by that relationship. The tool interprets
+                its own annotations; the compiler does not decide which method is a validator.
+                String-form exports and direct commands retain exact selection.
+            - type: example
               id: consumer-tool-selection
               title: Select a dependency tool
               language: toml
@@ -174,6 +195,16 @@ documentation:
                 default-value tags, and interface fingerprints follow
                 [[lang.declarations.annotations#docs-and-metadata]]. A tool chooses which of
                 these inputs affect its result.
+
+                For class-graph selection the request also includes `roots` (explicit class
+                identities in manifest order). Field summaries carry `type_shape`, so tools can
+                distinguish an optional list from a list of optional values and resolve class
+                references by canonical identity even when the application imported an alias.
+                The shape uses `element` for optional/list, `key` and `value` for map,
+                `identity` for class, `name` for scalar, and `kind: other` for types outside
+                this traversal. A graph cannot recover these relationships from display text in
+                an older interface. Regenerate that interface if a selected model needs it;
+                exact selection does not require this extra metadata.
 
                 Documentation consumers receive the compiler's normalized text and its raw body
                 span, not a parsed Markdown document. They can display the text as-is or

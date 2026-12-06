@@ -769,6 +769,16 @@ documentation:
               options support a separate process group, and spawned children can receive a
               cooperative signal without forcing termination. See
               [[tool.packages.command-line#scripts]] and [[std.process#child-streams]].
+    - id: changes-2026-12-06
+      title: "2026-12-06"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Added — root-based declaration consumers.** A tool export can opt in to
+              class-graph selection. Its caller names the root class instead of keeping a
+              parallel list of fields, methods and nested model types in the manifest.
+              Existing tool exports continue to select exact declarations. See
+              [[tool.build-time-tools#selecting-and-building-tools]].
   see-also:
     - manual.changelog
     - lang.types.references
