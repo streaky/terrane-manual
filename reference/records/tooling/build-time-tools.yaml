@@ -254,10 +254,11 @@ documentation:
                 diagnostics point to inspectable files with stable identity-based names.
                 Diagnostics carry a message and an optional declaration span; selected source
                 spans map to source or exported origins, while a missing span reports against
-                the package fallback without losing the message. All returned diagnostics are
-                retained. Consumer-reported failures use `S2061`; process, malformed protocol,
-                and invalid source/span failures use `S2060`. Input, stdout, stderr, and
-                declaration interfaces are bounded to 16 MiB.
+                the package fallback without losing the message. Diagnostics are reported in
+                response order, each against its own origin even when declarations come from
+                different files. Consumer-reported failures use `S2061`; process, malformed
+                protocol, and invalid source/span failures use `S2060`. Input, stdout, stderr,
+                and declaration interfaces are bounded to 16 MiB.
             - type: markdown
               markdown: |-
                 A consumer may ignore the request and use only its own external inputs. If it

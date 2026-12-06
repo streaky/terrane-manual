@@ -302,9 +302,10 @@ documentation:
             `Package::load(path)`. If loading fails, report its `PackageLoadError` entries
             for that input and continue. Otherwise call `compile_package(&package)`. For a
             standalone source file, use `compile(path, text)` instead. Both compile
-            functions return a `Result`: read `compilation.warnings` on success or
-            `failure.diagnostics` on rejection, then advance to the next input. These are
-            compiler results, not a final Cargo check of the emitted Rust.
+            functions return a `Result`: read `compilation.warnings` on success or iterate
+            `failure.located_diagnostics()` on rejection to get each diagnostic with its own
+            source file, then advance to the next input. These are compiler results, not a
+            final Cargo check of the emitted Rust.
 
             The scope shares unchanged preparation on the calling thread, not diagnostics or
             verdicts. A parallel runner opens one scope per worker around its own loop, as
