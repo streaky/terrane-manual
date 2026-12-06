@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4f3fe3379654a5a1703bd29037676c5affda50f92c20a2f5b84fc40eccff029b
+  input-sha256: 4357526428216595d2602e0f6295ad7a27383c74a5f0616c6fee86e8639165eb
 format: 2
 generated: true
 records:
@@ -3638,7 +3638,8 @@ records:
 - id: internals.testing.conformance-timing
   title: Nested conformance timing
   summary: Describes how the full-suite timing collector records individual conformance manifests instead
-    of attributing the whole corpus to one Rust test.
+    of attributing the whole corpus to one Rust test. Also describes how to profile individual compiler
+    phases.
   kind: topic
   manual: reference
   group: Compiler internals
@@ -3653,6 +3654,9 @@ records:
     compiler:
     - docs/measure-test-times.py
     - crates/terrane-cli/tests/cli.rs
+    - crates/terrane-compiler/src/check_batch.rs
+    - crates/terrane-compiler/src/compilation_progress.rs
+    - crates/terrane-compiler/src/consumers.rs
     - crates/terrane-compiler/tests/conformance.rs
     - crates/terrane-compiler/tests/conformance/native_fixtures.rs
     - crates/terrane-compiler/tests/conformance/build_workspace.rs
@@ -3680,6 +3684,9 @@ records:
     sections: []
   - id: measurement-boundary
     title: Measurement boundary
+    sections: []
+  - id: compiler-phase-profiling
+    title: Compiler phase profiling
     sections: []
   declaration-synopsis: []
 - id: internals.projection.resolution

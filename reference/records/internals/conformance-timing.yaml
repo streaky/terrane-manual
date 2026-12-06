@@ -16,6 +16,7 @@ documentation:
   summary: >-
     Describes how the full-suite timing collector records individual conformance manifests instead of attributing the whole
     corpus to one Rust test.
+    Also describes how to profile individual compiler phases.
   sections:
     - id: collection-protocol
       title: Collection protocol
@@ -291,6 +292,53 @@ documentation:
             an early compiling case slower, so timings are comparative development evidence
             rather than benchmark results. Do not run competing Cargo work while collecting
             the full workspace.
+    - id: compiler-phase-profiling
+      title: Compiler phase profiling
+      blocks:
+        - type: markdown
+          markdown: >-
+            Set `TERRANE_COMPILER_TIMINGS=1` to profile selected compiler phases, for
+            example when running `terrane check --batch` or a filtered conformance test.
+            This is independent of the scoreboard collector and does not change ordinary
+            command output on stdout. On stderr, each record is a JSON object on a line
+            starting with `terrane-timing `. Other stderr output can appear alongside
+            records. This is an experimental diagnostic format; phase names and fields may
+            change.
+
+            A phase record has `phase`, `package` (the package identity), `outcome`, and
+            `elapsed_ns` (wall-clock nanoseconds). Per-consumer records also have `consumer`
+            (the configured name). `compile` covers the compiler call, not CLI package
+            loading or the final native check, build, or execution. `package_prepare`
+            includes any declaration analysis and consumer work; `declarations`,
+            `semantic_analysis`, and `rust_emission` identify the corresponding compiler
+            phases when reached. Timings can nest or overlap, so do not add phase times to
+            obtain the total command time.
+
+            `consumer_tool_resolve` covers resolving the configured tool and its selection
+            mode. `consumer_selection` covers selecting declarations and loading any
+            configured declaration interfaces. `consumer_tool_executable` covers resolving
+            the command path or checking freshness and building a buildable tool as needed.
+            `consumer_request` covers preparing reuse offers and encoding the request;
+            neither declaration selection nor tool preparation is included. To compare
+            request preparation with measurements from before the split, note that the
+            earlier `consumer_request` included selection and tool work.
+            `consumer_generator` measures spawning the generator and exchanging its input
+            and output, not validating the response or installing generated sources.
+
+            The outcome is `ok` for a successful phase, `cache_hit` for a reused declaration
+            or compilation result, `error` for a phase that did not complete successfully,
+            or `rejected` when a generator returned a valid response with diagnostics. A
+            phase succeeding does not guarantee that later phases succeeded; generator
+            status and protocol errors are `error`.
+
+            The outermost check batch on each participating thread ends with a `check_batch`
+            summary. It has an empty `package`, no `consumer`, and outcome `complete` on a
+            normal return (even if checks failed), or `unwind` if a panic unwinds out of the
+            batch. Its `elapsed_ns` measures the batch scope. It reports `source_hits`,
+            `source_misses`, and `source_hit_bytes` for in-memory source preparation lookups
+            and cumulative bytes served by hits, and `projection_hits` and
+            `projection_misses` for in-memory native projection lookups. These are lookup
+            counters, not counts of successful or failed checks.
   examples: []
   errors: []
   notes:
@@ -304,6 +352,9 @@ provenance:
   compiler:
     - docs/measure-test-times.py
     - crates/terrane-cli/tests/cli.rs
+    - crates/terrane-compiler/src/check_batch.rs
+    - crates/terrane-compiler/src/compilation_progress.rs
+    - crates/terrane-compiler/src/consumers.rs
     - crates/terrane-compiler/tests/conformance.rs
     - crates/terrane-compiler/tests/conformance/native_fixtures.rs
     - crates/terrane-compiler/tests/conformance/build_workspace.rs

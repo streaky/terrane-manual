@@ -305,7 +305,9 @@ documentation:
             identity, not the durable lock or removal history. The manifest component of
             projection identity is the generated Cargo manifest for the effective native
             dependency graph. Changing only a declaration consumer's selection does not
-            invalidate that graph.
+            invalidate that graph. On upgrade from the former identity based on the entire
+            Terrane manifest, retained native projections miss once. This does not require
+            deleting the dependency lock or clearing the separate Rustdoc cache.
 
             Rustdoc metadata has a separate cache so projection schema or source-demand
             changes need not rerun Rustdoc. Its identity includes the generated Cargo

@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4f3fe3379654a5a1703bd29037676c5affda50f92c20a2f5b84fc40eccff029b
+  input-sha256: 4357526428216595d2602e0f6295ad7a27383c74a5f0616c6fee86e8639165eb
 format: 1
 generated: true
 symbols:
@@ -1312,6 +1312,10 @@ symbols:
   record: lang.types.relations
   section: type-tests
   declaration: c
+- name: cache_hit
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: cache_hit
 - name: cache_hits_keep_content_origin
   record: internals.projection.resolution
   section: history
@@ -1594,8 +1598,16 @@ symbols:
   declaration: check
 - name: check
   record: tool.packages.command-line
+  section: batch-check
+  declaration: check
+- name: check
+  record: tool.packages.command-line
   section: generated-package-state
   declaration: check
+- name: check_batch
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: check_batch
 - name: checked
   record: book.types
   section: coercion
@@ -1792,6 +1804,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: async-sinks
   declaration: closed
+- name: code
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: code
 - name: codec
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -1892,6 +1908,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: foreign-value-ownership
   declaration: collections/consume-non-clone-foreign-items
+- name: column
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: column
 - name: com1
   record: lang.namespaces.declarations
   section: namespace-paths
@@ -1917,6 +1937,10 @@ symbols:
   section: reviewed-lowering-artifacts
   declaration: Compilation::rust_files_for
 - name: compile
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: compile
+- name: compile
   record: std.regex
   section: compiler-synopsis
   declaration: function compile regex-pattern throws regex-error; pattern string, case-insensitive bool
@@ -1940,6 +1964,10 @@ symbols:
 - name: complete
   record: book.testing-and-debugging
   section: exercises
+  declaration: complete
+- name: complete
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
   declaration: complete
 - name: complete
   record: tool.source-intelligence
@@ -2147,6 +2175,10 @@ symbols:
   record: std.logging
   section: async-transport
   declaration: consume-events
+- name: consumer
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer
 - name: consumer-tools.<name>
   record: tool.packages.package-manifest
   section: fields
@@ -2159,6 +2191,26 @@ symbols:
   record: tool.packages.package-manifest
   section: fields
   declaration: consumer-tools.<name>.selection
+- name: consumer_generator
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer_generator
+- name: consumer_request
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer_request
+- name: consumer_selection
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer_selection
+- name: consumer_tool_executable
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer_tool_executable
+- name: consumer_tool_resolve
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: consumer_tool_resolve
 - name: consumers.<id>.args
   record: tool.packages.package-manifest
   section: fields
@@ -2551,6 +2603,10 @@ symbols:
   record: lang.declarations.annotations
   section: docs-and-metadata
   declaration: DeclarationInterface
+- name: declarations
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: declarations
 - name: decode
   record: manual.changelog.unreleased
   section: changes-2026-11-24
@@ -3095,6 +3151,10 @@ symbols:
   record: tool.packages.package-manifest
   section: capabilities-and-effects
   declaration: effects
+- name: elapsed_ns
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: elapsed_ns
 - name: Element
   record: internals.semantics.reference-provenance
   section: representation
@@ -3280,6 +3340,10 @@ symbols:
   section: ownership
   declaration: error
 - name: error
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: error
+- name: error
   record: lang.functions.asynchronous
   section: cancellation
   declaration: error
@@ -3290,6 +3354,10 @@ symbols:
 - name: error
   record: std.logging
   section: events
+  declaration: error
+- name: error
+  record: tool.packages.command-line
+  section: batch-check
   declaration: error
 - name: Error
   record: tool.packages.rust-dependencies
@@ -4696,6 +4764,10 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: help
+- name: help
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: help
 - name: helper
   record: lang.declarations.annotations
   section: docs-and-metadata
@@ -5852,6 +5924,10 @@ symbols:
   record: tool.debugging
   section: frames-values
   declaration: line
+- name: line
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: line
 - name: linear
   record: lang.lexical-structure.keywords
   section: structural-words
@@ -6319,6 +6395,10 @@ symbols:
 - name: message
   record: std.text-bytes-codecs
   section: octets-and-codecs
+  declaration: message
+- name: message
+  record: tool.packages.command-line
+  section: batch-check
   declaration: message
 - name: methods.rs
   record: internals.projection.resolution
@@ -7057,6 +7137,10 @@ symbols:
   section: namespace-paths
   declaration: nul
 - name: 'null'
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: 'null'
+- name: 'null'
   record: tool.source-intelligence
   section: language-server
   declaration: 'null'
@@ -7152,6 +7236,10 @@ symbols:
   record: book.namespaces-imports-and-packages
   section: dependencies
   declaration: offset
+- name: ok
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: ok
 - name: ok
   record: tool.packages.command-line
   section: batch-check
@@ -7295,6 +7383,10 @@ symbols:
   record: std.filesystem
   section: error-kinds
   declaration: out-of-memory
+- name: outcome
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: outcome
 - name: outcome.accepted
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -7382,6 +7474,10 @@ symbols:
 - name: package
   record: book.namespaces-imports-and-packages
   section: the-package-manifest
+  declaration: package
+- name: package
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
   declaration: package
 - name: package
   record: tool.packages.package-manifest
@@ -7475,6 +7571,10 @@ symbols:
   record: tool.packages.testing
   section: discovery
   declaration: package.toml
+- name: package_prepare
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: package_prepare
 - name: package_uses_advanced_streams
   record: internals.execution.runtime-selection
   section: generated-support
@@ -7719,6 +7819,10 @@ symbols:
   record: std.filesystem
   section: error-kinds
   declaration: permission-denied
+- name: phase
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: phase
 - name: pipeline-sequential
   record: book.text-and-collections
   section: building-collections-from-existing-values
@@ -8127,6 +8231,14 @@ symbols:
   record: internals.projection.resolution
   section: resolution
   declaration: projection::resolve
+- name: projection_hits
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: projection_hits
+- name: projection_misses
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: projection_misses
 - name: projects/godot-test
   record: tool.rust-package-integrations.godot
   section: verification
@@ -8503,6 +8615,10 @@ symbols:
   record: std.logging
   section: construction
   declaration: reject
+- name: rejected
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: rejected
 - name: rejected-value
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -8984,6 +9100,10 @@ symbols:
   record: internals.build.toolchain-profiles
   section: selected-inputs
   declaration: rust-version
+- name: rust_emission
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: rust_emission
 - name: rust_interop/projection/
   record: internals.projection.resolution
   section: resolution
@@ -9524,6 +9644,10 @@ symbols:
   record: lang.functions.declarations
   section: declaration
   declaration: self::member
+- name: semantic_analysis
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: semantic_analysis
 - name: semantics/contracts.rs
   record: internals.execution.runtime-selection
   section: async-analysis-boundaries
@@ -9672,6 +9796,10 @@ symbols:
   record: std.collections
   section: collection-kinds
   declaration: set
+- name: severity
+  record: tool.packages.command-line
+  section: batch-check
+  declaration: severity
 - name: shared
   record: lang.classes.lifecycle
   section: lifecycle
@@ -9832,6 +9960,18 @@ symbols:
   record: tool.debugging
   section: provenance
   declaration: source
+- name: source_hit_bytes
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: source_hit_bytes
+- name: source_hits
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: source_hits
+- name: source_misses
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: source_misses
 - name: sourceRoot
   record: tool.debugging
   section: provenance
@@ -12177,6 +12317,10 @@ symbols:
   section: queries
   declaration: unsupported
 - name: unwind
+  record: internals.testing.conformance-timing
+  section: compiler-phase-profiling
+  declaration: unwind
+- name: unwind
   record: tool.packages.terrane-packages
   section: package-manifest
   declaration: unwind
@@ -12547,6 +12691,10 @@ symbols:
 - name: warning
   record: std.logging
   section: events
+  declaration: warning
+- name: warning
+  record: tool.packages.command-line
+  section: batch-check
   declaration: warning
 - name: Weak
   record: internals.semantics.reference-provenance
