@@ -109,6 +109,24 @@ documentation:
             pipeline. When the first CLI argument is an existing file or ends in `.trn`,
             `terrane <path>` is the same run operation. Remaining arguments are forwarded to
             the program; the implicit form accepts but does not require a leading `--`.
+    - id: batch-check
+      title: Checking independent fixtures together
+      blocks:
+        - type: markdown
+          markdown: |-
+            `terrane check --batch <path> ...` checks each input as a separate program, in
+            the order given. With no paths, it reads one path per line from standard input
+            and flushes each result before reading the next request. Inputs may be source
+            files or package roots, just as for an individual check.
+
+            Standard output contains one JSON object per input, with `path`, `ok`, and
+            `diagnostics`. A rejection does not stop later checks. The command exits
+            unsuccessfully if any input failed. Compare individual results rather than using
+            the exit status as the expected outcome for every input.
+
+            Unchanged preparation can be shared during the batch; this does not combine the
+            source files, run the checked programs, or reuse test verdicts. Use separate
+            package roots for cases that need distinct generated workspaces.
     - id: build-progress
       title: Build progress and timing
       blocks:

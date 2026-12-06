@@ -302,7 +302,10 @@ documentation:
             analysis, resolves without a source-demand filter. For editor requests that use
             a filtered projection, the language server overlays the unsaved document before
             deriving `/deps` demands. The filter and its demand set affect projection
-            identity, not the durable lock or removal history.
+            identity, not the durable lock or removal history. The manifest component of
+            projection identity is the generated Cargo manifest for the effective native
+            dependency graph. Changing only a declaration consumer's selection does not
+            invalidate that graph.
 
             Rustdoc metadata has a separate cache so projection schema or source-demand
             changes need not rerun Rustdoc. Its identity includes the generated Cargo
