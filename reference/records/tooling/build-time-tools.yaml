@@ -155,13 +155,20 @@ documentation:
               response: null
               diagnostic: null
               markdown: |-
-                In this variant the caller names a root class, not every individual member. The
-                compiler supplies the class, its fields and methods, and classes reachable
-                through field types, including optional and collection element types. Shared
-                descendants are included once. An unrelated annotated class or a class used only
-                in a method signature is not selected by that relationship. The tool interprets
-                its own annotations; the compiler does not decide which method is a validator.
-                String-form exports and direct commands retain exact selection.
+                The caller names root classes. For each reached class, the compiler supplies its
+                directly declared methods and its effective fields, including available field
+                declarations from a base class or used trait. It follows class-valued fields,
+                optional values, list elements, and map keys and values. Shared descendants
+                appear once. A field of type `set`, `unordered-set`, `unordered-map`, or tuple
+                has shape `other`; it adds no classes.
+
+                This is a field graph, not a method lookup: deriving from a class or using a
+                trait does not select that declaration or its methods. Method parameter and
+                return types do not add classes either. A tool interprets the annotations on the
+                declarations it receives; the compiler does not resolve validator names for it.
+                String-form exports and direct commands retain exact selection. For a dependency
+                tool, its export is resolved before checking the caller's selectors because the
+                export determines how those selectors are interpreted.
             - type: example
               id: consumer-tool-selection
               title: Select a dependency tool
