@@ -109,35 +109,6 @@ documentation:
             pipeline. When the first CLI argument is an existing file or ends in `.trn`,
             `terrane <path>` is the same run operation. Remaining arguments are forwarded to
             the program; the implicit form accepts but does not require a leading `--`.
-    - id: batch-check
-      title: Checking independent fixtures together
-      blocks:
-        - type: markdown
-          markdown: |-
-            `terrane check --batch [--] [PATH ...]` checks each input as a separate program,
-            in the order given. `--batch` must immediately follow `check` and cannot be
-            combined with other check options. Put `--` before any path beginning with `-`.
-            With no paths, it reads one path per line from standard input and flushes each
-            result before reading the next request. Inputs may be source files or package
-            roots, just as for an individual check.
-
-            Standard output contains one JSON object per input, with `path`, `ok`, and
-            `diagnostics`. Each diagnostic has `severity` (`error` or `warning`), `message`,
-            and `path` (the diagnostic's own source path, when known). `code` and `help` are
-            strings or `null`; `line` and `column` are one-based integers or `null`. Terrane
-            warnings can appear on either accepted or rejected inputs. If Cargo rejects
-            generated Rust, its reported errors and warnings are included, using Terrane
-            source locations where they can be recovered.
-
-            A rejection does not stop later checks. The command exits unsuccessfully if any
-            input failed. A compiler panic aborts the batch: previously flushed results
-            remain available, but the panicking input and subsequent inputs receive no
-            result. Compare individual results rather than using the exit status as the
-            expected outcome for every input.
-
-            Unchanged preparation can be shared during the batch; this does not combine the
-            source files, run the checked programs, or reuse test verdicts. Use separate
-            package roots for cases that need distinct generated workspaces.
     - id: build-progress
       title: Build progress and timing
       blocks:

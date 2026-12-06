@@ -292,18 +292,36 @@ documentation:
             an early compiling case slower, so timings are comparative development evidence
             rather than benchmark results. Do not run competing Cargo work while collecting
             the full workspace.
+    - id: checking-independent-inputs
+      title: Checking independent inputs in a Rust tool
+      blocks:
+        - type: markdown
+          markdown: |-
+            A Rust tool that links `terrane_compiler` can wrap its input loop in
+            `with_check_batch(|| ...)`. For a package directory or manifest, call
+            `Package::load(path)`. If loading fails, report its `PackageLoadError` entries
+            for that input and continue. Otherwise call `compile_package(&package)`. For a
+            standalone source file, use `compile(path, text)` instead. Both compile
+            functions return a `Result`: read `compilation.warnings` on success or
+            `failure.diagnostics` on rejection, then advance to the next input. These are
+            compiler results, not a final Cargo check of the emitted Rust.
+
+            The scope shares unchanged preparation on the calling thread, not diagnostics or
+            verdicts. A parallel runner opens one scope per worker around its own loop, as
+            the conformance harness does. Nested scopes on a thread share the outer scope;
+            its retained inputs are released on return or unwind. This does not enable
+            persistent compilation caching.
     - id: compiler-phase-profiling
       title: Compiler phase profiling
       blocks:
         - type: markdown
           markdown: >-
             Set `TERRANE_COMPILER_TIMINGS=1` to profile selected compiler phases, for
-            example when running `terrane check --batch` or a filtered conformance test.
-            This is independent of the scoreboard collector and does not change ordinary
-            command output on stdout. On stderr, each record is a JSON object on a line
-            starting with `terrane-timing `. Other stderr output can appear alongside
-            records. This is an experimental diagnostic format; phase names and fields may
-            change.
+            example when running `terrane check` or a filtered conformance test. This is
+            independent of the scoreboard collector and does not change ordinary command
+            output on stdout. On stderr, each record is a JSON object on a line starting
+            with `terrane-timing `. Other stderr output can appear alongside records. This
+            is an experimental diagnostic format; phase names and fields may change.
 
             A phase record has `phase`, `package` (the package identity), `outcome`, and
             `elapsed_ns` (wall-clock nanoseconds). Per-consumer records also have `consumer`

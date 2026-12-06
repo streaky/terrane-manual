@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4357526428216595d2602e0f6295ad7a27383c74a5f0616c6fee86e8639165eb
+  input-sha256: 40bd8512d4614cea8812db74664ef275e38634625c801e119b4170e32d73d092
 format: 1
 generated: true
 symbols:
@@ -1598,10 +1598,6 @@ symbols:
   declaration: check
 - name: check
   record: tool.packages.command-line
-  section: batch-check
-  declaration: check
-- name: check
-  record: tool.packages.command-line
   section: generated-package-state
   declaration: check
 - name: check_batch
@@ -1804,10 +1800,6 @@ symbols:
   record: tool.packages.rust-dependencies
   section: async-sinks
   declaration: closed
-- name: code
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: code
 - name: codec
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -1908,10 +1900,6 @@ symbols:
   record: tool.packages.rust-dependencies
   section: foreign-value-ownership
   declaration: collections/consume-non-clone-foreign-items
-- name: column
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: column
 - name: com1
   record: lang.namespaces.declarations
   section: namespace-paths
@@ -1932,6 +1920,10 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: command-option
+- name: compilation.warnings
+  record: internals.testing.conformance-timing
+  section: checking-independent-inputs
+  declaration: compilation.warnings
 - name: Compilation::rust_files_for
   record: internals.testing.conformance-timing
   section: reviewed-lowering-artifacts
@@ -2899,10 +2891,6 @@ symbols:
   record: internals.testing.conformance-timing
   section: focused-execution-and-cache-locality
   declaration: dev
-- name: diagnostics
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: diagnostics
 - name: Directly callable
   record: tool.packages.rust-dependencies
   section: workflow
@@ -3355,10 +3343,6 @@ symbols:
   record: std.logging
   section: events
   declaration: error
-- name: error
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: error
 - name: Error
   record: tool.packages.rust-dependencies
   section: async-projected-calls
@@ -3559,6 +3543,10 @@ symbols:
   record: lang.types.optional-refinement
   section: direct-presence-guards
   declaration: failure
+- name: failure.diagnostics
+  record: internals.testing.conformance-timing
+  section: checking-independent-inputs
+  declaration: failure.diagnostics
 - name: 'false'
   record: book.async
   section: carrying-log-events-through-typed-channels
@@ -4764,10 +4752,6 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: help
-- name: help
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: help
 - name: helper
   record: lang.declarations.annotations
   section: docs-and-metadata
@@ -5924,10 +5908,6 @@ symbols:
   record: tool.debugging
   section: frames-values
   declaration: line
-- name: line
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: line
 - name: linear
   record: lang.lexical-structure.keywords
   section: structural-words
@@ -6395,10 +6375,6 @@ symbols:
 - name: message
   record: std.text-bytes-codecs
   section: octets-and-codecs
-  declaration: message
-- name: message
-  record: tool.packages.command-line
-  section: batch-check
   declaration: message
 - name: methods.rs
   record: internals.projection.resolution
@@ -7137,10 +7113,6 @@ symbols:
   section: namespace-paths
   declaration: nul
 - name: 'null'
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: 'null'
-- name: 'null'
   record: tool.source-intelligence
   section: language-server
   declaration: 'null'
@@ -7239,10 +7211,6 @@ symbols:
 - name: ok
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
-  declaration: ok
-- name: ok
-  record: tool.packages.command-line
-  section: batch-check
   declaration: ok
 - name: open-file
   record: std.filesystem
@@ -7579,6 +7547,10 @@ symbols:
   record: internals.execution.runtime-selection
   section: generated-support
   declaration: package_uses_advanced_streams
+- name: PackageLoadError
+  record: internals.testing.conformance-timing
+  section: checking-independent-inputs
+  declaration: PackageLoadError
 - name: packing-list.trn
   record: book.first-taste
   section: a-slightly-more-useful-program
@@ -7711,10 +7683,6 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: PATH
-- name: path
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: path
 - name: PATH
   record: tool.packages.command-line
   section: compilation-reuse
@@ -8857,6 +8825,10 @@ symbols:
   section: projection-gap-census
   declaration: Result
 - name: Result
+  record: internals.testing.conformance-timing
+  section: checking-independent-inputs
+  declaration: Result
+- name: Result
   record: lang.errors.handling
   section: structured-errors
   declaration: Result
@@ -9796,10 +9768,6 @@ symbols:
   record: std.collections
   section: collection-kinds
   declaration: set
-- name: severity
-  record: tool.packages.command-line
-  section: batch-check
-  declaration: severity
 - name: shared
   record: lang.classes.lifecycle
   section: lifecycle
@@ -11248,6 +11216,10 @@ symbols:
   record: tool.source-intelligence
   section: language-server
   declaration: terrane/generatedRust
+- name: terrane_compiler
+  record: internals.testing.conformance-timing
+  section: checking-independent-inputs
+  declaration: terrane_compiler
 - name: terrane_compiler::rust_interop
   record: internals.projection.resolution
   section: subsystem-ownership
@@ -12691,10 +12663,6 @@ symbols:
 - name: warning
   record: std.logging
   section: events
-  declaration: warning
-- name: warning
-  record: tool.packages.command-line
-  section: batch-check
   declaration: warning
 - name: Weak
   record: internals.semantics.reference-provenance
