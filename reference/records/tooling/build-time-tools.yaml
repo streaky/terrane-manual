@@ -257,8 +257,10 @@ documentation:
                 the package fallback without losing the message. Diagnostics are reported in
                 response order, each against its own origin even when declarations come from
                 different files. Consumer-reported failures use `S2061`; process, malformed
-                protocol, and invalid source/span failures use `S2060`. Input, stdout, stderr,
-                and declaration interfaces are bounded to 16 MiB.
+                protocol, and invalid source/span failures use `S2060`. If a Terrane consumer
+                tool fails to compile, the enclosing error includes the tool compiler's
+                diagnostics with their own source locations and help, when available. Input,
+                stdout, stderr, and declaration interfaces are bounded to 16 MiB.
             - type: markdown
               markdown: |-
                 A consumer may ignore the request and use only its own external inputs. If it

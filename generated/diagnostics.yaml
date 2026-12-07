@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: c07b3d7c592ed1a2ad6b84d9e4c72c8e4c5d617d8b8383dcd292d386563f8461
+  input-sha256: ca49601ee47edcf4721045941ceb6d012a6b4fdb8e36f6a1fc7635701c1e9552
 format: 1
 generated: true
 diagnostics:
@@ -1037,20 +1037,20 @@ diagnostics:
   - package has no `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 710
+    line: 704
 - code: S2016
   messages:
   - package has more than one `main` function
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 729
+    line: 723
 - code: S2017
   messages:
   - Terrane library packages cannot declare a `main` function
   - cannot declare into compiler-owned namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 686
+    line: 680
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 953
   - path: crates/terrane-compiler/src/semantics/model.rs
@@ -1198,14 +1198,14 @@ diagnostics:
   - test function `{}` must be parameterless and return `none`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1273
+    line: 1291
 - code: S2052
   messages:
   - duplicate test identity `{}`
   - " },\n            if test_identity {\n                format!(\n                    "
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1139
+    line: 1157
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 449
 - code: S2053
@@ -1243,20 +1243,21 @@ diagnostics:
     editor tooling to run them
   - src/main.rs
   - "\n        && identity != "
-  - 'in `{}`: {}'
+  - " {\n        *message = format!("
+  - 'in `{}`: {message}'
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 797
+    line: 791
   - path: crates/terrane-compiler/src/consumer_tools.rs
     line: 492
   - path: crates/terrane-compiler/src/consumers.rs
     line: 1292
   - path: crates/terrane-compiler/src/tooling/consumer_preparation.rs
-    line: 223
-  - path: crates/terrane-compiler/src/tooling/consumer_preparation.rs
-    line: 334
-  - path: crates/terrane-compiler/src/tooling.rs
-    line: 3347
+    line: 224
+  - path: crates/terrane-compiler/src/tooling/diagnostic_origins.rs
+    line: 59
+  - path: crates/terrane-compiler/src/tooling/diagnostic_origins.rs
+    line: 60
 - code: S2061
   messages:
   - ", message).with_help(\n                    format!(\n                        "
@@ -1395,15 +1396,15 @@ diagnostics:
   - generated Rust `{}` is not canonical
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1513
+    line: 1531
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1542
+    line: 1560
 - code: S9005
   messages:
   - this is an internal compiler defect; report the source program and compiler version
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 551
+    line: 545
 - code: T0001
   messages:
   - type parameter requires a name

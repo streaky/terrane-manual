@@ -45,7 +45,10 @@ documentation:
             package-relative source path, source order, and function name. Recursive
             discovery skips compiler-owned `.trn` entries at every depth, including caches
             inside native integration fixtures. Their generated inventories are not authored
-            test units and do not need to be deleted before running tests.
+            test units and do not need to be deleted before running tests. Test identities
+            must be unique across tiers. For a cross-tier duplicate, discovery reports the
+            later declaration and gives the first declaration's file, line, and column in
+            the diagnostic help.
 
             `[testing]` may override each relative root. `[testing.profile]` explicitly
             selects a test profile name, capability allowlist, and panic policy; omitted
