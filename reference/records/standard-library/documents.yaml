@@ -141,7 +141,11 @@ documentation:
             `100`, and `-0.0` to `0`. Non-finite values cannot be encoded. Exact numbers
             admit at most 4,096 mantissa digits and exponent magnitudes at most 100,000,
             including the normalized exponent. Integer destination expansion is bounded by
-            the same digit limit.
+            the same digit limit. An integer with 22 or more decimal digits uses exact
+            scientific notation in `document-value.scalar` and `document-integer.text`.
+            These are canonical spellings, not digit-only input for a base-ten radix parser.
+            To obtain a numeric value from YAML, use `decode-typed-yaml` with an integer
+            destination.
 
             JSON parse and stringify honor `json-options.max-depth` and `max-bytes`;
             canonical JSON output is a separate operation. YAML parse options include depth,

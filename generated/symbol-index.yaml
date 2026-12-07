@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: e1b0477473cfdb9bf1dc282901426fef8997bb2138dcc3bcdab74a45fcb47d12
+  input-sha256: d0e515e453d966d1d561d6aa4e2a081754e83d36257e0c4f8bc14b2afd63ae3b
 format: 1
 generated: true
 symbols:
@@ -2303,6 +2303,14 @@ symbols:
   record: lang.functions.callable-types
   section: exact-metadata
   declaration: contracts
+- name: contracts.throwable_type_identities
+  record: lang.declarations.annotations
+  section: docs-and-metadata
+  declaration: contracts.throwable_type_identities
+- name: contracts.throwable_types
+  record: lang.declarations.annotations
+  section: docs-and-metadata
+  declaration: contracts.throwable_types
 - name: control-flow
   record: internals.testing.conformance-timing
   section: consolidation-boundaries
@@ -2671,6 +2679,10 @@ symbols:
   record: std.documents.typed-decoding
   section: opt-in
   declaration: decode-typed-json
+- name: decode-typed-yaml
+  record: std.documents.typed-decoding
+  section: dynamic-documents
+  declaration: decode-typed-yaml
 - name: decompose
   record: lang.numerics.floating-point
   section: operations
@@ -3007,6 +3019,10 @@ symbols:
   record: std.documents.typed-decoding
   section: opt-in
   declaration: document-encodable
+- name: document-integer.text
+  record: std.documents.typed-decoding
+  section: dynamic-documents
+  declaration: document-integer.text
 - name: document-result
   record: app.error-boundaries
   section: documents
@@ -3019,6 +3035,10 @@ symbols:
   record: std.logging
   section: events
   declaration: document-value
+- name: document-value.scalar
+  record: std.documents.typed-decoding
+  section: dynamic-documents
+  declaration: document-value.scalar
 - name: documentation
   record: lang.declarations.annotations
   section: docs-and-metadata
@@ -7108,6 +7128,10 @@ symbols:
   record: lang.namespaces.declarations
   section: namespace-paths
   declaration: nul
+- name: 'null'
+  record: lang.declarations.annotations
+  section: docs-and-metadata
+  declaration: 'null'
 - name: 'null'
   record: tool.source-intelligence
   section: language-server

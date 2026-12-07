@@ -221,6 +221,14 @@ documentation:
             from a missing default; consumers must not silently replace it with a new
             default. For explicit tool selection and declaration-interface export, see
             [[tool.build-time-tools#declaration-inputs]].
+
+            Callable `contracts.throwable_types` lists display names for the declared
+            bounds. For a namespace-sensitive check, use the corresponding entry in
+            `contracts.throwable_type_identities`: a nominal bound has its resolved
+            declaration identity (the base declaration for a generic application); a bound
+            without a nominal declaration has `null`. An empty list means no declared
+            bounds. These are declared contracts, not the errors inferred to escape the
+            body.
     - id: using-metadata
       title: Using metadata in build-time tools
       blocks:
