@@ -378,8 +378,9 @@ documentation:
             do not assert that those URLs are published. Archive extraction accepts a root
             `package.toml` or exactly one wrapper directory containing it. Safe extraction
             rejects links, devices and unsafe/conflicting paths, omits unhashed `.git` and
-            `.trn` directories, and skips global PAX metadata emitted by `git archive`.
-            Limits are 128 MiB downloaded, 512 MiB expanded ZIP file data or complete
+            `.trn` directories, and skips global PAX metadata emitted by `git archive`. ZIP
+            extraction checks local headers against the central directory before writing any
+            files. Limits are 128 MiB downloaded, 512 MiB expanded ZIP file data or complete
             decompressed tar stream, and 10,000 entries. Skipped contents still count toward
             resource limits. Hashes cover normalized extracted tree contents, not compressed
             archive bytes.

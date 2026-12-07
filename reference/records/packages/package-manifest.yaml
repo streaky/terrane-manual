@@ -386,14 +386,15 @@ documentation:
             a single wrapper directory; that wrapper is removed when it alone contains
             `package.toml`. A root manifest is also accepted; arbitrary recursive search is
             not. Extraction accepts regular files/directories, rejecting links, devices,
-            traversal and conflicting entries. Global PAX metadata from `git archive`
-            tarballs is consumed without creating a source file and counts toward the entry
-            limit. Unhashed `.git` and `.trn` directories are omitted from archives. Limits:
-            128 MiB compressed download, 512 MiB expanded ZIP file data or full decompressed
-            tar stream (including metadata, headers and padding), and 10,000 entries.
-            Skipped data still consumes the expansion budget. Hashes cover normalized
-            extracted package trees, not compressed archive bytes; Git and archive hashes
-            are required.
+            traversal and conflicting entries. ZIP archives whose local headers disagree
+            with the central directory are rejected before extraction. Global PAX metadata
+            from `git archive` tarballs counts toward the entry limit without creating a
+            source file. Unhashed `.git` and `.trn` directories are omitted from archives.
+            Limits: 128 MiB compressed download, 512 MiB expanded ZIP file data or full
+            decompressed tar stream (including metadata, headers and padding), and 10,000
+            entries. Skipped data still consumes the expansion budget. Hashes cover
+            normalized extracted package trees, not compressed archive bytes; Git and
+            archive hashes are required.
         - type: markdown
           markdown: |-
             The hash is not a Git object ID. It is the complete deterministic SHA-256 of
