@@ -88,10 +88,19 @@ class DiagnosticInventoryTests(unittest.TestCase):
                 'const TEST_DIR: &str = "L7890";\n', encoding="utf-8"
             )
 
+            lexer = root / "crates/terrane-lexer/src"
+            lexer.mkdir(parents=True)
+            (lexer / "scan.rs").write_text(
+                'fn lex() { diagnostic("L0016", "Lexer message retained"); }\n', encoding="utf-8"
+            )
+            (lexer / "tests.rs").write_text('const TEST: &str = "L9999";\n', encoding="utf-8")
             inventory = diagnostic_inventory(root)
 
         diagnostics = {item["code"]: item for item in inventory["diagnostics"]}
-        self.assertEqual(set(diagnostics), {"L1234", "L4321"})
+        self.assertEqual(set(diagnostics), {"L0016", "L1234", "L4321"})
+        self.assertEqual(diagnostics["L0016"]["sources"], [
+            {"path": "crates/terrane-lexer/src/scan.rs", "line": 1}
+        ])
         self.assertEqual(diagnostics["L1234"]["messages"], ["Production message retained"])
         self.assertEqual(diagnostics["L4321"]["messages"], ["Production after module"])
         self.assertEqual(diagnostics["L1234"]["sources"], [

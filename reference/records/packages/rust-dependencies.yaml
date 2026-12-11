@@ -738,6 +738,14 @@ documentation:
             rather than pinning them in its stored argument type. Read-only native text may
             need an owned Terrane text snapshot when the representations differ.
 
+            A native callback can pass an owned, boxed service to Terrane when its projected
+            interface is safe, transferable, and read-only, without inherited or associated
+            members. Terrane invokes methods on the service Rust supplied. An awaitable
+            method also needs proof that its future can leave the receiver and cross the
+            callback boundary. The supported proof recognizes the selected native
+            implementation's owned `Ready` future with a scalar or unit result; a method
+            being awaitable at an ordinary call site is not sufficient.
+
             Owning callback inputs do not imply support for returned native callback
             carriers; unsupported direct or nested callback results decline during
             projection rather than reaching backend validation. Native-to-source callback

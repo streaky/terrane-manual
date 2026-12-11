@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: ef592514bf489e02413d12d9501ae9a24071a965e71c6f3f817127de84733276
+  input-sha256: c018f70bcca7a5febd36092ac7e841ec2e6f662b8fddd3f2c42a38e4828af3da
 format: 1
 generated: true
 diagnostics:
@@ -8,113 +8,111 @@ diagnostics:
   messages:
   - invalid source character `{character}`
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1478
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 475
 - code: L0002
   messages:
   - unterminated block comment
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 514
+  - path: crates/terrane-lexer/src/scan.rs
+    line: 606
 - code: L0003
   messages:
   - mixed tabs and spaces in indentation
   - indentation style changes within the file
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1946
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1953
+  - path: crates/terrane-lexer/src/scan/layout.rs
+    line: 166
+  - path: crates/terrane-lexer/src/scan/layout.rs
+    line: 175
 - code: L0004
   messages:
   - inconsistent dedent
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1996
+  - path: crates/terrane-lexer/src/scan/layout.rs
+    line: 220
 - code: L0005
   messages:
   - identifier joiner cannot introduce a digits-only terminal unit; add spaces for an operator expression
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1172
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 187
 - code: L0006
   messages:
   - operator `{text}` cannot be left-attached; add a space before it
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1467
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 460
 - code: L0007
   messages:
   - unterminated bytes literal
-  - unterminated string literal
   - ";\n            self.at = open;\n            self.message = "
+  - unterminated string literal
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1140
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1381
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1618
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1749
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 53
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 344
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 475
 - code: L0008
   messages:
   - block string marker `>>` must be the final content on its line
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1394
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 383
 - code: L0009
   messages:
   - invalid numeric literal `{text}`; version one accepts decimal digits, one `.` fraction, `0x` hexadecimal,
     and `_` between digits
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1202
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 219
 - code: L0010
   messages:
   - '`//` cannot begin a comment inside a namespace path'
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1073
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 120
 - code: L0011
   messages:
   - namespace path separators must not have surrounding whitespace
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1452
+  - path: crates/terrane-lexer/src/scan/line.rs
+    line: 443
 - code: L0012
   messages:
   - invalid bytes escape; use `\\`, `\'`, `\n`, `\r`, `\t`, `\0`, or `\xHH`
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1121
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 31
 - code: L0013
   messages:
   - invalid escape in double-quoted string
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 941
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1840
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 113
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 567
 - code: L0014
   messages:
   - unterminated string interpolation
   - literal `}` in a double-quoted string must be doubled
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1620
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1738
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1778
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1823
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 346
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 464
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 504
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 549
 - code: L0015
   messages:
   - string interpolation may nest at most two levels
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 1720
+  - path: crates/terrane-lexer/src/scan/strings.rs
+    line: 446
 - code: L0016
   messages:
   - inline documentation must end with `]`
@@ -123,16 +121,16 @@ diagnostics:
   - documentation body does not match its required indentation
   - multiline documentation is missing its closing `]`
   sources:
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 777
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 808
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 817
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 832
-  - path: crates/terrane-compiler/src/lexer.rs
-    line: 842
+  - path: crates/terrane-lexer/src/scan/documentation.rs
+    line: 83
+  - path: crates/terrane-lexer/src/scan/documentation.rs
+    line: 114
+  - path: crates/terrane-lexer/src/scan/documentation.rs
+    line: 123
+  - path: crates/terrane-lexer/src/scan/documentation.rs
+    line: 138
+  - path: crates/terrane-lexer/src/scan/documentation.rs
+    line: 148
 - code: S0005
   messages:
   - duplicate namespace declaration
@@ -1286,32 +1284,32 @@ diagnostics:
   - ",\n        "
   sources:
   - path: crates/terrane-compiler/src/semantics/annotations.rs
-    line: 63
+    line: 64
 - code: S2111
   messages:
   - annotation is not repeatable
   sources:
   - path: crates/terrane-compiler/src/semantics/annotations.rs
-    line: 752
+    line: 753
 - code: S2112
   messages:
   - cyclic compile-time metadata constant
   sources:
   - path: crates/terrane-compiler/src/semantics/annotations.rs
-    line: 69
+    line: 70
 - code: S2113
   messages:
   - ", message, span)\n}\n\nfn literal_value(\n    unit: &SemanticUnit,\n    node: &SyntaxNode,\n    text:\
     \ &str,\n) -> Result<CompileTimeValue, SemanticFailure> {\n    if text == "
   sources:
   - path: crates/terrane-compiler/src/semantics/annotations.rs
-    line: 80
+    line: 81
 - code: S2114
   messages:
   - " {\n        return Ok(CompileTimeValue::None);\n    }\n    if matches!(text, "
   sources:
   - path: crates/terrane-compiler/src/semantics/annotations.rs
-    line: 88
+    line: 89
 - code: S2120
   messages: []
   sources:
@@ -2846,11 +2844,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/capabilities.rs
     line: 352
   - path: crates/terrane-compiler/src/semantics/macros.rs
-    line: 55
+    line: 51
   - path: crates/terrane-compiler/src/semantics/macros.rs
-    line: 74
+    line: 70
   - path: crates/terrane-compiler/src/semantics/macros.rs
-    line: 83
+    line: 79
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
     line: 1378
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs

@@ -459,12 +459,18 @@ def compiler_surface(compiler_root: Path) -> dict[str, Any]:
     return {"format": 1, "generated": True, "modules": modules}
 
 
-def diagnostic_inventory(compiler_root: Path) -> dict[str, Any]:
+def diagnostic_sources(compiler_root: Path) -> list[Path]:
+    sources = []
+    for crate in ("terrane-compiler", "terrane-lexer"):
+        root = compiler_root / "crates" / crate / "src"
+        sources.extend(path for path in sorted(root.rglob("*.rs"))
+                       if not is_test_source(path.relative_to(root)))
+    return sources
+
+
+def diagnostic_inventory(compiler_root: Path, sources: list[Path] | None = None) -> dict[str, Any]:
     found: dict[str, dict[str, Any]] = {}
-    source_root = compiler_root / "crates/terrane-compiler/src"
-    for path in sorted(source_root.rglob("*.rs")):
-        if is_test_source(path.relative_to(source_root)):
-            continue
+    for path in diagnostic_sources(compiler_root) if sources is None else sources:
         text = path.read_text(encoding="utf-8")
         source_text = diagnostic_source_text(text)
         for match in CODE_RE.finditer(text):
@@ -515,8 +521,9 @@ def outputs(root: Path, compiler_root: Path | None) -> dict[Path, str]:
         result[generated / "compiler-surface.yaml"] = dump_yaml(
             with_generation_metadata(compiler_surface(compiler_root), inputs + compiler_inputs, root)
         )
+        sources = diagnostic_sources(compiler_root)
         result[generated / "diagnostics.yaml"] = dump_yaml(
-            with_generation_metadata(diagnostic_inventory(compiler_root), inputs + compiler_inputs, root)
+            with_generation_metadata(diagnostic_inventory(compiler_root, sources), inputs + sources, root)
         )
     return result
 
