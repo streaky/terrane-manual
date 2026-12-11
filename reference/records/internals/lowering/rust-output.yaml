@@ -31,8 +31,8 @@ documentation:
           source: diagrams/rust-lowering.yaml
           style: diagrams/styles/editorial-light.yaml
           alt: >-
-            The checked semantic model lowers to Rust-oriented IR, which emits
-            readable Rust modules. Cargo and rustc build the native artifact.
+            The checked Terrane program lowers to Rust-oriented IR, which emits readable
+            Rust modules. Cargo and rustc build the native artifact.
         - type: markdown
           markdown: |-
             Terrane uses Rust as a native compilation target rather than as a foreign
@@ -41,6 +41,17 @@ documentation:
             scalar values and functions lower directly where Rust preserves the Terrane
             contract; operations needing additional semantics use selectively included
             support code.
+
+            Both ordinary builds and test runners enter the Rust backend through the checked
+            Terrane program. The lexer supplies tokens and source locations; parsing and
+            semantic analysis resolve names, types and obligations before lowering. The
+            program exposes declarations with their checked contracts, statement and
+            expression operations, and the package's runtime requirements. Its operations
+            borrow operands and source spans rather than copying a second tree. Backend
+            helpers can still consult those operands and the checker's evidence when
+            selecting a Rust representation. This in-memory IR is not the portable,
+            body-free interface used to describe dependencies, and it is not a bytecode
+            interpreter.
 
             Split output places required runtime infrastructure in a sibling `.support.rs`
             file, with a deterministic vendored-support-crate manifest. When no support code

@@ -9,6 +9,9 @@ nodes:
   - id: semantic-model
     label: Checked semantic model
     kind: input
+  - id: checked-program
+    label: Checked Terrane program
+    kind: process
   - id: rust-ir
     label: Rust-oriented IR
     kind: process
@@ -21,8 +24,12 @@ nodes:
     kind: output
     role: success
 edges:
-  - id: lower
+  - id: select
     from: semantic-model
+    to: checked-program
+    relation: produces
+  - id: lower
+    from: checked-program
     to: rust-ir
     relation: lowers
   - id: emit
