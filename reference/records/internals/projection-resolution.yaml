@@ -298,16 +298,19 @@ documentation:
             ambiguous, or unavailable owners are skipped or declined rather than guessed.
             Emitted Rust continues to name the declared facade.
 
-            Full compiler package analysis, including the language server's full diagnostics
-            analysis, resolves without a source-demand filter. For editor requests that use
-            a filtered projection, the language server overlays the unsaved document before
-            deriving `/deps` demands. The filter and its demand set affect projection
-            identity, not the durable lock or removal history. The manifest component of
-            projection identity is the generated Cargo manifest for the effective native
-            dependency graph. Changing only a declaration consumer's selection does not
-            invalidate that graph. On upgrade from the former identity based on the entire
-            Terrane manifest, retained native projections miss once. This does not require
-            deleting the dependency lock or clearing the separate Rustdoc cache.
+            Full package analysis resolves without a source-demand filter. Editor
+            completion, hover and signature help read the native declarations retained by
+            the document's analysis snapshot, including after a caller type error. They do
+            not reopen the package and project it a second time. If preparation never
+            reached native projection, there is no native inventory for those requests. For
+            consumers that explicitly request a filtered projection, the filter and demand
+            set affect projection identity, not the durable lock or removal history. The
+            manifest component of projection identity is the generated Cargo manifest for
+            the effective native dependency graph. Changing only a declaration consumer's
+            selection does not invalidate that graph. On upgrade from the former identity
+            based on the entire Terrane manifest, retained native projections miss once.
+            This does not require deleting the dependency lock or clearing the separate
+            Rustdoc cache.
 
             Rustdoc metadata has a separate cache so projection schema or source-demand
             changes need not rerun Rustdoc. Its identity includes the generated Cargo

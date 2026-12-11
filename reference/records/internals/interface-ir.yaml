@@ -28,11 +28,13 @@ documentation:
             expose the Terrane interface we intended? Its two producers read independently
             authored Terrane declarations and already-generated Rustdoc JSON. Both produce
             an `Interface`; the Rust producer also records gaps. The crate does not resolve
-            Cargo packages or implement calls. The compiler still builds its own projection,
-            not by reading this artifact.
+            Cargo packages or execute calls. The compiler uses in-memory contracts; it does
+            not invoke the standalone converter or read its human-facing YAML.
 
             The experimental `terrane-interface/2` YAML format describes Terrane namespaces,
-            imports, functions, classes and interfaces. For example, the ledger fixture's
+            imports, functions, classes, interfaces, enums, macros and descriptor fields.
+            Callable types preserve invocation authority, parameter order, asynchronous
+            execution and the throwable bound. For example, the ledger fixture's
             `Lookup.finish` is a consuming async method with an optional unsigned result and
             a typed `Fault` error. Comparing its name alone would miss a change to any of
             those promises. Documentation and optional Terrane function or class-method body
@@ -46,6 +48,15 @@ documentation:
             YAML null. The reader rejects unknown fields and duplicate keys. This artifact
             is not a native binding, a checked program, or a stable compiler interchange
             format.
+
+            A native call also needs a binding produced for the selected native build. The
+            binding pairs the declaration identity and semantic signature with a native
+            target and conversion plan. A documentation edit does not change that signature;
+            an identical signature in another build cannot authorize reuse. For a mutable
+            receiver taking a checked native integer, evaluating and narrowing the argument
+            precede acquiring the mutable receiver guard. A failed conversion must not enter
+            the method. These are binding and execution guarantees, not properties of the
+            public `int` type.
     - id: producers
       title: Convert a surface and interpret gaps
       blocks:
