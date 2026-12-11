@@ -427,10 +427,13 @@ documentation:
 
             Rust performs matching and expansion. Terrane neither interprets macro_rules nor
             infers a universal callable signature from a macro declaration. Arguments remain
-            expressions: expansion may repeat, ignore, or conditionally evaluate them. Named
-            arguments, arbitrary token-tree syntax, and declaration-generating invocations
-            are not this expression-call interface. Macros that generate ordinary public
-            declarations continue through normal Rustdoc projection.
+            expressions: expansion may repeat, ignore, or conditionally evaluate them. If an
+            evaluated argument fails, the error propagates through the caller's normal error
+            path, including any enclosing `finally`. An argument the expansion skips cannot
+            raise an error. Named arguments, arbitrary token-tree syntax, and
+            declaration-generating invocations are not this expression-call interface.
+            Macros that generate ordinary public declarations continue through normal
+            Rustdoc projection.
 
             Macro arguments are not automatically borrowed. If a macro requires an
             identity-preserving native loan, bind `borrowed = ref value` locally and pass

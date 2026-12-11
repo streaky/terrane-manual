@@ -49,6 +49,12 @@ documentation:
             is not a native binding, a checked program, or a stable compiler interchange
             format.
 
+            Rendering descriptor fields must preserve their access, name and type together.
+            In declaration text, a leading `static` or `constant` selects field access, so
+            an instance field with either name cannot be rendered. The renderer reports an
+            error rather than publishing a declaration that would parse as a different
+            field.
+
             A native call also needs a binding produced for the selected native build. The
             binding pairs the declaration identity and semantic signature with a native
             target and conversion plan. A documentation edit does not change that signature;
