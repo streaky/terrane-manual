@@ -1,0 +1,136 @@
+format: 1
+id: internals.projection.interface-ir
+kind: topic
+surface: null
+lifecycle:
+  status: current
+  stability: experimental
+  since: "0.1"
+  deprecated-since: null
+  removed-in: null
+  replacement: null
+documentation:
+  status: complete
+  title: Terrane interface IR and shared Rust interop rules
+  summary: >-
+    Explains what terrane-interface-ir produces, which declaration rules terrane-ir-interop shares with the compiler, and how to test a projection change at the right boundary.
+  tags:
+    - compiler-internals
+    - dependencies
+    - projection
+  sections:
+    - id: artifact
+      title: terrane-interface-ir — the declaration artifact
+      blocks:
+        - type: markdown
+          markdown: |-
+            `terrane-interface-ir` answers a declaration question: does a Rust package
+            expose the Terrane interface we intended? Its two producers read independently
+            authored Terrane declarations and already-generated Rustdoc JSON. Both produce
+            an `Interface`; the Rust producer also records gaps. The crate does not resolve
+            Cargo packages or implement calls. The compiler still builds its own projection,
+            not by reading this artifact.
+
+            The experimental `terrane-interface/2` YAML format describes Terrane namespaces,
+            imports, functions, classes and interfaces. For example, the ledger fixture's
+            `Lookup.finish` is a consuming async method with an optional unsigned result and
+            a typed `Fault` error. Comparing its name alone would miss a change to any of
+            those promises. Documentation and optional Terrane function or class-method body
+            strings also participate in equality. Use `Interface::strip_bodies` on both
+            inputs when comparing signatures and documentation alone. The converter
+            transports body text; it does not type-check it or synthesize bodies from
+            Rustdoc.
+
+            Compare decoded interfaces, not arbitrary YAML spellings. Named declarations are
+            keyed by name; parameter order matters. Omit an absent field rather than writing
+            YAML null. The reader rejects unknown fields and duplicate keys. This artifact
+            is not a native binding, a checked program, or a stable compiler interchange
+            format.
+    - id: producers
+      title: Convert a surface and interpret gaps
+      blocks:
+        - type: markdown
+          markdown: |-
+            From the workspace root, build the standalone tool and try the ledger fixture.
+            The first comparison checks the Rust producer against a separately written
+            Terrane contract. The second checks that rendering and reading that artifact
+            preserves it. A successful round trip alone cannot detect a wrong projection:
+            both directions could preserve the same wrong declaration.
+        - type: example
+          language: console
+          mode: illustrative
+          source: |-
+            work=$(mktemp -d)
+            fixture=crates/terrane-interface-ir/tests/fixtures
+            rustdoc +nightly-2026-10-02 --edition=2024 --crate-type lib --crate-name ledger -Z unstable-options --output-format json -o "$work" "$fixture/ledger.rs"
+            cargo build --offline -p terrane-interface-ir
+            ir=target/debug/terrane-interface-ir
+            "$ir" from-rustdoc "$work/ledger.json" ledger > "$work/native.yaml"
+            "$ir" from-terrane "$fixture/ledger.trn" > "$work/expected.yaml"
+            diff -u "$work/expected.yaml" "$work/native.yaml"
+            "$ir" to-terrane "$work/native.yaml" > "$work/rendered.trn"
+            "$ir" from-terrane "$work/rendered.trn" > "$work/reread.yaml"
+            diff -u "$work/native.yaml" "$work/reread.yaml"
+        - type: markdown
+          markdown: |-
+            The library returns `Projection { interface, gaps }` for Rustdoc. The CLI
+            reports omitted native paths and reasons separately on stderr; by default it
+            fails rather than writing a partial interface. Use `--allow-gaps` only when the
+            representable subset is wanted. To follow a reexport, `--dependency` takes the
+            root document's external crate ID, the defining JSON document, and the
+            caller-visible absolute Terrane namespace (or `-` for no direct binding).
+            Supplying the definition lets the producer inspect an item; it does not grant a
+            caller permission to name it.
+    - id: shared-rules
+      title: terrane-ir-interop — rules shared by both producers
+      blocks:
+        - type: markdown
+          markdown: |-
+            The compiler and the standalone Rustdoc producer both depend on
+            `terrane-ir-interop`. This library classifies native declarations: for example,
+            it distinguishes invocation through `Fn`, `FnMut` or `FnOnce` from storage in
+            `Box` or `Arc`. It does not serialize an `Interface` or decide whether a
+            particular closure can capture a borrowed value. The compiler knows the capture
+            and checks it at the call site; the standalone producer has no such caller.
+
+            For a smaller example, recognize a vector by its defining standard collection
+            path, not a user type named `Vec`. After substituting the element, the shared
+            storage rule selects bytes for native `u8` and list storage otherwise. Put
+            changes to that distinction in the shared crate, not in separate name checks in
+            the two consumers. Package discovery, graph-specific Rust proofs, diagnostics at
+            a caller's span, and lowering a checked operation into Rust are not shared
+            classification rules. See [[internals.projection.resolution]] for the compiler
+            path.
+    - id: evidence
+      title: Where to test a change
+      blocks:
+        - type: markdown
+          markdown: |-
+            Test the shared classification in `terrane-ir-interop`, the resulting Terrane
+            declaration in `terrane-interface-ir/tests/surfaces`, and the executing or
+            rejected caller in compiler conformance. In a surface specimen, `expected.trn`
+            is an independent contract. When present, `projected.trn` records a reviewed
+            partial result; it is not the target. For an unexpected omission, inspect the
+            native gap report before changing the expectation.
+
+            The default `baseline` gate checks that the frozen outcomes remain accurate,
+            including known gaps. `TERRANE_SURFACE_GATE=model` asks whether all reviewed
+            contracts can be represented; `projection` additionally requires matching
+            projections and no reported native gaps. `CORPUS.md` in the producer crate
+            documents these gates and how to retain their artifacts. `EXTRACTION.md` records
+            who owns each rule, not whether every declaration can be emitted. None of these
+            checks replaces executing a Terrane caller against the native package.
+  see-also:
+    - internals.projection.resolution
+    - tool.packages.rust-dependencies
+provenance:
+  specification: []
+  conformance:
+    - crates/terrane-interface-ir/tests/rust_surfaces.rs
+    - crates/terrane-interface-ir/tests/conversion.rs
+  compiler: null
+implementation:
+  compiler:
+    - crates/terrane-interface-ir/src/lib.rs
+    - crates/terrane-interface-ir/src/main.rs
+    - crates/terrane-ir-interop/src/lib.rs

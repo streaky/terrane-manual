@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: d8614a5c8cedb92a02b73e85f61daa5ebedd25ec42a5ca3d7dc7c2806d3c2a5a
+  input-sha256: 1f25b605fa20e8d06cf070a266922bf5e238179c4448508b77ee63a11c4b18b9
 format: 2
 generated: true
 records:
@@ -3794,6 +3794,38 @@ records:
     title: Rust-interop subsystem ownership
     sections: []
   declaration-synopsis: []
+- id: internals.projection.interface-ir
+  title: Terrane interface IR and shared Rust interop rules
+  summary: Explains what terrane-interface-ir produces, which declaration rules terrane-ir-interop shares
+    with the compiler, and how to test a projection change at the right boundary.
+  kind: topic
+  manual: reference
+  group: Compiler internals
+  position: 104
+  source: reference/records/internals/interface-ir.yaml
+  lifecycle-status: current
+  documentation-status: complete
+  surface: null
+  provenance:
+    specification: []
+    conformance:
+    - crates/terrane-interface-ir/tests/rust_surfaces.rs
+    - crates/terrane-interface-ir/tests/conversion.rs
+    compiler: null
+  sections:
+  - id: artifact
+    title: terrane-interface-ir — the declaration artifact
+    sections: []
+  - id: producers
+    title: Convert a surface and interpret gaps
+    sections: []
+  - id: shared-rules
+    title: terrane-ir-interop — rules shared by both producers
+    sections: []
+  - id: evidence
+    title: Where to test a change
+    sections: []
+  declaration-synopsis: []
 - id: internals.projection.namespace-overlays
   title: Projection namespace overlays
   summary: Explains how one directly declared Rust dependency may contribute a feature-gated module to
@@ -3802,7 +3834,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 104
+  position: 105
   source: reference/records/internals/projection-namespace-overlays.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3835,7 +3867,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 105
+  position: 106
   source: reference/records/internals/integration-boundaries.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3882,7 +3914,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 106
+  position: 107
   source: reference/records/internals/observability-runtime.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3909,7 +3941,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 107
+  position: 108
   source: reference/records/internals/build-toolchain-profiles.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3943,7 +3975,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 108
+  position: 109
   source: reference/records/internals/semantic-return-validation.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3967,7 +3999,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 109
+  position: 110
   source: reference/records/internals/collection-lifetime.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -3998,7 +4030,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 110
+  position: 111
   source: reference/records/internals/proof-guided-lowering.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -4091,7 +4123,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 111
+  position: 112
   source: reference/records/internals/call-layout.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -4123,7 +4155,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 112
+  position: 113
   source: reference/records/internals/diagnostics/source-projection.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -4146,7 +4178,7 @@ records:
   kind: topic
   manual: reference
   group: Compiler internals
-  position: 113
+  position: 114
   source: reference/records/internals/lowering/rust-output.yaml
   lifecycle-status: current
   documentation-status: complete
@@ -4186,7 +4218,7 @@ records:
   kind: topic
   manual: reference
   group: Future designs
-  position: 114
+  position: 115
   source: reference/records/internals/future/decorative-modifiers.yaml
   lifecycle-status: planned
   documentation-status: complete

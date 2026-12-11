@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: d8614a5c8cedb92a02b73e85f61daa5ebedd25ec42a5ca3d7dc7c2806d3c2a5a
+  input-sha256: 1f25b605fa20e8d06cf070a266922bf5e238179c4448508b77ee63a11c4b18b9
 format: 1
 generated: true
 symbols:
@@ -697,6 +697,10 @@ symbols:
   section: representation-identity
   declaration: Arc
 - name: Arc
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: Arc
+- name: Arc
   record: internals.projection.resolution
   section: callbacks
   declaration: Arc
@@ -992,6 +996,10 @@ symbols:
   record: std.text-bytes-codecs
   section: compiler-synopsis
   declaration: function base64-url base64-codec
+- name: baseline
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: baseline
 - name: become
   record: lang.lexical-structure.keywords
   section: implementation-language-keywords
@@ -1088,6 +1096,10 @@ symbols:
   record: book.values-and-names
   section: giving-a-value-a-name
   declaration: box
+- name: Box
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: Box
 - name: Box
   record: internals.projection.resolution
   section: callbacks
@@ -2395,6 +2407,10 @@ symbols:
   record: internals.projection.resolution
   section: destination-results
   declaration: core::io
+- name: CORPUS.md
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: CORPUS.md
 - name: cosine
   record: lang.numerics.floating-point
   section: operations
@@ -3479,6 +3495,10 @@ symbols:
   record: std.process
   section: process
   declaration: exit-status
+- name: expected.trn
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: expected.trn
 - name: expired
   record: std.time
   section: deadlines
@@ -3511,6 +3531,10 @@ symbols:
   record: lang.classes.fields
   section: declaration
   declaration: external-name
+- name: EXTRACTION.md
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: EXTRACTION.md
 - name: f
   record: tool.source-intelligence
   section: language-server
@@ -3643,6 +3667,10 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: 'false'
+- name: Fault
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: Fault
 - name: fetch_one
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -4313,6 +4341,10 @@ symbols:
   section: dependencies
   declaration: Fn
 - name: Fn
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: Fn
+- name: Fn
   record: internals.projection.resolution
   section: callbacks
   declaration: Fn
@@ -4333,6 +4365,10 @@ symbols:
   section: dependencies
   declaration: FnMut
 - name: FnMut
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: FnMut
+- name: FnMut
   record: internals.projection.resolution
   section: callbacks
   declaration: FnMut
@@ -4347,6 +4383,10 @@ symbols:
 - name: FnOnce
   record: book.namespaces-imports-and-packages
   section: dependencies
+  declaration: FnOnce
+- name: FnOnce
+  record: internals.projection.interface-ir
+  section: shared-rules
   declaration: FnOnce
 - name: FnOnce
   record: internals.projection.resolution
@@ -5456,6 +5496,14 @@ symbols:
   record: tool.packages.terrane-packages
   section: package-manifest
   declaration: integration
+- name: Interface
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: Interface
+- name: Interface
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: Interface
 - name: interface
   record: lang.declarations.modifiers
   section: validation
@@ -5464,6 +5512,10 @@ symbols:
   record: lang.lexical-structure.keywords
   section: structural-words
   declaration: interface
+- name: Interface::strip_bodies
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: Interface::strip_bodies
 - name: interfaces
   record: tool.packages.command-line
   section: declaration-interface
@@ -6072,6 +6124,10 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: long-name
+- name: Lookup.finish
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: Lookup.finish
 - name: lossy
   record: lang.numerics.conversion
   section: numeric-coercion
@@ -8199,6 +8255,14 @@ symbols:
   record: internals.projection.resolution
   section: native-receiver-regions
   declaration: projected-query-chain
+- name: projected.trn
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: projected.trn
+- name: projection
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: projection
 - name: projection-history
   record: internals.testing.conformance-timing
   section: generated-crate-isolation
@@ -11156,6 +11220,34 @@ symbols:
   record: tool.packages.rust-dependencies
   section: integration-boundaries
   declaration: terrane-integration-adapters
+- name: terrane-interface-ir
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: terrane-interface-ir
+- name: terrane-interface-ir
+  record: internals.projection.resolution
+  section: subsystem-ownership
+  declaration: terrane-interface-ir
+- name: terrane-interface-ir/tests/surfaces
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: terrane-interface-ir/tests/surfaces
+- name: terrane-interface/2
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: terrane-interface/2
+- name: terrane-ir-interop
+  record: internals.projection.interface-ir
+  section: evidence
+  declaration: terrane-ir-interop
+- name: terrane-ir-interop
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: terrane-ir-interop
+- name: terrane-ir-interop
+  record: internals.projection.resolution
+  section: subsystem-ownership
+  declaration: terrane-ir-interop
 - name: terrane-language-server
   record: tool.editor-support
   section: editor-support
@@ -12089,6 +12181,10 @@ symbols:
   section: payload-enums
   declaration: u64
 - name: u8
+  record: internals.projection.interface-ir
+  section: shared-rules
+  declaration: u8
+- name: u8
   record: internals.projection.resolution
   section: destination-results
   declaration: u8
@@ -12607,6 +12703,10 @@ symbols:
 - name: Vec
   record: internals.optimization.proof-guided-lowering
   section: sequential-pipelines
+  declaration: Vec
+- name: Vec
+  record: internals.projection.interface-ir
+  section: shared-rules
   declaration: Vec
 - name: Vec::push
   record: internals.optimization.proof-guided-lowering

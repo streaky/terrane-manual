@@ -740,14 +740,16 @@ documentation:
 
             A native callback can pass a boxed service to Terrane when its projected
             interface is safe and `Send`, with no resource-drop requirement, associated
-            types, or inherited methods. Each method must be safe, take only a shared
-            receiver (no arguments), and return an owned, infallible result that the adapter
-            can represent. Terrane invokes the methods on the service Rust supplied.
+            types, or non-capability supertraits (even empty ones). Each method must be
+            safe, take only a shared receiver (no arguments), and return an owned,
+            infallible result that the adapter can represent. Terrane invokes the methods on
+            the service Rust supplied.
 
             An awaitable method must return a concrete native factory type that the compiler
             can name without unresolved type parameters. In the native build selected for
-            the caller, the converted future must be `Send + 'static` and produce the
-            projected result type. Being awaitable at an ordinary call site, or having a
+            the caller, the converted future must be `Send + 'static` and produce the native
+            output expected by the adapter. The adapter converts that output to the Terrane
+            result after awaiting it. Being awaitable at an ordinary call site, or having a
             transferable future in a documentation build alone, does not establish that the
             future can cross the callback boundary.
 

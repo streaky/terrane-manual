@@ -1935,11 +1935,19 @@ documentation:
             beneath the lowering module so it can share emitter internals without exposing
             those internals across compiler phases.
 
-            New Rust-interop behavior belongs in this subsystem. Existing adjacent
-            responsibilities discovered while changing it must be moved here or retain a
-            documented language-wide ownership reason and a narrow interface. Compatibility
-            aliases and forwarding facades are not a substitute for migrating callers.
+            Put native declaration rules shared by the compiler and standalone producer in
+            `terrane-ir-interop`; keep graph resolution, call-site checks, and wrapper
+            planning in their compiler owners. The standalone `terrane-interface-ir`
+            producer tests the declaration contract; it does not feed the compiler's
+            projection cache. See [[internals.projection.interface-ir]] for the artifact and
+            the evidence each crate owns.
+
+            When changing a projection rule, move related responsibilities to their owning
+            crate or module. If one must remain language-wide, document why and keep its
+            interface narrow. Migrate callers directly; compatibility aliases and forwarding
+            facades are not substitutes for that migration.
   see-also:
+    - internals.projection.interface-ir
     - tool.packages.rust-dependencies
     - internals.projection.namespace-overlays
     - internals.integration-boundaries
