@@ -178,12 +178,14 @@ documentation:
             ignored `.trn/terrane-projection.generated.trn` under the package root is the
             current projection inventory and compiler-owned source container. Ordinary
             commands deterministically refresh its required-first report, application demand
-            sites, and separately syntax-validated nominal source units. Changed dependency
-            version, feature set, target, rustdoc toolchain, projection schema, generated
-            private owner edge, or admitted/declined inventory may change current projection
-            output even when authored Terrane source is unchanged. Never edit the dependency
-            lock or generated inventory to manufacture availability; regenerate them through
-            the compiler.
+            sites, and rendered nominal source units. Projection screens candidate member
+            renderings for syntax; semantic checking uses published typed declarations
+            rather than reparsing the report. Changed dependency version, feature set,
+            target, rustdoc toolchain, projection schema, generated private owner edge, or
+            admitted/declined inventory may change current projection output even when
+            authored Terrane source is unchanged. Never edit the dependency lock or
+            generated inventory to manufacture availability; regenerate them through the
+            compiler.
 
             A fallible native member's `throws` clause names the admitted Terrane error
             type. When projection admits only a generic error channel, it names
@@ -192,14 +194,10 @@ documentation:
             to `dependency-error` does not accept an unrelated typed error. This does not
             make new Rust functions projectable.
 
-            Custom JSON target specifications are currently unsupported for dependency
-            projection. The pinned nightly Cargo requires the unstable `-Zjson-target-spec`
-            gate, which projection does not enable. Resolving a relative JSON `build.target`
-            from its configuration origin only establishes path selection, not a working
-            custom-target compilation pipeline. Relative JSON paths in `CARGO_BUILD_TARGET`
-            are forwarded unchanged rather than rebased to the invoking directory and must
-            not be assumed to resolve from the application root. Use the normal host-target
-            workflow.
+            Dependency projection does not enable Cargo's unstable `-Zjson-target-spec`
+            feature. Terrane rejects both absolute and relative JSON target paths before
+            fetching dependencies or consulting the projection cache. Select a built-in Rust
+            target triple instead.
     - id: imports
       title: Importing admitted members
       blocks:

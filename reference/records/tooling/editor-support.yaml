@@ -192,10 +192,10 @@ documentation:
             `Generated source unit` markers delimit ordinary one-namespace Terrane units.
             When the physical container is opened for inspection, the language server
             suppresses both whole-file namespace-count and duplicate-namespace diagnostics
-            caused solely by viewing those virtual units as one document. Package analysis
-            separately syntax-validates each generated unit. Ordinary namespace-less,
-            duplicate-namespace, or multi-namespace authored files continue to receive their
-            diagnostics.
+            caused solely by viewing those virtual units as one document. Analysis checks
+            against published typed declarations rather than reparsing the report. Ordinary
+            namespace-less, duplicate-namespace, or multi-namespace authored files continue
+            to receive their diagnostics.
 
             Dependency-import lookup has one advisory limitation. If the same local name is
             imported from two `/deps` namespaces in one file, hover and signature help use

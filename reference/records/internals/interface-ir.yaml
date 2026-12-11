@@ -57,6 +57,14 @@ documentation:
             precede acquiring the mutable receiver guard. A failed conversion must not enter
             the method. These are binding and execution guarantees, not properties of the
             public `int` type.
+
+            Package analysis checks callers against published typed declarations, not the
+            rendered projection report. Supported native calls validate the paired binding
+            and resolve caller-dependent obligations during checking. A missing or
+            mismatched binding is not permission to rediscover it. Ordinary builds and test
+            tiers lower executable code through the same checked-program boundary without
+            reopening Rustdoc. Editor diagnostics share the checker; completion and
+            signature help use the published inventory even when caller checking fails.
     - id: producers
       title: Convert a surface and interpret gaps
       blocks:

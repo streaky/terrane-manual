@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 979e78734067e106665e333950e79a37661c9a3e2ac2490e87e25f1ece18691f
+  input-sha256: 92ff57b9b2d313fcdf77b08503861edb1ac2dcb1df7056a2efb11f84875970f1
 format: 1
 generated: true
 symbols:
@@ -1196,10 +1196,6 @@ symbols:
   record: internals.projection.resolution
   section: identity
   declaration: build.target
-- name: build.target
-  record: tool.packages.rust-dependencies
-  section: workflow
-  declaration: build.target
 - name: builder
   record: lang.functions.fluent-apis
   section: consuming-builders
@@ -1403,10 +1399,6 @@ symbols:
 - name: CARGO_BUILD_TARGET
   record: internals.projection.resolution
   section: identity
-  declaration: CARGO_BUILD_TARGET
-- name: CARGO_BUILD_TARGET
-  record: tool.packages.rust-dependencies
-  section: workflow
   declaration: CARGO_BUILD_TARGET
 - name: CARGO_ENCODED_RUSTFLAGS
   record: tool.profiling
@@ -2782,6 +2774,10 @@ symbols:
 - name: dependency-error
   record: manual.changelog.unreleased
   section: changes-2026-11-14
+  declaration: dependency-error
+- name: dependency-error
+  record: manual.changelog.unreleased
+  section: changes-2026-12-11
   declaration: dependency-error
 - name: dependency-error
   record: tool.packages.rust-dependencies
@@ -11807,6 +11803,10 @@ symbols:
 - name: throws
   record: manual.changelog.unreleased
   section: changes-2026-11-14
+  declaration: throws
+- name: throws
+  record: manual.changelog.unreleased
+  section: changes-2026-12-11
   declaration: throws
 - name: throws
   record: tool.packages.native-interop
