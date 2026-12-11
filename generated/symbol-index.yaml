@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: b3011741185a9f7e5859f78165b47a4bf0f017ea8e1979ec8c313c7e8ab31277
+  input-sha256: 979e78734067e106665e333950e79a37661c9a3e2ac2490e87e25f1ece18691f
 format: 1
 generated: true
 symbols:
@@ -2772,6 +2772,10 @@ symbols:
   section: destination-results
   declaration: dependency-error
 - name: dependency-error
+  record: internals.projection.resolution
+  section: projection-gap-census
+  declaration: dependency-error
+- name: dependency-error
   record: lang.errors.contracts
   section: throwable-inference
   declaration: dependency-error
@@ -3379,10 +3383,6 @@ symbols:
   record: tool.packages.rust-dependencies
   section: async-projected-calls
   declaration: Error
-- name: error
-  record: tool.packages.rust-dependencies
-  section: workflow
-  declaration: error
 - name: error-holder
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
@@ -8903,10 +8903,6 @@ symbols:
 - name: Result
   record: internals.projection.resolution
   section: interface-impls
-  declaration: Result
-- name: Result
-  record: internals.projection.resolution
-  section: projection-gap-census
   declaration: Result
 - name: Result
   record: internals.testing.conformance-timing

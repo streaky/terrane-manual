@@ -185,12 +185,12 @@ documentation:
             lock or generated inventory to manufacture availability; regenerate them through
             the compiler.
 
-            The generated nominal-source inventory currently summarizes every fallible
-            native member as `throws dependency-error`; that text does not identify its
-            actual typed or fallback error channel. Inspect the function `error` fields in
-            `.trn/dependencies/projection.json` and verify authored `throws`/catch contracts
-            when reviewing channel changes. Improving this display is separate from the
-            error-selection policy.
+            A fallible native member's `throws` clause names the admitted Terrane error
+            type. When projection admits only a generic error channel, it names
+            `dependency-error` instead. Passing an already projected function to a callable
+            parameter checks the same bound as calling it directly; a parameter restricted
+            to `dependency-error` does not accept an unrelated typed error. This does not
+            make new Rust functions projectable.
 
             Custom JSON target specifications are currently unsupported for dependency
             projection. The pinned nightly Cargo requires the unstable `-Zjson-target-spec`

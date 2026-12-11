@@ -1739,11 +1739,11 @@ documentation:
             remains compiler-backed and lowers directly to its canonical native
             associated-constant path. Universal panic translation is implicit for projected
             calls and is not repeated as `throws dependency-panic` on every generated
-            declaration. Projected Rust `Result` declarations retain a generic
-            `throws dependency-error` inventory marker; native admission metadata selects
-            the actual admitted typed error identity or supported standard-library fallback
-            at the boundary. Projection parses each candidate declaration before admitting
-            it to the generated unit. Admitted members whose rendered declaration is not yet
+            declaration. A fallible native declaration publishes its admitted Terrane error
+            identity, or `dependency-error` for the generic channel. The checker uses that
+            bound for direct calls and callable values without resolving the native target
+            again. Projection parses each candidate declaration before admitting it to the
+            generated unit. Admitted members whose rendered declaration is not yet
             syntax-valid remain adjacent inert comments with the exact parser rejection.
             Public native members that remain unavailable are likewise retained immediately
             inside the owning class as inert comments with their native path, recoverable
