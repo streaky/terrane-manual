@@ -104,6 +104,16 @@ documentation:
             A `for` loop over a referenced collection borrows the collection for traversal.
             The iteration variable is a logical value snapshot; moving or mutating the owner
             while that traversal is live is rejected.
+
+            A `list of ref string` keeps a borrow alive even when you append through a field
+            or a mutable reference to the list. Finish using the list and any closure that
+            captures it before moving the string. The same rule applies before consuming a
+            borrowed owner with `await`. Otherwise the compiler reports `T0059`, even if you
+            never read the original reference again.
+
+            What matters is what the container stores. Appending a `ref string` to a
+            `list of string` copies the string into the list. Reading that list later does
+            not keep the original string borrowed.
     - id: repeated-use
       title: Why repeated by-value use can fail
       blocks:
