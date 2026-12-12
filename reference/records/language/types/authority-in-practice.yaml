@@ -122,6 +122,13 @@ documentation:
             does not borrow from that argument just because the result type can hold
             references.
 
+            If a borrow made before an `if` can reach a holder on one branch and you read
+            that holder after the branches join, you cannot move the owner on the other
+            branch. Finish using the holder within the borrowing branch instead. Clearing a
+            field through a mutable method does not shorten the lifetime of the holder's
+            type arguments. Finish using the holder before moving the owner, even if that
+            field is now empty.
+
             Taking a list out of a holder preserves the list's existing borrows. You can
             move the emptied holder while using the list, but you cannot move the owners of
             the referenced values. Returning a reference to a field instead keeps the holder
