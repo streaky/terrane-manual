@@ -124,10 +124,13 @@ documentation:
 
             If a borrow made before an `if` can reach a holder on one branch and you read
             that holder after the branches join, you cannot move the owner on the other
-            branch. Finish using the holder within the borrowing branch instead. Clearing a
-            field through a mutable method does not shorten the lifetime of the holder's
-            type arguments. Finish using the holder before moving the owner, even if that
-            field is now empty.
+            branch while it keeps the same holder. You can finish using the holder within
+            the borrowing branch, or assign a fresh holder on the moving branch before the
+            paths join. That assignment can come before or after the move.
+
+            Clearing a field through a mutable method does not replace the whole holder or
+            shorten the lifetime of its type arguments. Finish using the holder before
+            moving the owner, even if that field is now empty.
 
             Taking a list out of a holder preserves the list's existing borrows. You can
             move the emptied holder while using the list, but you cannot move the owners of
