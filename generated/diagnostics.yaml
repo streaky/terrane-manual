@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: b9fe6b32f48a9159ea039ad6b03a37c7e8d7e00c8ec28c009815e43fb52453b7
+  input-sha256: de552c86e6f04c467a9fccf69d18559a237225258bf62d6b1602d45239b17c73
 format: 1
 generated: true
 diagnostics:
@@ -1029,7 +1029,7 @@ diagnostics:
   - unresolved name `{name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5173
+    line: 5263
 - code: S2015
   messages:
   - package has no `main` function
@@ -1083,7 +1083,7 @@ diagnostics:
   - plain assignment cannot replace namespace binding `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5737
+    line: 5827
   - path: crates/terrane-compiler/src/semantics/scopes.rs
     line: 535
 - code: S2022
@@ -1105,15 +1105,15 @@ diagnostics:
   - binding `{}` cannot reference itself in its initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5641
+    line: 5731
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5704
+    line: 5794
 - code: S2024
   messages:
   - namespace binding initialization has a dependency cycle
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5775
+    line: 5865
 - code: S2025
   messages:
   - namespace variable `{}` cannot be public
@@ -1126,9 +1126,9 @@ diagnostics:
   - namespace variable `{name}` cannot be imported outside its namespace
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5455
+    line: 5545
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5475
+    line: 5565
 - code: S2027
   messages:
   - Rust dependency `{dependency}` is not declared in `package.toml`
@@ -1266,7 +1266,7 @@ diagnostics:
   - named local function cannot capture enclosing binding `{}`; use an anonymous closure
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5087
+    line: 5177
 - code: S2063
   messages:
   - an explicit import alias must differ from the imported name
@@ -2196,11 +2196,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 4098
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4771
+    line: 4861
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4818
+    line: 4908
   - path: crates/terrane-compiler/src/semantics/scoped_regions/aggregate_loans.rs
-    line: 358
+    line: 383
 - code: T0060
   messages:
   - '{context} initializer type cannot be inferred'
@@ -2287,7 +2287,7 @@ diagnostics:
     use ordinary `ref` for a non-owning back-edge
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5043
+    line: 5133
 - code: T0070
   messages:
   - the selected minimal profile does not retain reflection metadata
@@ -3346,11 +3346,11 @@ diagnostics:
     consuming callable when ownership permits
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5394
+    line: 5484
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5408
+    line: 5498
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5433
+    line: 5523
 - code: T0145
   messages:
   - returning a reference borrowed from a callable's captured environment is not supported
@@ -3404,9 +3404,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 2639
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4730
+    line: 4820
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4915
+    line: 5005
 - code: T0150
   messages:
   - repeatable async callables cannot retain borrowed environments; use a consuming async function or

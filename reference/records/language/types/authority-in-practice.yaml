@@ -116,10 +116,16 @@ documentation:
             not keep the original string borrowed.
 
             This distinction also applies to helper functions and directly resolved instance
-            methods, including generic methods. If a helper stores a reference through a
-            mutable list parameter, the caller must finish using that list before moving the
-            owner. A helper that ignores the reference and returns an empty list does not
-            borrow from that argument just because the result type can hold references.
+            methods, including generic methods. If a method stores a reference in its own
+            fields or through a mutable list parameter, finish using that storage before
+            moving the owner. A helper that ignores the reference and returns an empty list
+            does not borrow from that argument just because the result type can hold
+            references.
+
+            Taking a list out of a holder preserves the list's existing borrows. You can
+            move the emptied holder while using the list, but you cannot move the owners of
+            the referenced values. Returning a reference to a field instead keeps the holder
+            itself borrowed.
     - id: repeated-use
       title: Why repeated by-value use can fail
       blocks:
