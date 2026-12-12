@@ -72,6 +72,12 @@ documentation:
             implementation that does not apply is not a reason to hide the factory at import
             time.
 
+            When a future implementation requires two type arguments to agree, compare what
+            their aliases denote. An identity alias or a nominal wrapper can expose a
+            definite mismatch, leaving the method available synchronously. Different inputs
+            to an associated-type projection can still produce the same output; keep that
+            candidate for native proof rather than deciding from the input names alone.
+
             A method returning a future that borrows its receiver is a different case. Its
             native requirements retain the receiver as lender and the implementation that
             supplies the future's completion. Immediate await checks the selected method on
