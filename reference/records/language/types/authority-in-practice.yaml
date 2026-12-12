@@ -135,13 +135,17 @@ documentation:
             away. Inside a loop, use a holder with only empty list fields and no custom
             construction or destruction, and replace it before leaving the iteration.
 
-            If the borrowed handle is used only on one branch, you can also store it again
-            in the replacement on that branch. The new loan lasts through the last use of
-            the replacement. The other branch can still move the owner when it never
-            receives that loan. For a private handle made from a list containing a reference
-            to an unchanged local, the holder can have a custom constructor or other fields.
-            Each construction runs where you wrote it, and changes to the old holder do not
-            carry over to the new one.
+            You can store a borrowed handle again in the replacement on one branch. The
+            other branch can still move the owner after its last observation. For example,
+            you can read the list or handle length before the branch or before the move.
+            Assignments before taking the reference are fine: the reference observes the
+            value at the time of the borrow. A later use of the same list after the branches
+            join still requires its owner to be alive.
+
+            For a handle made from a list containing a reference to a stable local, the
+            holder can have a custom constructor or other fields. Each construction runs
+            where you wrote it, and changes to the old holder do not carry over to the new
+            one.
 
             Putting a holder inside another class does not end its loans. If you append a
             reference to the inner list, keep its owner alive through the last use of the
