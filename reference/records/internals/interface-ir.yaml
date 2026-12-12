@@ -49,6 +49,30 @@ documentation:
             is not a native binding, a checked program, or a stable compiler interchange
             format.
 
+            The standalone Rustdoc converter can also write a native requirements artifact
+            with `--requirements <path>`. It separates an ordinary factory returning an
+            owned value from the conditional implementation that makes the value awaitable.
+            Each operation retains its own native requirements; the associated output
+            belongs to await, not to construction. The artifact is candidate evidence, not a
+            published callable or proof that a particular caller satisfies the requirements.
+            It does not change rendered Terrane.
+
+            For a projected factory with a conditional native await, checking the call and
+            checking `await` are separate operations. Construction must be valid for the
+            selected arguments and yields the native owner, not a task. Await consumes that
+            owner and must establish the associated completion type for its concrete
+            application. An error carried by that completion is observed at await. A
+            successful construction is not evidence for await, and an implementation that
+            does not apply is not a reason to hide the factory at import time.
+
+            A method returning a future that borrows its receiver is a different case. Its
+            native requirements retain the receiver as lender and the implementation that
+            supplies the future's completion. Immediate await checks the selected method on
+            the concrete receiver and arguments for that exact completion, without
+            substituting a static receiver lifetime. A successful native type proof does not
+            authorize storage or establish that a Terrane runtime guard may be held across
+            suspension.
+
             Rendering descriptor fields must preserve their access, name and type together.
             In declaration text, a leading `static` or `constant` selects field access, so
             an instance field with either name cannot be rendered. The renderer reports an

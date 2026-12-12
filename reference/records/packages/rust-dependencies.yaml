@@ -154,6 +154,12 @@ documentation:
             demand-filtered resolution seed from it, but only full resolution can regenerate
             it. Demand-filtered editor requests leave it untouched.
 
+            Native builds start from the lock captured for that compilation, including each
+            test tier and build-time consumer. Cargo can add runtime support for the
+            generated application, but cannot replace projected packages or their dependency
+            edges. The generated workspace has its own `Cargo.lock`; its extra dependencies
+            are not written back to the package lock.
+
             Keep the lock as a regular file: changed publication replaces symlinks and prior
             file modes, so a read-only file can still be replaced when its directory permits
             it. Interrupted publication can leave a `.terrane-dependencies.lock.*.tmp`
@@ -282,6 +288,13 @@ documentation:
             backing and separate only when the caller subsequently mutates them. This does
             not change declared reference contracts or remove existing restrictions
             requiring borrowed projected asynchronous operations to be awaited immediately.
+
+            A method whose returned native future borrows the receiver can be used with an
+            immediate `await` on a stable local owner. The receiver stays borrowed until
+            completion; it is not cloned to manufacture an independent task. The future
+            cannot be retained, and a receiver that requires a shared-storage guard cannot
+            lend through suspension. Failure of the concrete native future to satisfy the
+            method or completion requirements is diagnosed at the call.
 
             Shared storage uses bounded guards. Simple repeated reads of one canonical
             shared owner can use one guard for a synchronous invocation. A retained native

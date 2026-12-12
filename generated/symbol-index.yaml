@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 56b9092754102967f06d007281de3f82dd637dffefc6a459ecb2e2630f8ad5bd
+  input-sha256: 078ae78bfaf0bf8f46c123eb78c057d9c0170b6342aeb901ddb2366c5a6bd0dd
 format: 1
 generated: true
 symbols:
@@ -937,6 +937,10 @@ symbols:
   section: parser-normalization
   declaration: await
 - name: await
+  record: internals.projection.interface-ir
+  section: artifact
+  declaration: await
+- name: await
   record: lang.functions.asynchronous
   section: invocation
   declaration: await
@@ -967,6 +971,10 @@ symbols:
 - name: await
   record: tool.packages.rust-dependencies
   section: async-members
+  declaration: await
+- name: await
+  record: tool.packages.rust-dependencies
+  section: crossed-types
   declaration: await
 - name: b
   record: internals.parser.call-layout
@@ -1396,6 +1404,10 @@ symbols:
   record: std.regex
   section: compiler-synopsis
   declaration: function captures regex-captures|none throws regex-match-error; text string
+- name: Cargo.lock
+  record: tool.packages.rust-dependencies
+  section: workflow
+  declaration: Cargo.lock
 - name: CARGO_BUILD_TARGET
   record: internals.projection.resolution
   section: identity
