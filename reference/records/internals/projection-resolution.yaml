@@ -928,11 +928,14 @@ documentation:
             families. Type compatibility compares native representations independently of
             region provenance; destination and escape validation still enforce each loan.
 
-            Borrowed callable environments retain their existing erased runtime carriers.
-            Canonical last-dependent-use metadata selects an explicit release point for a
-            local carrier so its captured loans do not remain live merely because the
-            carrier has drop glue. Transfers follow binding identity, and release points
-            respect enclosing branch and loop boundaries. Abrupt exits use normal lexical
+            A shared local callable can borrow through an aggregate capture. Calling it
+            through a list index or from another local closure does not require copying the
+            borrowed data. The original environment must remain live through the last
+            dependent call, not just the last direct use of its binding. Canonical
+            last-dependent-use metadata selects an explicit release point for a local
+            carrier so its captured loans do not remain live merely because the carrier has
+            drop glue. Transfers follow binding identity, and release points respect
+            enclosing branch and loop boundaries. Abrupt exits use normal lexical
             destruction rather than an unreachable release after the exit. This is a
             lifetime repair, not a new unboxed callable representation; eliminating existing
             callable erasure is a separate optimization, not required to resume access to

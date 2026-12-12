@@ -114,6 +114,12 @@ documentation:
             What matters is what the container stores. Appending a `ref string` to a
             `list of string` copies the string into the list. Reading that list later does
             not keep the original string borrowed.
+
+            This distinction also applies to helper functions. If a helper stores a
+            reference through a mutable list parameter, the caller must finish using that
+            list before moving the owner. A helper that ignores the reference and returns an
+            empty list does not borrow from that argument just because the result type can
+            hold references.
     - id: repeated-use
       title: Why repeated by-value use can fail
       blocks:
