@@ -790,6 +790,23 @@ documentation:
               error type, falling back to `dependency-error` for generic error channels.
               Passing a projected function as a callable argument checks the same bound. See
               [[tool.packages.rust-dependencies#workflow]].
+    # Compiler: 7acff4cc, 1c7b73d1.
+    - id: changes-2026-12-12
+      title: "2026-12-12"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Changed — native dependency resolution.** Applications, tests and build-time
+              tools must use the dependencies checked during projection. A conflicting
+              generated graph now stops the build (`S9002`, or `S2060` for a consumer tool).
+              Resolve incompatible requirements and refresh the package lock rather than
+              editing generated workspaces. See
+              [[tool.packages.rust-dependencies#workflow]].
+            - **Added — conditional native awaits.** A synchronous Rust factory may return
+              an owned value that can be awaited when its concrete type supports it. Methods
+              returning a future that borrows the receiver can be awaited directly on stable
+              storage, but the borrowed operation cannot be saved or spawned. See
+              [[tool.packages.rust-dependencies#async-projected-calls]].
   see-also:
     - manual.changelog
     - lang.types.references

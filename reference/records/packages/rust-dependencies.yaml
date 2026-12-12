@@ -157,8 +157,9 @@ documentation:
             Native builds start from the lock captured for that compilation, including each
             test tier and build-time consumer. Cargo can add runtime support for the
             generated application, but cannot replace projected packages or their dependency
-            edges. The generated workspace has its own `Cargo.lock`; its extra dependencies
-            are not written back to the package lock.
+            edges, including the local sources selected for path dependencies. Compatible
+            runtime-only pins remain in the generated workspace's own `Cargo.lock`; they are
+            not written back to the package lock.
 
             Keep the lock as a regular file: changed publication replaces symlinks and prior
             file modes, so a read-only file can still be replaced when its directory permits
@@ -1465,6 +1466,12 @@ documentation:
             A direct return-position `impl Future<Output = T>` follows the same task
             contract when its canonical future bound exposes an admitted output. The output,
             not a storable opaque future object, becomes the source result.
+
+            A synchronous factory with a conditional `IntoFuture` implementation returns an
+            owned value, not a task. Construction checks the factory's requirements.
+            Awaiting the result, directly or from a binding, consumes it and separately
+            checks the implementation for the concrete type. Being able to construct a value
+            does not by itself make it awaitable.
 
             A concrete future may retain an admitted receiver or input borrow when the
             operation is awaited immediately. That lender remains alive until completion or

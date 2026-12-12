@@ -55,15 +55,22 @@ documentation:
             Each operation retains its own native requirements; the associated output
             belongs to await, not to construction. The artifact is candidate evidence, not a
             published callable or proof that a particular caller satisfies the requirements.
-            It does not change rendered Terrane.
+            Requesting this artifact does not change rendered Terrane. If the converter
+            cannot retain the requirements of a candidate factory, consuming await or
+            receiver-borrowing method, the gap report identifies the affected path. An
+            otherwise representable factory without bounds can still appear as a synchronous
+            declaration when only its result's await is conditional.
 
             For a projected factory with a conditional native await, checking the call and
             checking `await` are separate operations. Construction must be valid for the
             selected arguments and yields the native owner, not a task. Await consumes that
             owner and must establish the associated completion type for its concrete
-            application. An error carried by that completion is observed at await. A
-            successful construction is not evidence for await, and an implementation that
-            does not apply is not a reason to hide the factory at import time.
+            application. The completion proof checks that an error rendered at the boundary
+            implements `Display`. Conversion, polling and opaque completion failures
+            identify the carrier's `IntoFuture` operation rather than a factory that could
+            have produced it. Successful construction is not evidence for await, and an
+            implementation that does not apply is not a reason to hide the factory at import
+            time.
 
             A method returning a future that borrows its receiver is a different case. Its
             native requirements retain the receiver as lender and the implementation that
