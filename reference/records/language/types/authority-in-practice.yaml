@@ -132,11 +132,16 @@ documentation:
             An empty holder can also discard a loan on the borrowing path. A mutable method
             can store a borrowed handle, you can inspect it, and then you can replace the
             whole holder with a fresh empty instance. You can read the replacement right
-            away. What matters is that the stored loan cannot reach the later read, not how
-            many branches there are or how the condition is computed. This also works inside
-            a loop when the holder is replaced before leaving the iteration. Use a holder
-            with only empty list fields and no custom construction or destruction for this
-            pattern.
+            away. Inside a loop, use a holder with only empty list fields and no custom
+            construction or destruction, and replace it before leaving the iteration.
+
+            If the borrowed handle is used only on one branch, you can also store it again
+            in the replacement on that branch. The new loan lasts through the last use of
+            the replacement. The other branch can still move the owner when it never
+            receives that loan. For a private handle made from a list containing a reference
+            to an unchanged local, the holder can have a custom constructor or other fields.
+            Each construction runs where you wrote it, and changes to the old holder do not
+            carry over to the new one.
 
             Putting a holder inside another class does not end its loans. If you append a
             reference to the inner list, keep its owner alive through the last use of the
