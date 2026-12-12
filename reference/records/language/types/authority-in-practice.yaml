@@ -118,9 +118,10 @@ documentation:
             This distinction also applies to helper functions and directly resolved instance
             methods, including generic methods. If a method stores a reference in its own
             fields or through a mutable list parameter, finish using that storage before
-            moving the owner. A helper that ignores the reference and returns an empty list
-            does not borrow from that argument just because the result type can hold
-            references.
+            moving or reassigning the owner. For example, if a list still holds a reference
+            to a string and you read it later, assigning a new string to the owner is an
+            error. A helper that ignores the reference and returns an empty list does not
+            borrow from that argument just because the result type can hold references.
 
             If a borrow made before an `if` can reach a holder on one branch and you read
             that holder after the branches join, you cannot move the owner on the other
@@ -137,10 +138,13 @@ documentation:
 
             You can store a borrowed handle again in the replacement on one branch. The
             other branch can still move the owner after its last observation. For example,
-            you can read the list or handle length before the branch or before the move.
-            Assignments before taking the reference are fine: the reference observes the
-            value at the time of the borrow. A later use of the same list after the branches
-            join still requires its owner to be alive.
+            you can read the list or handle length before the branch or before the move. You
+            can also append the same reference to the list before the branch, pass the list
+            by value to a helper that returns its length, or put the stores inside a nested
+            conditional. The stored handle sees the appended entries, and the helper runs
+            only where you called it. Assignments before taking the reference are fine: the
+            reference observes the value at the time of the borrow. A later use of the same
+            list after the branches join still requires its owner to be alive.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
