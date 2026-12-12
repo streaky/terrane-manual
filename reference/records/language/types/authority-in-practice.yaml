@@ -129,13 +129,18 @@ documentation:
             within the borrowing branch, or assign a fresh holder on the moving branch
             before the paths join. That assignment can come before or after the move.
 
-            There is also a limited case where you can replace the holder on the borrowing
-            branch. Construct an empty generic holder with only empty list fields and no
-            custom construction or destruction immediately before a two-way `if` on a local
-            boolean. One branch can move the owner without using the holder. The other can
-            call a mutable method to store a borrowed handle, inspect the holder, then
-            finish by assigning a fresh empty holder. Neither path carries the stored loan
-            into the join.
+            An empty holder can also discard a loan on the borrowing path. A mutable method
+            can store a borrowed handle, you can inspect it, and then you can replace the
+            whole holder with a fresh empty instance. You can read the replacement right
+            away. What matters is that the stored loan cannot reach the later read, not how
+            many branches there are or how the condition is computed. This also works inside
+            a loop when the holder is replaced before leaving the iteration. Use a holder
+            with only empty list fields and no custom construction or destruction for this
+            pattern.
+
+            Putting a holder inside another class does not end its loans. If you append a
+            reference to the inner list, keep its owner alive through the last use of the
+            enclosing value.
 
             Clearing a field through a mutable method does not replace the whole holder or
             shorten the lifetime of its type arguments. Finish using the holder before
