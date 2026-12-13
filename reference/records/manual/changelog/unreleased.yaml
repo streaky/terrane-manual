@@ -807,6 +807,20 @@ documentation:
               returning a future that borrows the receiver can be awaited directly on stable
               storage, but the borrowed operation cannot be saved or spawned. See
               [[tool.packages.rust-dependencies#async-projected-calls]].
+    - id: changes-2026-12-13
+      title: "2026-12-13"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Fixed — numeric conversion error inference.** The compiler now accounts for
+              implicit numeric conversions that can fail when initializing a typed local
+              variable. For example, assigning an `int` to a `float64` local can throw
+              `integer-conversion-overflow` if the value cannot be represented exactly. A
+              previously accepted callback may now report `T0012` where a nonthrowing
+              callback is required. Handle the error inside the callback or use a source
+              type whose entire range converts exactly, such as `uint8` for a counter from 0
+              to 10. See [[lang.numerics.conversion#numeric-arrival]] and
+              [[lang.functions.callable-types#compatibility]].
   see-also:
     - manual.changelog
     - lang.types.references
