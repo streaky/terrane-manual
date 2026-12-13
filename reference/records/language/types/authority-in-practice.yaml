@@ -148,10 +148,12 @@ documentation:
             can append references to other stable locals before the branch, or put the
             stores inside a nested conditional. The stored handle sees the entries in order.
             A helper that reads the length can take the list by value or through a shared
-            reference. It runs only where you call it. Assignments before taking the
-            reference are fine: the reference observes the value at the time of the borrow.
-            A later use of the same list after the branches join still requires its owner to
-            be alive.
+            reference. It runs only where you call it. It can also append the shared handle
+            to a separate local list if you finish using that list before the branch.
+            Reading the stored handle after the join still prevents the move. Assignments
+            before taking the reference are fine: the reference observes the value at the
+            time of the borrow. A later use of the same list after the branches join still
+            requires its owner to be alive.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
