@@ -153,13 +153,13 @@ documentation:
             stores inside a nested conditional. The stored handle sees the entries in order.
             A helper that reads the length can take the list by value or through a shared
             reference. It runs only where you call it. It can also append the shared handle
-            to a separate local list, including an initially empty list field of a plain
-            local holder. You can print an indexed string through that list before the
-            branch or on either arm. On the arm that moves the owner, read it before the
-            move. Reading the stored handle after the join still prevents the move.
-            Assignments before taking the reference are fine: the reference observes the
-            value at the time of the borrow. A later use of the same list after the branches
-            join still requires its owner to be alive.
+            to a separate local list, including an initially empty list nested within plain
+            local holders. You can print an indexed string directly or through a local `ref`
+            to the list before the branch or on either arm. Finish reading before moving the
+            owner. Reading through the list or its reference after the join still prevents
+            the move. Assignments before taking the reference are fine: the reference
+            observes the value at the time of the borrow. A later use of the same list after
+            the branches join still requires its owner to be alive.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
