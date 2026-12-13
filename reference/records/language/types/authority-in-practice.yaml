@@ -138,10 +138,15 @@ documentation:
 
             Passing a list of references by value does not transfer ownership of the values
             it points to. Even if the task only prints an element, wait for the task before
-            moving that element's owner. If a branch selects between two async functions
-            that can return references to different arguments, keep both possible owners
-            available while you use the result. A later unconditional assignment can narrow
-            that set again.
+            moving that element's owner. The same rule applies to nested lists and to
+            borrowed fields in a method's receiver. Do not move or replace a receiver while
+            a pending task still borrows it.
+
+            If a branch selects between two async functions that can return references to
+            different arguments, keep both possible owners available while you use the
+            result. A later unconditional assignment can narrow that set again. Selecting a
+            callable from a list must also respect the possible result borrows. An argument
+            that none of the alternatives retain can be moved after the task completes.
 
             If a method stores a reference in its own fields or through a mutable list
             parameter, finish using that storage before moving, replacing or mutating the

@@ -256,9 +256,12 @@ documentation:
         - type: markdown
           markdown: |-
             A local handler observes every store completed before the failing operation. A
-            conversion on a call argument or collection element can fail before the next
-            operand runs. A list store checks its index conversion before the value and its
-            bounds afterwards. A default lookup can reach a handler; a checked lookup
+            conversion on a call argument or collection element, including implicit text
+            display, can fail before the next operand runs. When named arguments change slot
+            order, stage their converted values in source order. Evaluate a lookup receiver
+            before its index and outside the lookup helper, so its failures reach the
+            caller's handler. A list store checks its index conversion before the value and
+            its bounds afterwards. A default lookup can reach a handler; a checked lookup
             returning absence cannot do so merely because the key is missing. The decision
             to discard a receiver before a reset uses the same failure information.
 
@@ -267,7 +270,10 @@ documentation:
             pending exit after the cleanup, unless the cleanup replaces it. Where a move on
             a returning path would invalidate a different path's later read, keep those Rust
             control-flow edges separate. The loan analysis shares a finalizer only for
-            identical continuations.
+            identical continuations. Other analyses can reuse the outcome of a finalizer for
+            equal incoming facts, but must still propagate each pending destination
+            separately. A task-group cleanup also depends on its enclosing handlers and loop
+            context.
     - id: borrowed-observations
       title: Borrowed observations and native boundaries
       blocks:

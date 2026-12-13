@@ -39,6 +39,11 @@ documentation:
             methods. Static calls contribute both the selected function's escaping
             throwables and failures from evaluating their arguments. These propagate through
             undeclared free and class-static wrappers and remain catchable by their callers.
+            Grouping a callee or supplying explicit type arguments does not change which
+            errors it can raise. Calls through a field or a reassigned local must account
+            for the implementations that can reach the call. An `await` can fail both while
+            evaluating the expression that creates the task and while waiting for the task.
+            Likewise, evaluating the value of a `throw` can itself raise a different error.
 
             Projected native functions and methods are opaque throwable boundaries, not
             empty source implementations. Their concrete projected error types propagate
@@ -62,7 +67,10 @@ documentation:
             `finally`: when the final block cannot fall through because it explicitly
             returns or throws, it replaces the pending outcome and only its own escaping
             throwables remain on that path. A final block that can fall through retains the
-            pending outcome.
+            pending outcome. A concrete catch can match an error from a broadly typed
+            `throwable` source. It does not prove that other errors from that source cannot
+            escape. A local lookup failure that you catch and explicitly rethrow also
+            reaches callers.
 
             Catch bindings currently retain only the static `throwable` envelope type.
             Throwing such a binding contributes `throwable` to the escaping set, even when a
@@ -162,6 +170,10 @@ provenance:
     - rethrow-catch-all
     - nested-inline-finalizers
     - static-call-throw-inference
+    - effect-callee-grouped-and-rebound
+    - effect-await-joined-and-operands
+    - effect-rethrow-broad-and-lookup
+    - effect-throw-payload-handled
   compiler:
     - crates/terrane-compiler/src/semantics/contracts.rs
     - crates/terrane-compiler/src/semantics/types.rs

@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 3c384f63f3b48767fd954328b750a88ecc5fd70bd13b60b04634ffa9038a75c5
+  input-sha256: a196f06ac5d21270b88b441025c2f1d26c2322c55a5c8e158a8cdafee2f71f4c
 format: 1
 generated: true
 diagnostics:
@@ -1029,7 +1029,7 @@ diagnostics:
   - unresolved name `{name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5341
+    line: 5302
 - code: S2015
   messages:
   - package has no `main` function
@@ -1052,7 +1052,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 865
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 845
+    line: 848
 - code: S2018
   messages:
   - compiler-owned declaration `{text}` is not kebab-case
@@ -1083,7 +1083,7 @@ diagnostics:
   - plain assignment cannot replace namespace binding `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5905
+    line: 5866
   - path: crates/terrane-compiler/src/semantics/scopes.rs
     line: 535
 - code: S2022
@@ -1105,15 +1105,15 @@ diagnostics:
   - binding `{}` cannot reference itself in its initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5809
+    line: 5770
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5872
+    line: 5833
 - code: S2024
   messages:
   - namespace binding initialization has a dependency cycle
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5943
+    line: 5904
 - code: S2025
   messages:
   - namespace variable `{}` cannot be public
@@ -1126,9 +1126,9 @@ diagnostics:
   - namespace variable `{name}` cannot be imported outside its namespace
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5623
+    line: 5584
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5643
+    line: 5604
 - code: S2027
   messages:
   - Rust dependency `{dependency}` is not declared in `package.toml`
@@ -1163,9 +1163,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 1047
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2300
+    line: 2277
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 712
+    line: 734
 - code: S2032
   messages:
   - profile `{}` forbids capability `{capability}` required by `{}` imported by `{}`
@@ -1266,7 +1266,7 @@ diagnostics:
   - named local function cannot capture enclosing binding `{}`; use an anonymous closure
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5255
+    line: 5216
 - code: S2063
   messages:
   - an explicit import alias must differ from the imported name
@@ -1427,27 +1427,27 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/generics.rs
     line: 114
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2000
+    line: 2079
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3520
+    line: 3591
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 10656
+    line: 10851
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 587
+    line: 594
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 709
+    line: 716
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 767
+    line: 774
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 789
+    line: 796
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 860
+    line: 867
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 991
+    line: 998
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1216
+    line: 1223
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1232
+    line: 1239
 - code: T0002
   messages:
   - '{label} value'
@@ -1460,9 +1460,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 1384
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 357
+    line: 385
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 730
+    line: 758
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 190
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
@@ -1476,11 +1476,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 259
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 448
+    line: 455
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1290
+    line: 1297
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1296
+    line: 1303
 - code: T0003
   messages:
   - constant `{text}` is not an exact `{destination}` value
@@ -1528,11 +1528,11 @@ diagnostics:
   - '`{name}` may be read before it is assigned'
   sources:
   - path: crates/terrane-compiler/src/lowering/runtime_support.rs
-    line: 764
+    line: 784
   - path: crates/terrane-compiler/src/semantics/bindings.rs
-    line: 268
+    line: 261
   - path: crates/terrane-compiler/src/semantics/bindings.rs
-    line: 285
+    line: 278
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
     line: 420
 - code: T0008
@@ -1657,7 +1657,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/collections.rs
     line: 109
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 328
+    line: 356
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 83
   - path: crates/terrane-compiler/src/semantics/expressions.rs
@@ -1673,19 +1673,19 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 170
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 274
+    line: 353
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1916
+    line: 1995
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2569
+    line: 2640
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7174
+    line: 7369
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 381
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1164
+    line: 1171
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 2239
+    line: 2249
   - path: crates/terrane-compiler/src/semantics/written_types.rs
     line: 64
 - code: T0013
@@ -1696,19 +1696,19 @@ diagnostics:
   - '`.{member_name}` requires a floating receiver'
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 851
+    line: 879
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2106
+    line: 2083
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2123
+    line: 2100
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 883
+    line: 905
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 933
+    line: 955
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 963
+    line: 985
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 995
+    line: 1017
 - code: T0014
   messages:
   - '`{keyword}` is only valid inside a loop'
@@ -1720,17 +1720,17 @@ diagnostics:
   - an `if` statement requires a condition
   sources:
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 649
+    line: 652
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 925
+    line: 928
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 951
+    line: 954
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 964
+    line: 967
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 975
+    line: 978
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 993
+    line: 996
 - code: T0015
   messages:
   - the declared return type `{expected}` is owned, but the returned value is `ref {expected}`
@@ -1740,19 +1740,19 @@ diagnostics:
   - function `{name}` must return `{expected}`
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3401
+    line: 3358
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
     line: 482
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 1176
+    line: 1179
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 1182
+    line: 1185
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 1220
+    line: 1223
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 1245
+    line: 1248
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 2242
+    line: 2252
 - code: T0016
   messages:
   - collection iteration requires an iterable value
@@ -1793,7 +1793,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/model.rs
     line: 603
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 878
+    line: 881
 - code: T0017
   messages:
   - '`{member}` is not valid syntax; use `.coerce.{}`'
@@ -1822,25 +1822,25 @@ diagnostics:
   - bare `throw` is only valid inside a catch clause
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1386
+    line: 1392
 - code: T0021
   messages:
   - thrown values must implement `throwable`
   - '`{name}` is not a throwable descriptor'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1436
+    line: 1442
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1492
+    line: 1498
 - code: T0022
   messages:
   - catch-all clause is unreachable
   - catch descriptor `{name}` is unreachable
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1460
+    line: 1466
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1501
+    line: 1507
 - code: T0023
   messages:
   - '`.{member_name}` requires exactly {} argument{}'
@@ -1849,11 +1849,11 @@ diagnostics:
   - '`.{}` requires exactly {expected} argument{}'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 973
+    line: 995
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1105
+    line: 1127
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1318
+    line: 1340
   - path: crates/terrane-compiler/src/semantics/numeric.rs
     line: 58
 - code: T0024
@@ -1863,35 +1863,38 @@ diagnostics:
   - '`.parse` requires a string receiver'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1338
+    line: 1360
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1353
+    line: 1375
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1363
+    line: 1385
 - code: T0025
   messages:
   - '`.parse` requires a statically resolvable function name'
   - '`{callback_name}` does not resolve to a parse callback'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1372
+    line: 1394
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1382
+    line: 1404
 - code: T0026
   messages:
   - parse callback `{callback_name}` must take one `string` value and declare a scalar return
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1393
+    line: 1415
 - code: T0027
   messages:
   - '`{actual}` may escape `{}` but does not satisfy its `throws {bound}` contract'
+  - override of `{}` may throw `{incompatible}`, outside the base slot's `throws {bound}` contract
   - callable `throws` upper bound must be a throwable object type
   sources:
   - path: crates/terrane-compiler/src/semantics/contracts.rs
-    line: 2118
+    line: 2539
+  - path: crates/terrane-compiler/src/semantics/contracts.rs
+    line: 2565
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 660
+    line: 667
 - code: T0028
   messages:
   - '`await` is valid only inside an async callable'
@@ -1920,32 +1923,32 @@ diagnostics:
   - '`{receiver_type}` has no member `.{member_name}`'
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 877
+    line: 905
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 865
+    line: 887
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 898
+    line: 920
 - code: T0032
   messages:
   - '`.{family}` is not available on this receiver'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1065
+    line: 1087
 - code: T0033
   messages:
   - '`.replace` expects two strings, or a list of string searches and a string/list replacement'
   - '`.{family}` received an incompatible argument'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1128
+    line: 1150
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1145
+    line: 1167
 - code: T0034
   messages:
   - '`.{family}.{child}` is not available'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 1077
+    line: 1099
 - code: T0035
   messages:
   - '`print` requires a text-displayable value, found {}'
@@ -1954,7 +1957,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 927
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2085
+    line: 2062
 - code: T0036
   messages:
   - '`.{}` requires an integer receiver'
@@ -1986,13 +1989,13 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 569
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1292
+    line: 1269
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2168
+    line: 2145
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2263
+    line: 2240
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2281
+    line: 2258
 - code: T0041
   messages:
   - iterator items require a statically known value type
@@ -2001,13 +2004,13 @@ diagnostics:
   - an empty iterator requires an explicit item type
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1243
+    line: 1271
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1254
+    line: 1282
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1263
+    line: 1291
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1273
+    line: 1301
 - code: T0042
   messages:
   - collection items require a statically known value type
@@ -2021,11 +2024,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/collections.rs
     line: 224
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 255
+    line: 283
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1150
+    line: 1178
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1161
+    line: 1189
 - code: T0043
   messages:
   - an empty `{collection}` requires an explicit item type
@@ -2033,9 +2036,9 @@ diagnostics:
   - '/core/collections::'
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 265
+    line: 293
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1172
+    line: 1200
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 320
 - code: T0044
@@ -2045,11 +2048,11 @@ diagnostics:
   - entry keys must be immutable scalar values
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1093
+    line: 1121
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1105
+    line: 1133
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1126
+    line: 1154
 - code: T0045
   messages:
   - '`entry` requires exactly a key and value'
@@ -2061,23 +2064,23 @@ diagnostics:
   - '`iteration-step` requires exactly one item'
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 383
+    line: 411
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 715
+    line: 743
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 843
+    line: 871
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 887
+    line: 915
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 956
+    line: 984
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 972
+    line: 1000
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1010
+    line: 1038
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1116
+    line: 1144
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1188
+    line: 1216
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 310
   - path: crates/terrane-compiler/src/semantics/types.rs
@@ -2094,7 +2097,7 @@ diagnostics:
   - indexed assignment is not supported for `{other}`
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 992
+    line: 1020
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 153
   - path: crates/terrane-compiler/src/semantics/types.rs
@@ -2131,9 +2134,9 @@ diagnostics:
   - enum declaration requires a name
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 412
+    line: 491
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3477
+    line: 3548
 - code: T0054
   messages:
   - cyclic class or interface inheritance is not supported
@@ -2141,11 +2144,11 @@ diagnostics:
   - interface `{}` has the opposite safety contract
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 239
+    line: 318
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 461
+    line: 540
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 691
+    line: 770
 - code: T0055
   messages:
   - '`{}` has no instance member `{member_name}`'
@@ -2156,17 +2159,17 @@ diagnostics:
     type annotation or use a typed adapter
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 396
+    line: 418
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 479
+    line: 501
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 664
+    line: 686
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 674
+    line: 696
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 734
+    line: 756
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 743
+    line: 765
 - code: T0058
   messages:
   - '`{}` was moved and is no longer available'
@@ -2177,13 +2180,13 @@ diagnostics:
     inside the try or move consumption outside the try
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 282
+    line: 319
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 293
+    line: 330
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 1022
+    line: 1059
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 2650
+    line: 2697
   - path: crates/terrane-compiler/src/semantics/scoped_regions/try_captures.rs
     line: 56
 - code: T0059
@@ -2195,32 +2198,32 @@ diagnostics:
   - reference to owner `{name}` remains in use after this mutation, move, or replacement
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership/exclusive_loans.rs
-    line: 329
+    line: 341
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4098
+    line: 4055
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4941
+    line: 4884
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4987
+    line: 4937
   - path: crates/terrane-compiler/src/semantics/scoped_regions/aggregate_loans.rs
-    line: 703
+    line: 776
 - code: T0060
   messages:
   - '{context} initializer type cannot be inferred'
   - class field initializer is unavailable
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2601
+    line: 2672
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2617
+    line: 2688
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2653
+    line: 2724
 - code: T0061
   messages:
   - class field `{}` contributed to `{}` has no canonical default and requires an initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2689
+    line: 2760
 - code: T0062
   messages:
   - class `{}` must provide a `message string` field to implement `throwable`
@@ -2228,80 +2231,79 @@ diagnostics:
   - class `{}` does not implement interface member `{}.{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2275
+    line: 2354
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2286
+    line: 2365
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2435
+    line: 2506
 - code: T0063
   messages:
   - field `{}` conflicts with a method in the effective members of `{}`
   - class `{}` inherits conflicting member `{member}` from traits {}
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1660
+    line: 1739
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2534
+    line: 2605
 - code: T0064
   messages:
-  - /core/regex
   - borrowing requires a supported owner-proven name, field, or collection element
   - '`{operator}` requires a supported owner-proven name, field, or collection element'
   sources:
   - path: crates/terrane-compiler/src/lowering/emitter/interpolation.rs
     line: 11
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3302
+    line: 3259
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3820
+    line: 3777
 - code: T0065
   messages:
   - object field type cannot be inferred
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 536
+    line: 615
 - code: T0066
   messages:
   - object fields require a type or initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 544
+    line: 623
 - code: T0067
   messages:
   - 'class `{object}` implements `{interface}.{}` with an incompatible signature: {mismatch}'
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1728
+    line: 1807
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1788
+    line: 1867
 - code: T0068
   messages:
   - returned reference is not proven to originate from one declared reference-parameter lender
   - reference to local owner `{name}` cannot be stored outside its invocation
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3662
+    line: 3619
   - path: crates/terrane-compiler/src/semantics/scoped_regions/aggregate_loans.rs
-    line: 694
+    line: 767
 - code: T0069
   messages:
   - native target rejects descriptor fields whose `shared ref` ownership graph can form a strong cycle;
     use ordinary `ref` for a non-owning back-edge
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5211
+    line: 5172
 - code: T0070
   messages:
   - the selected minimal profile does not retain reflection metadata
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 10674
+    line: 10869
 - code: T0071
   messages:
   - descriptor has no retained member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 414
+    line: 436
 - code: T0072
   messages:
   - member `{}` is read-only and cannot be assigned
@@ -2316,7 +2318,7 @@ diagnostics:
     state
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 747
+    line: 885
 - code: T0074
   messages:
   - '`task-group` requires one child result type descriptor'
@@ -2335,33 +2337,33 @@ diagnostics:
   - task outcome has no member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1400
+    line: 1377
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1415
+    line: 1392
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1424
+    line: 1401
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1445
+    line: 1422
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1911
+    line: 1888
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1930
+    line: 1907
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1950
+    line: 1927
+  - path: crates/terrane-compiler/src/semantics/expressions.rs
+    line: 1946
+  - path: crates/terrane-compiler/src/semantics/expressions.rs
+    line: 1959
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 1969
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 1982
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1992
+    line: 1993
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2005
-  - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2016
-  - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2030
+    line: 2007
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 629
+    line: 651
 - code: T0076
   messages:
   - task must be awaited, joined, or bound for later consumption
@@ -2374,21 +2376,21 @@ diagnostics:
   - task group cannot be copied, moved, borrowed, or returned; use its operations in the owning scope
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 849
+    line: 987
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 863
+    line: 1001
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 31
+    line: 43
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 115
+    line: 127
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 137
+    line: 149
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 147
+    line: 159
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 158
+    line: 170
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
-    line: 172
+    line: 184
 - code: T0077
   messages: []
   sources:
@@ -2450,27 +2452,27 @@ diagnostics:
   - async iteration step has no member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 571
+    line: 593
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 583
+    line: 605
 - code: T0088
   messages:
   - async sink outcome has no member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 594
+    line: 616
 - code: T0097
   messages:
   - '`{result}` has no member `{member_name}`'
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 614
+    line: 636
 - code: T0098
   messages:
   - resource-owning class `{}` cannot extend or use a copyable object contract
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1447
+    line: 1526
 - code: T0099
   messages:
   - '`.coerce` accepts one destination, or a destination and one conversion callback'
@@ -2497,26 +2499,26 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/numeric.rs
     line: 300
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1463
+    line: 1542
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1496
+    line: 1575
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1510
+    line: 1589
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1521
+    line: 1600
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 1208
+    line: 1245
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 1437
+    line: 1474
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 160
+    line: 161
 - code: T0102
   messages:
   - class `{name}` is not callable; construct it with `instance {name};`
   - caller-supplied conversion destination must be a concrete type descriptor
   sources:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2191
+    line: 2168
   - path: crates/terrane-compiler/src/semantics/numeric.rs
     line: 318
 - code: T0103
@@ -2539,9 +2541,9 @@ diagnostics:
   - caller-supplied conversion callback must be synchronous
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 922
+    line: 1060
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 936
+    line: 1074
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 830
   - path: crates/terrane-compiler/src/semantics/expressions.rs
@@ -2560,7 +2562,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/bindings/callbacks.rs
     line: 1952
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 2310
+    line: 2287
   - path: crates/terrane-compiler/src/semantics/numeric.rs
     line: 346
 - code: T0106
@@ -2595,17 +2597,17 @@ diagnostics:
   - zero-capacity channels require the `channel-block` rendezvous policy
   sources:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1331
+    line: 1308
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1341
+    line: 1318
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1350
+    line: 1327
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1360
+    line: 1337
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1370
+    line: 1347
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1381
+    line: 1358
 - code: T0108
   messages:
   - channel pair has no member `{member_name}`
@@ -2615,15 +2617,15 @@ diagnostics:
   - channel receive outcome has no member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 491
+    line: 513
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 512
+    line: 534
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 533
+    line: 555
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 547
+    line: 569
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 559
+    line: 581
 - code: T0109
   messages:
   - '`channel-sender.send` requires one item'
@@ -2631,13 +2633,13 @@ diagnostics:
   - invalid channel `{operation}` invocation
   sources:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1855
+    line: 1832
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1863
+    line: 1840
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1874
+    line: 1851
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1895
+    line: 1872
 - code: T0110
   messages:
   - channel pair `{}` endpoint `{}` was already moved
@@ -2650,7 +2652,7 @@ diagnostics:
     typed channels
   sources:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
-    line: 1314
+    line: 1291
 - code: T0112
   messages:
   - chain-only dependency value must terminate within one expression
@@ -2667,17 +2669,17 @@ diagnostics:
   - external field name `{}` is used by more than one field
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 320
+    line: 399
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 338
+    line: 417
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 353
+    line: 432
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 366
+    line: 445
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 375
+    line: 454
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 581
+    line: 660
 - code: T0114
   messages:
   - typed document decoding requires source, destination descriptor, parser options, and allow-unknown
@@ -2742,9 +2744,9 @@ diagnostics:
   - document diagnostic has no member `{member_name}`
   sources:
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 429
+    line: 451
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 441
+    line: 463
 - code: T0116
   messages:
   - structured log emission requires logger, level, message, and fields
@@ -2766,28 +2768,28 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 719
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 1123
+    line: 1145
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 1283
+    line: 1305
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8673
+    line: 8868
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8674
+    line: 8869
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8696
+    line: 8891
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 858
+    line: 865
 - code: T0118
   messages: []
   sources:
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 765
+    line: 787
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 4489
+    line: 4684
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8590
+    line: 8785
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8659
+    line: 8854
 - code: T0119
   messages:
   - mutable callback inputs require an identity-preserving native representation
@@ -2876,9 +2878,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/macros.rs
     line: 157
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 1375
+    line: 1397
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 1388
+    line: 1410
   - path: crates/terrane-compiler/src/semantics/objects/native_associated.rs
     line: 91
   - path: crates/terrane-compiler/src/semantics/objects/native_factories.rs
@@ -2888,35 +2890,35 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/objects/native_scoped_await.rs
     line: 35
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 4509
+    line: 4704
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 4692
+    line: 4887
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5201
+    line: 5396
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5350
+    line: 5545
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5379
+    line: 5574
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5453
+    line: 5648
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5484
+    line: 5679
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5517
+    line: 5712
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5676
+    line: 5871
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 6803
+    line: 6998
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 6876
+    line: 7071
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 6885
+    line: 7080
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7313
+    line: 7508
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8160
+    line: 8355
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8726
+    line: 8921
   - path: crates/terrane-compiler/src/semantics/scope_flow.rs
     line: 848
   - path: crates/terrane-compiler/src/semantics/scoped_regions/native_loans.rs
@@ -2924,18 +2926,18 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/scoped_regions/native_loans.rs
     line: 427
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 296
+    line: 297
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 494
+    line: 495
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1666
+    line: 1673
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1688
+    line: 1695
 - code: T0120
   messages: []
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3079
+    line: 3150
 - code: T0121
   messages:
   - immediate projected generic bounds require a concrete native or source object argument
@@ -2970,32 +2972,32 @@ diagnostics:
   - class `{}` cannot implement `{}` because field `{}` does not satisfy the projected {requirement} obligation
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1705
+    line: 1784
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2034
+    line: 2113
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2178
+    line: 2257
 - code: T0123
   messages:
   - class `{}` must declare `consuming destruct` to implement projected interface `{}` because it requires
     canonical Rust `Drop`
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2202
+    line: 2281
 - code: T0124
   messages:
   - resource-owning class `{}` cannot implement projected asynchronous borrowed receiver `{}` because
     cancellation cleanup cannot be separated from the ended Rust borrow
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2229
+    line: 2308
 - code: T0125
   messages:
   - class `{}` cannot implement projected asynchronous interface `{}` without an asynchronous `main` runtime
     context
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2255
+    line: 2334
 - code: T0126
   messages:
   - interface `{}` cannot cross the boxed projected boundary because its erased wrapper does not satisfy
@@ -3018,21 +3020,21 @@ diagnostics:
   - a projected interface annotation requires all associated types to be closed
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2057
+    line: 2136
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2068
+    line: 2147
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2080
+    line: 2159
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2149
+    line: 2228
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3214
+    line: 3285
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3231
+    line: 3302
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3248
+    line: 3319
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 3269
+    line: 3340
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 293
 - code: T0128
@@ -3069,65 +3071,65 @@ diagnostics:
   - explicit native type arguments do not close the projected result representation
   sources:
   - path: crates/terrane-compiler/src/semantics/native_constructors.rs
-    line: 836
+    line: 858
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 4040
+    line: 4235
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 4049
+    line: 4244
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 5251
+    line: 5446
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7104
+    line: 7299
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7280
+    line: 7475
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7422
+    line: 7617
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7457
+    line: 7652
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7478
+    line: 7673
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7489
+    line: 7684
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7516
+    line: 7711
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7533
+    line: 7728
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7552
+    line: 7747
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7583
+    line: 7778
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7651
+    line: 7846
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7670
+    line: 7865
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7705
+    line: 7900
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7726
+    line: 7921
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7734
+    line: 7929
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7819
+    line: 8014
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 7845
+    line: 8040
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8181
+    line: 8376
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8229
+    line: 8424
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8439
+    line: 8634
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8607
+    line: 8802
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8625
+    line: 8820
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8628
+    line: 8823
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8652
+    line: 8847
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8688
+    line: 8883
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 8825
+    line: 9020
 - code: T0130
   messages:
   - unsafe function `{name}` cannot be used as a function value; invoke it directly with `unsafe`
@@ -3142,7 +3144,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 713
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
-    line: 695
+    line: 717
   - path: crates/terrane-compiler/src/semantics/selection.rs
     line: 182
   - path: crates/terrane-compiler/src/semantics/source_associated.rs
@@ -3150,7 +3152,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/source_associated.rs
     line: 57
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 574
+    line: 581
 - code: T0131
   messages:
   - select case expression must produce a task, found {found}
@@ -3168,11 +3170,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/contracts.rs
     line: 386
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 691
+    line: 770
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 1987
+    line: 2066
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 2413
+    line: 2484
   - path: crates/terrane-compiler/src/semantics/selection.rs
     line: 198
   - path: crates/terrane-compiler/src/semantics/selection.rs
@@ -3184,9 +3186,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/source_associated.rs
     line: 94
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 523
+    line: 530
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 540
+    line: 547
 - code: T0132
   messages:
   - select cases cannot hold overlapping incompatible borrows of `{name}`
@@ -3222,7 +3224,7 @@ diagnostics:
   - inline Rust cannot directly access non-copyable binding `{}`; use a typed Terrane adapter
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 912
+    line: 949
 - code: T0135
   messages:
   - collection operation cannot implicitly copy non-Clone or unconstrained elements; use a concrete typed
@@ -3250,41 +3252,41 @@ diagnostics:
   - call cannot preserve a non-Clone or unconstrained value borrowed by an earlier argument
   sources:
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1314
+    line: 1342
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1398
+    line: 1426
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1406
+    line: 1434
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1427
+    line: 1455
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1440
+    line: 1468
   - path: crates/terrane-compiler/src/semantics/collections.rs
-    line: 1484
+    line: 1512
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 759
   - path: crates/terrane-compiler/src/semantics/model.rs
     line: 480
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 112
+    line: 149
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 164
+    line: 201
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 181
+    line: 218
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 209
+    line: 246
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 259
+    line: 296
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 809
+    line: 846
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 828
+    line: 865
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 2094
+    line: 2141
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 2546
+    line: 2593
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 2660
+    line: 2707
 - code: T0136
   messages:
   - '`construct` is invoked through `instance` and cannot declare `unsafe`'
@@ -3321,9 +3323,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/generic_recursion.rs
     line: 251
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1632
+    line: 1639
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1716
+    line: 1723
 - code: T0141
   messages:
   - a non-owning observer of shared storage cannot be passed to plain `ref` parameter `{destination}`;
@@ -3337,7 +3339,7 @@ diagnostics:
     observer binding
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3755
+    line: 3712
 - code: T0143
   messages:
   - a guarded method cannot receive an alias of its receiver's shared storage
@@ -3352,26 +3354,26 @@ diagnostics:
     consuming callable when ownership permits
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
+    line: 5523
+  - path: crates/terrane-compiler/src/semantics/ownership.rs
+    line: 5537
+  - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 5562
-  - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5576
-  - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5601
 - code: T0145
   messages:
   - returning a reference borrowed from a callable's captured environment is not supported
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3650
+    line: 3607
 - code: T0146
   messages:
   - explicit `ref` is not allowed in a return expression
   - explicit reference construction is not allowed at a call argument
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3334
+    line: 3291
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3365
+    line: 3322
 - code: T0147
   messages:
   - cannot mutate a value through an ordinary read-only reference
@@ -3390,7 +3392,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 1906
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3567
+    line: 3524
   - path: crates/terrane-compiler/src/semantics/reference_validation.rs
     line: 88
 - code: T0149
@@ -3408,11 +3410,11 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/ownership/callable_captures.rs
     line: 188
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 2639
+    line: 2686
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 4900
+    line: 4837
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5084
+    line: 5040
 - code: T0150
   messages:
   - repeatable async callables cannot retain borrowed environments; use a consuming async function or
@@ -3425,13 +3427,13 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 465
   - path: crates/terrane-compiler/src/semantics/types.rs
-    line: 1605
+    line: 1612
 - code: T0151
   messages:
   - a callable that captures borrowed references cannot escape its lexical scope
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 3464
+    line: 3421
 - code: T0210
   messages:
   - enum `{}` requires a fully selected application with {} type argument(s)
@@ -3598,7 +3600,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/initialization.rs
     line: 50
   - path: crates/terrane-compiler/src/semantics/initialization.rs
-    line: 475
+    line: 493
 - code: T0221
   messages:
   - required field `{field}` cannot be read before it is initialized
@@ -3618,7 +3620,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/initialization.rs
     line: 261
   - path: crates/terrane-compiler/src/semantics/initialization.rs
-    line: 406
+    line: 424
 - code: T0223
   messages:
   - a partially initialized object cannot escape or be passed to another operation
@@ -3642,7 +3644,7 @@ diagnostics:
   - namespace storage does not support `{}` values; use a local binding or parameter instead
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings.rs
-    line: 162
+    line: 155
 - code: T0240
   messages:
   - scoped region requires an acquisition binding or assignment
@@ -3661,33 +3663,33 @@ diagnostics:
   - a scoped-access capture requires a callable owned within the same region
   sources:
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 660
+    line: 663
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 671
+    line: 674
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
-    line: 693
+    line: 696
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 296
+    line: 297
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 318
+    line: 319
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 348
+    line: 349
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 480
+    line: 481
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 505
+    line: 506
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 776
+    line: 777
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 1414
+    line: 1415
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 1425
+    line: 1426
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 1455
+    line: 1456
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 1474
+    line: 1475
   - path: crates/terrane-compiler/src/semantics/scoped_regions.rs
-    line: 1508
+    line: 1509
 - code: T0250
   messages:
   - an interpolation renderer requires a function-local callable binding

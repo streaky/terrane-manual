@@ -231,18 +231,21 @@ documentation:
           markdown: null
         - type: markdown
           markdown: |-
-            Calls evaluate supplied arguments from left to right. Defaults evaluate at the
-            call site after supplied arguments, in parameter order. Positional arguments
-            must precede named arguments. A named argument binds through the parameter's
-            stable exposed name; missing, duplicate, unknown, and positionally invalid
-            bindings are diagnostics. Every call form uses commas to separate arguments:
-            inline, grouped, and indentation-layout calls alike. In an active argument
-            block, line breaks and indentation are whitespace rather than separators. Dedent
-            closing a nested call-argument or chain block implicitly ends its argument.
-            Commas belong to the block where written; they cannot be followed by a dedent,
-            closing `)`, end of statement, or end of input. Trailing commas are invalid in
-            calls, while parameter-list comma rules are unchanged. See
-            [[lang.functions.call-layout]] for layout boundaries and wrapping.
+            Calls evaluate the receiver first, then supplied arguments from left to right.
+            Each argument's conversion completes before the next argument starts. Naming
+            arguments changes which parameters receive them, not when they run. If one
+            fails, later arguments are skipped. Defaults evaluate at the call site after
+            supplied arguments, in parameter order. Positional arguments must precede named
+            arguments. A named argument binds through the parameter's stable exposed name;
+            missing, duplicate, unknown, and positionally invalid bindings are diagnostics.
+            Every call form uses commas to separate arguments: inline, grouped, and
+            indentation-layout calls alike. In an active argument block, line breaks and
+            indentation are whitespace rather than separators. Dedent closing a nested
+            call-argument or chain block implicitly ends its argument. Commas belong to the
+            block where written; they cannot be followed by a dedent, closing `)`, end of
+            statement, or end of input. Trailing commas are invalid in calls, while
+            parameter-list comma rules are unchanged. See [[lang.functions.call-layout]] for
+            layout boundaries and wrapping.
 
             A declared `none` default is still an argument value, including for optional
             source-class parameters. Omitting it supplies `none`; it does not remove the

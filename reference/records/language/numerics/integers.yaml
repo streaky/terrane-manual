@@ -65,6 +65,11 @@ documentation:
             count still gives zero. Right shifts have no such limit: a sufficiently large
             count gives zero or, for a negative value, minus one.
 
+            A proven nonzero divisor does not add `division-by-zero` to a function's
+            inferred errors. Likewise, a known nonnegative shift count within the limit
+            needs no shift error. These proofs can use immutable integer constants, not just
+            literals. A divisor that can change still needs the ordinary check.
+
             Because `int` has no finite bounds, it has no `wrap`, `saturate`, or
             `overflowing` arithmetic children. A `checked` child exists only for genuinely
             fallible operations, including division, remainder, and combined
@@ -140,5 +145,8 @@ provenance:
       section: "exact-int"
     - document: language-scoreboard
       section: "fixed-integers"
-  conformance: null
+  conformance:
+    - adaptive-integer-named-proofs
+    - adaptive-integer-named-dynamic
+    - adaptive-integer-named-negative-shift
   compiler: null

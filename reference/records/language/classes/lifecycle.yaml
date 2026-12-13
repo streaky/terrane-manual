@@ -72,8 +72,10 @@ documentation:
             the threaded executor; the cooperative executor rejects them with a source
             diagnostic because it permits non-transferable values. Finalizers must not wait
             for another operation that needs the same held shared-object guard. A destructor
-            cannot report a normal failure result, so resource APIs should also expose an
-            explicit async close operation when callers need to observe close failures.
+            cannot report a normal failure result. An error that escapes a synchronous or
+            awaited destructor is reported as uncaught at destruction, not returned to the
+            enclosing function. Provide an explicit close operation when callers need to
+            handle release failures.
 
             Each independently owned value has its own lifecycle lineage. Copying creates a
             fresh lineage, so the copy and original have independent lifecycles. Moving a

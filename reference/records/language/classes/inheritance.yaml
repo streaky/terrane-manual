@@ -46,6 +46,11 @@ documentation:
             while `self` denotes the effective late-bound class. `self` may therefore be
             used in `instance self;`.
 
+            An inherited static factory that constructs `instance self;` constructs the
+            effective class. Calling a factory through a subclass does not otherwise rewrite
+            a result of the declaring class. For example, a factory that explicitly
+            constructs the base class still returns that base class.
+
             Inheritance does not change member-selection or call syntax. `value.name`
             selects an instance member, and invoking that member requires the explicit `;`
             call form. Terrane does not choose among same-named methods through implicit
@@ -56,5 +61,7 @@ provenance:
   specification:
     - document: language-scoreboard
       section: "inheritance"
-  conformance: null
+  conformance:
+    - inherited-static-factory
+    - dispatch-slot-cross-unit-factories
   compiler: null

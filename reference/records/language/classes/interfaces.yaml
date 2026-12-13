@@ -44,7 +44,11 @@ documentation:
             bound. This includes errors from arithmetic and from functions called by the
             method, even when its own declaration has no `throws` clause. A mismatch reports
             `T0067` at the implementation, including when a trait supplies it. Handle the
-            error there or, if callers should handle it, declare it on the interface.
+            error there or, if callers should handle it, declare it on the interface. If the
+            bound is a type parameter, the check uses the actual type argument, including
+            through inherited interfaces. A call through a base class also accounts for
+            errors from overriding methods. An override cannot introduce an error outside a
+            written bound on the base method.
 
             Class and interface inheritance cycles, including cycles across namespaces,
             report `T0054` before recursive member lookup. Inherited lookup retains the
@@ -215,6 +219,10 @@ provenance:
     - interface-inherited-inferred-throw
     - interface-cross-file-trait-signature
     - interface-throwing-dispatch
+    - dispatch-slot-effects
+    - dispatch-slot-generic-error
+    - dispatch-slot-inherited-error-bound
+    - dispatch-slot-infallible-protocol
     - aggregate-loan-trait-interface-storage
     - aggregate-loan-dispatch-trait-control
     - aggregate-loan-dispatch-cross-unit-upcast
