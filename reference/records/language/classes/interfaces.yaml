@@ -40,6 +40,12 @@ documentation:
             unsafe interfaces with the same spelling remain distinct nominal owners; their
             inherited methods are collected independently.
 
+            The implementation's inferred errors must fit the interface method's written
+            bound. This includes errors from arithmetic and from functions called by the
+            method, even when its own declaration has no `throws` clause. A mismatch reports
+            `T0067` at the implementation, including when a trait supplies it. Handle the
+            error there or, if callers should handle it, declare it on the interface.
+
             Class and interface inheritance cycles, including cycles across namespaces,
             report `T0054` before recursive member lookup. Inherited lookup retains the
             declaring identity and substituted arguments without requiring the caller to
@@ -61,6 +67,11 @@ documentation:
             Traits are different as well: a trait contributes source fields and method
             implementations through `uses`, but is not itself a type or a subtyping
             relation.
+
+            A concrete class can store references in fields supplied by a trait. An owned
+            interface cannot currently preserve the lifetimes of those fields. A class whose
+            storage requires such a lifetime cannot declare that implementation (`T0122`).
+            Keep the receiver concrete or store owned values instead.
 
             A source interface cannot currently declare a method with its own generic
             parameters. Such declarations report `T0012` before Rust lowering because the
@@ -198,5 +209,14 @@ provenance:
   specification:
     - document: language-scoreboard
       section: "interfaces"
-  conformance: null
+  conformance:
+    - interface-inferred-throw
+    - interface-inferred-throw-bound
+    - interface-inherited-inferred-throw
+    - interface-cross-file-trait-signature
+    - interface-throwing-dispatch
+    - aggregate-loan-trait-interface-storage
+    - aggregate-loan-dispatch-trait-control
+    - aggregate-loan-dispatch-cross-unit-upcast
+    - imported-transitive-class-upcast
   compiler: null

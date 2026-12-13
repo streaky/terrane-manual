@@ -136,6 +136,13 @@ documentation:
             function through a local alias, or invoke a shared async closure. An empty list
             retaining no inputs borrows none through the result.
 
+            Passing a list of references by value does not transfer ownership of the values
+            it points to. Even if the task only prints an element, wait for the task before
+            moving that element's owner. If a branch selects between two async functions
+            that can return references to different arguments, keep both possible owners
+            available while you use the result. A later unconditional assignment can narrow
+            that set again.
+
             If a method stores a reference in its own fields or through a mutable list
             parameter, finish using that storage before moving, replacing or mutating the
             owner. For example, if a list holds a reference to another list and you read the
@@ -244,5 +251,10 @@ provenance:
   specification:
     - document: language-spec
       section: "12.4"
-  conformance: []
+  conformance:
+    - aggregate-loan-async-pending-aggregate
+    - aggregate-loan-async-pending-list-result
+    - aggregate-loan-async-callable-joined
+    - aggregate-loan-async-callable-controls
+    - aggregate-loan-stash-nested-disjoint
   compiler: null

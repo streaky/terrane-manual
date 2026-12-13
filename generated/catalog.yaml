@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: fd2a3c367e7173f174aa5fa3a4391116971a239cda2bacdae63db237e6a4a817
+  input-sha256: 4f0d8bf11365e51459851667848d7db13326195d741234e3676e7866cb60d5d2
 format: 2
 generated: true
 records:
@@ -431,6 +431,8 @@ records:
     - reference-return-owned-environment
     - reference-return-callable-parameter
     - reference-return-callable-ambiguous
+    - aggregate-loan-async-callable-joined
+    - aggregate-loan-async-callable-controls
     compiler: null
   sections:
   - id: syntax
@@ -885,7 +887,12 @@ records:
     specification:
     - document: language-spec
       section: '12.4'
-    conformance: []
+    conformance:
+    - aggregate-loan-async-pending-aggregate
+    - aggregate-loan-async-pending-list-result
+    - aggregate-loan-async-callable-joined
+    - aggregate-loan-async-callable-controls
+    - aggregate-loan-stash-nested-disjoint
     compiler: null
   sections:
   - id: declaration-table
@@ -976,7 +983,16 @@ records:
     specification:
     - document: language-scoreboard
       section: interfaces
-    conformance: null
+    conformance:
+    - interface-inferred-throw
+    - interface-inferred-throw-bound
+    - interface-inherited-inferred-throw
+    - interface-cross-file-trait-signature
+    - interface-throwing-dispatch
+    - aggregate-loan-trait-interface-storage
+    - aggregate-loan-dispatch-trait-control
+    - aggregate-loan-dispatch-cross-unit-upcast
+    - imported-transitive-class-upcast
     compiler: null
   sections:
   - id: interfaces
@@ -1284,6 +1300,8 @@ records:
     - native-error-value
     - native-error-throw
     - native-callable-effects
+    - rethrow-catch-all
+    - nested-inline-finalizers
     - static-call-throw-inference
     compiler:
     - crates/terrane-compiler/src/semantics/contracts.rs
@@ -4053,6 +4071,12 @@ records:
     - guarded-checked-arithmetic
     - aggregate-loan-try-adaptive-callers
     - aggregate-loan-stash-nested-disjoint
+    - adaptive-integer-constant-operands
+    - adaptive-integer-interrupted-reset
+    - aggregate-loan-try-builtin-interruption
+    - aggregate-loan-try-conversion-order
+    - aggregate-loan-try-conversion-after-store
+    - nested-inline-finalizers
     - native-read-storage
     - borrowed-text-observations
     - borrowed-throwable-text
@@ -4076,6 +4100,9 @@ records:
     sections: []
   - id: numeric-lowering-boundaries
     title: Numeric lowering boundaries
+    sections: []
+  - id: protected-operations
+    title: Failure order and shared finalizers
     sections: []
   - id: borrowed-observations
     title: Borrowed observations and native boundaries
@@ -4108,7 +4135,7 @@ records:
   - class inner
   - class outer
   - function trial; flag bool
-  - function direct-store
+  - function direct-store; flag bool
   - function main
   - class holder
   - class inspector implements Inspect

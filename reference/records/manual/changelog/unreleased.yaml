@@ -821,6 +821,19 @@ documentation:
               type whose entire range converts exactly, such as `uint8` for a counter from 0
               to 10. See [[lang.numerics.conversion#numeric-arrival]] and
               [[lang.functions.callable-types#compatibility]].
+            - **Fixed — errors and cleanup.** A failed lookup, radix conversion or parsing
+              callback now leaves earlier writes visible to `catch` and `finally`. A failed
+              argument or element conversion does not count later writes as completed.
+              Constant nonzero divisors and proven-safe shifts no longer make an `int`
+              operation require a throwing callback.
+            - **Fixed — interface checks.** Implementations whose inferred errors exceed the
+              interface contract report `T0067` at the method. Classes with borrowed field
+              storage that an owned interface cannot represent report `T0122`. See
+              [[lang.classes.interfaces#interfaces]].
+            - **Fixed — async borrows.** Pending tasks retain references inside arguments
+              passed by value. Shared async callables preserve result borrows through
+              conditional assignments, aliases and wider error bounds. See
+              [[lang.types.authority-in-practice]].
   see-also:
     - manual.changelog
     - lang.types.references

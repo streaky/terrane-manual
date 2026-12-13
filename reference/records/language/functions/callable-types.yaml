@@ -146,9 +146,13 @@ documentation:
 
             A shared async callable can return an aggregate borrowing from an ordinary
             reference parameter. Each invocation borrows from its own arguments, not from an
-            earlier invocation. Mutable and consuming async callable values cannot currently
-            return such a parameter loan; use a shared invocation or call the named function
-            directly.
+            earlier invocation. Assigning the callable to an alias with a broader `throws`
+            bound does not change which arguments the result borrows. When different
+            implementations can reach a call, any of them may supply the result. See
+            [[lang.types.authority-in-practice]] for the ownership rules.
+
+            Mutable and consuming async callable values cannot currently return such a
+            parameter loan; use a shared invocation or call the named function directly.
 
             Compatibility is checked against the written throwable bound before exact
             initializer metadata is retained. Refining borrowed environment storage or
@@ -279,4 +283,6 @@ provenance:
     - reference-return-owned-environment
     - reference-return-callable-parameter
     - reference-return-callable-ambiguous
+    - aggregate-loan-async-callable-joined
+    - aggregate-loan-async-callable-controls
   compiler: null

@@ -56,18 +56,19 @@ documentation:
             infallible callable.
 
             A catch removes the failures it handles from the escaping set, while failures
-            produced by the handler remain relevant. Inference also accounts for `finally`:
-            when the final block cannot fall through because it explicitly returns or
-            throws, it replaces the pending outcome and only its own escaping throwables
-            remain on that path. A final block that can fall through retains the pending
-            outcome.
+            produced by the handler remain relevant. A bare `throw` propagates the errors
+            that could reach that handler, excluding those taken by earlier clauses. This
+            also applies to grouped and catch-all handlers. Inference accounts for
+            `finally`: when the final block cannot fall through because it explicitly
+            returns or throws, it replaces the pending outcome and only its own escaping
+            throwables remain on that path. A final block that can fall through retains the
+            pending outcome.
 
             Catch bindings currently retain only the static `throwable` envelope type.
             Throwing such a binding contributes `throwable` to the escaping set, even when a
             single-class or grouped catch established a narrower runtime kind. Runtime
-            identity and cause are preserved, but precise rethrow effects are a current
-            limitation; a narrow `throws` bound can reject this broad inferred effect. See
-            [[lang.errors.handling#structured-errors]].
+            identity and cause are preserved, but a narrow `throws` bound can reject this
+            broad inferred effect. See [[lang.errors.handling#structured-errors]].
 
             Generic throwable applications contribute their canonical base class descriptor
             to the escaping set. Construction still checks the applied class type, but
@@ -158,6 +159,8 @@ provenance:
     - native-error-value
     - native-error-throw
     - native-callable-effects
+    - rethrow-catch-all
+    - nested-inline-finalizers
     - static-call-throw-inference
   compiler:
     - crates/terrane-compiler/src/semantics/contracts.rs
