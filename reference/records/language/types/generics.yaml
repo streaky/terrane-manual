@@ -400,6 +400,11 @@ documentation:
             application. Signatures retain the selected native identity while declaration
             keys are normalized for import closure.
 
+            A projected static factory returning its own generic owner uses the selected
+            arguments, including defaults. A factory returning a different application of
+            the same type keeps that result. For example, a factory on `Builder` returning
+            `Builder of bool` does not silently return the default `Builder` instead.
+
             Projected Rust type aliases are selectable when Rustdoc resolves the alias to a
             public named native struct and every exposed parameter is a type parameter. The
             alias exposes those parameters in declaration order, with each representable

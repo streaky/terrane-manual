@@ -57,6 +57,7 @@ documentation:
           evidence:
             - typed-channels
             - channel-item-type-mismatch
+            - shared-async-direct-await
           markdown: |-
             `sender.send; item` creates a local task. Awaiting it returns a
             `channel-send-outcome of Item` whose `accepted`, `closed`, and `dropped` fields
@@ -70,6 +71,10 @@ documentation:
             `channel-receive-outcome` with `available`, `closed`, and optional `value`.
             Sender close permits buffered values to drain before the receiver observes
             closure.
+
+            A threaded worker can await these operations directly when the channel item can
+            cross threads. Spawn the worker that owns the endpoint, not the local send or
+            receive task itself.
     - id: overflow
       title: Overflow behavior
       blocks:

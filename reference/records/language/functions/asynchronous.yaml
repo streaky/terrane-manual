@@ -39,6 +39,7 @@ documentation:
             - rust-dependency-async-function
             - stored-throwing-await
             - heterogeneous-task-reassignment
+            - inherited-task-storage
             - task-group-stored-alias-finally
             - moved-throwing-await
           markdown: |-
@@ -81,6 +82,8 @@ documentation:
           evidence:
             - rust-dependency-async-function
             - projected-async-local-task-threaded
+            - select-task-outcomes
+            - aggregate-loan-async-callable-threaded
           markdown: |-
             Every async callable and task retains compiler-inferred local or transferable
             execution metadata. Parameters, captures, values live across suspension, and
@@ -95,6 +98,11 @@ documentation:
             concrete types uses an erased pinned carrier; ordinary single-origin task slots
             remain concrete. A carrier's uniform native result ABI does not make a
             known-safe reaching task semantically throwing.
+
+            Spawning a task and awaiting it inside a worker are different operations. A
+            worker can own a value and lend it to a concrete helper while awaiting the
+            result. That does not permit spawning the borrowed task on its own. Calling
+            through an erased local async callable still produces a local future.
     - id: structured-concurrency
       title: Scoped child tasks
       blocks:
