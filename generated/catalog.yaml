@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4dfef730239d8256d0f326ef62329ef8797c437953e67f44ff47687467e57d62
+  input-sha256: c81077e07d9e4e0b52a9ee32ac2ac3fc1304f93639180087d5de3659500f4493
 format: 2
 generated: true
 records:
@@ -3475,6 +3475,8 @@ records:
     - cancelled-nested-finally-order
     - cancelled-finally-error-wins
     - async-await
+    - aggregate-loan-async-callable-controls
+    - aggregate-loan-async-callable-execution
     - cooperative-task-scope
     - structured-task-group
     - task-group-failure-finally
@@ -4046,6 +4048,8 @@ records:
     conformance:
     - list-append-bulk-mutation
     - guarded-checked-arithmetic
+    - aggregate-loan-try-adaptive-callers
+    - aggregate-loan-stash-nested-disjoint
     - native-read-storage
     - borrowed-text-observations
     - borrowed-throwable-text
@@ -4085,6 +4089,23 @@ records:
   - function validate-exit
   - function validate-throw
   - function observe-prefix int64; value int64
+  - function main
+  - function right int throws negative-shift-count; value int, count int
+  - function left int; value int, count int
+  - function named-left int; value int, count int
+  - function named-right int; value int, count int
+  - function quotient int; value int, divisor int
+  - function remainder int; value int, divisor int
+  - function combined int; value int, divisor int
+  - function mapped; count int
+  - function main
+  - class holder of (T)
+  - function keep int; items shared ref list of ref string, stash mutable ref list of shared ref list
+    of ref string
+  - class inner
+  - class outer
+  - function trial; flag bool
+  - function direct-store
   - function main
   - class holder
   - class inspector implements Inspect

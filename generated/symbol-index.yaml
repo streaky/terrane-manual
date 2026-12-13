@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4dfef730239d8256d0f326ef62329ef8797c437953e67f44ff47687467e57d62
+  input-sha256: c81077e07d9e4e0b52a9ee32ac2ac3fc1304f93639180087d5de3659500f4493
 format: 1
 generated: true
 symbols:
@@ -996,6 +996,22 @@ symbols:
   record: lang.numerics.arithmetic
   section: integer-operators
   declaration: b
+- name: b.in.count
+  record: lang.types.authority-in-practice
+  section: fields-and-collections
+  declaration: b.in.count
+- name: b.in.stash
+  record: lang.types.authority-in-practice
+  section: fields-and-collections
+  declaration: b.in.stash
+- name: b.in.stash.length
+  record: lang.types.authority-in-practice
+  section: fields-and-collections
+  declaration: b.in.stash.length
+- name: b.other.length
+  record: lang.types.authority-in-practice
+  section: fields-and-collections
+  declaration: b.other.length
 - name: base64
   record: std.text-bytes-codecs
   section: compiler-synopsis
@@ -1932,6 +1948,10 @@ symbols:
   record: lang.namespaces.declarations
   section: namespace-paths
   declaration: com9
+- name: combined
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function combined int; value int, divisor int
 - name: command
   record: lang.declarations.annotations
   section: grammar-and-targets
@@ -2947,6 +2967,10 @@ symbols:
   record: internals.testing.conformance-timing
   section: focused-execution-and-cache-locality
   declaration: dev
+- name: direct-store
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function direct-store
 - name: Directly callable
   record: tool.packages.rust-dependencies
   section: workflow
@@ -3007,6 +3031,10 @@ symbols:
   record: lang.numerics.arithmetic-policies
   section: bounded-arithmetic
   declaration: div-rem
+- name: div-rem.checked
+  record: lang.numerics.arithmetic-policies
+  section: bounded-arithmetic
+  declaration: div-rem.checked
 - name: divide
   record: lang.numerics.arithmetic
   section: integer-operators
@@ -3015,6 +3043,10 @@ symbols:
   record: lang.numerics.arithmetic-policies
   section: bounded-arithmetic
   declaration: divide
+- name: divide.checked
+  record: lang.numerics.arithmetic-policies
+  section: bounded-arithmetic
+  declaration: divide.checked
 - name: division-by-zero
   record: book.errors
   section: designing-useful-error-values
@@ -4875,6 +4907,10 @@ symbols:
 - name: holder
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
+  declaration: class holder of (T)
+- name: holder
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
   declaration: class holder
 - name: Holder
   record: lang.declarations.bindings
@@ -5156,6 +5192,10 @@ symbols:
   record: tool.debugging
   section: lifecycle
   declaration: initialized
+- name: inner
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: class inner
 - name: Inner
   record: lang.errors.contracts
   section: throwable-inference
@@ -5311,6 +5351,10 @@ symbols:
 - name: int
   record: lang.declarations.globals
   section: global-initialization
+  declaration: int
+- name: int
+  record: lang.errors.contracts
+  section: throwable-inference
   declaration: int
 - name: int
   record: lang.expressions.operators
@@ -5904,6 +5948,11 @@ symbols:
   record: manual.changelog.unreleased
   section: changes-2026-11-03
   declaration: JsonDocument
+- name: keep
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function keep int; items shared ref list of ref string, stash mutable ref list of shared
+    ref list of ref string
 - name: key
   record: std.collections
   section: lookup
@@ -5960,6 +6009,10 @@ symbols:
   record: book.identity-and-movement
   section: independent-logical-values
   declaration: left
+- name: left
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function left int; value int, count int
 - name: legacy
   record: std.cryptography
   section: legacy-digests
@@ -6388,6 +6441,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: borrowed-interiors
   declaration: map_collect
+- name: mapped
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function mapped; count int
 - name: mark-complete
   record: book.classes-interfaces-and-traits
   section: objects-as-behavior
@@ -6708,10 +6765,18 @@ symbols:
   record: std.regex
   section: compiler-synopsis
   declaration: function named-group text-range|none; name string
+- name: named-left
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function named-left int; value int, count int
 - name: named-logger
   record: std.logging
   section: construction
   declaration: named-logger
+- name: named-right
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function named-right int; value int, count int
 - name: names
   record: book.text-and-collections
   section: iterating-over-lists
@@ -7491,6 +7556,10 @@ symbols:
   record: book.namespaces-imports-and-packages
   section: dependencies
   declaration: outcome.closed
+- name: outer
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: class outer
 - name: Outer
   record: lang.errors.contracts
   section: throwable-inference
@@ -8443,6 +8512,10 @@ symbols:
   record: manual.changelog.unreleased
   section: changes-2026-11-20
   declaration: quote-terrane-string
+- name: quotient
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function quotient int; value int, divisor int
 - name: r
   record: lang.numerics.arithmetic
   section: integer-operators
@@ -8752,6 +8825,10 @@ symbols:
   section: version
   declaration: release-build
 - name: remainder
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function remainder int; value int, divisor int
+- name: remainder
   record: lang.numerics.arithmetic
   section: integer-operators
   declaration: remainder
@@ -8759,6 +8836,10 @@ symbols:
   record: lang.numerics.arithmetic-policies
   section: bounded-arithmetic
   declaration: remainder
+- name: remainder.checked
+  record: lang.numerics.arithmetic-policies
+  section: bounded-arithmetic
+  declaration: remainder.checked
 - name: remaining
   record: book.values-and-names
   section: changing-a-binding
@@ -8940,6 +9021,10 @@ symbols:
   record: internals.projection.resolution
   section: resolution
   declaration: resolve
+- name: resource-error
+  record: lang.numerics.integers
+  section: exact-int
+  declaration: resource-error
 - name: result
   record: book.functions
   section: local-scope
@@ -9052,6 +9137,10 @@ symbols:
   record: book.identity-and-movement
   section: independent-logical-values
   declaration: right
+- name: right
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function right int throws negative-shift-count; value int, count int
 - name: round
   record: lang.numerics.conversion
   section: declared-family
@@ -9955,6 +10044,10 @@ symbols:
 - name: shift-left
   record: lang.numerics.arithmetic-policies
   section: bounded-arithmetic
+  declaration: shift-left
+- name: shift-left
+  record: lang.numerics.integers
+  section: exact-int
   declaration: shift-left
 - name: shift-right
   record: lang.numerics.arithmetic
@@ -12052,6 +12145,10 @@ symbols:
   record: book.values-and-names
   section: giving-a-value-a-name
   declaration: travellers
+- name: trial
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function trial; flag bool
 - name: trim
   record: book.values-and-names
   section: calling-with-semicolon

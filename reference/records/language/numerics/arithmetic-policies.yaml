@@ -49,11 +49,12 @@ documentation:
             division and remainder children can represent failure with absence rather than
             inventing a quotient or remainder.
 
-            `div-rem` has only default and `checked` children. It returns a
-            `div-rem-result of T` containing a quotient and remainder of type `T`, with
-            Euclidean division semantics. Wrapping and saturating variants are absent
-            because changing the quotient independently would break the quotient/remainder
-            identity that the combined result guarantees; no overflowing child is provided.
+            The default `div-rem` returns a `div-rem-result of T` containing a quotient and
+            remainder of type `T`, with Euclidean division semantics. Wrapping and
+            saturating variants are absent because changing the quotient independently would
+            break the quotient/remainder identity that the combined result guarantees; no
+            overflowing child is provided. The compiler currently rejects `div-rem.checked`
+            because an optional quotient/remainder pair is not yet representable.
 
             For fixed-width `shift-left` and `shift-right`, the default and `checked`
             children reject counts outside the receiver width, and `wrap` reduces the count
@@ -64,9 +65,10 @@ documentation:
             Adaptive `int` has no finite bounds to wrap, clamp, or report as overflow, so
             `wrap`, `saturate`, and `overflowing` are absent rather than accepted as no-ops.
             Its exact default children are available throughout the arithmetic families.
-            `checked` is present only where an `int` operation is genuinely fallible:
-            `divide`, `remainder`, and `div-rem`, for division by zero. Exact `int` shifts
-            have no count-policy children.
+            `divide.checked` and `remainder.checked` return absence for a zero divisor.
+            Exact `int` shifts have no count-policy children. Named and infix shifts report
+            the same negative-count and
+            [left-shift resource errors](lang.numerics.integers#exact-int).
 
             Postfix `++` and `--` always select default addition or subtraction. To use
             another policy, write the operation and assignment explicitly.

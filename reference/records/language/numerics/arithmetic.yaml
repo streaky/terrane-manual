@@ -48,12 +48,13 @@ documentation:
             check.
 
             Bitwise operations on `int` use an infinite two’s-complement interpretation.
-            Left shift on `int` is exact and unbounded; right shift is arithmetic,
-            equivalent to flooring division by the corresponding power of two. A negative
-            shift count throws `negative-shift-count`. Fixed-width bitwise and shift results
-            retain their fixed-width type. For a fixed-width shift, the default and
-            `checked` forms reject counts outside the width, while `wrap` reduces the count
-            modulo the width.
+            Left shift on `int` is exact, subject to the
+            [per-operation resource limit](lang.numerics.integers#exact-int). Right shift is
+            arithmetic, equivalent to flooring division by the corresponding power of two. A
+            negative shift count throws `negative-shift-count`. Fixed-width bitwise and
+            shift results retain their fixed-width type. For a fixed-width shift, the
+            default and `checked` forms reject counts outside the width, while `wrap`
+            reduces the count modulo the width.
 
             Integer comparisons follow the numeric operand rules rather than runtime
             representation details. Differently typed integer operands promote to the

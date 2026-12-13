@@ -57,6 +57,14 @@ documentation:
             failure: division by zero throws `division-by-zero`, and a negative shift count
             throws `negative-shift-count`.
 
+            The current compiler and runtime limit **one left shift of a nonzero `int`** to
+            a count of 1,048,576, inclusive. This bounds the allocation requested by that
+            operation, not the width of an `int`. A larger count throws `resource-error` at
+            runtime; a required constant evaluation reports a diagnostic instead. This
+            applies equally to `<<` and `shift-left`. Shifting zero left by any nonnegative
+            count still gives zero. Right shifts have no such limit: a sufficiently large
+            count gives zero or, for a negative value, minus one.
+
             Because `int` has no finite bounds, it has no `wrap`, `saturate`, or
             `overflowing` arithmetic children. A `checked` child exists only for genuinely
             fallible operations, including division, remainder, and combined

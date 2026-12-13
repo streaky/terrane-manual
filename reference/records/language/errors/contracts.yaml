@@ -32,11 +32,13 @@ documentation:
             For every callable, Terrane infers the exact set of concrete throwable types
             that can escape. Inference is transitive and includes explicit throws, failures
             propagated from called functions, fallible explicit integer coercions, and
-            fallible implicit numeric destination conversions. It applies to public and
-            private callables, including named functions, closures, and bound methods.
-            Static calls contribute both the selected function's escaping throwables and
-            failures from evaluating their arguments. These propagate through undeclared
-            free and class-static wrappers and remain catchable by their callers.
+            fallible implicit numeric destination conversions. Named and infix `int`
+            arithmetic propagate the same division and shift errors, including the
+            [left-shift resource limit](lang.numerics.integers#exact-int). Inference applies
+            to public and private callables, including named functions, closures, and bound
+            methods. Static calls contribute both the selected function's escaping
+            throwables and failures from evaluating their arguments. These propagate through
+            undeclared free and class-static wrappers and remain catchable by their callers.
 
             Projected native functions and methods are opaque throwable boundaries, not
             empty source implementations. Their concrete projected error types propagate

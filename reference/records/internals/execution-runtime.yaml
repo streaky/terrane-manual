@@ -408,6 +408,13 @@ documentation:
             failed invocation becomes a failed task outcome with an error, not a completed
             outcome whose value is a native Result. Callable spawning retains the callable's
             own throwing ABI.
+
+            A pending source task retains the arguments its future needs to run. Awaiting it
+            ends those execution-only loans, not the loans carried by the result. For a
+            shared async closure or a local function alias, the compiler uses the same
+            source summary to check moves and to bind the lifetime of each invocation's
+            result in generated Rust. A second reference used only while polling must not
+            acquire that lifetime. Moving the task transfers both sets of loans.
     - id: task-groups
       title: Structured task groups
       blocks:
@@ -462,6 +469,8 @@ provenance:
     - cancelled-nested-finally-order
     - cancelled-finally-error-wins
     - async-await
+    - aggregate-loan-async-callable-controls
+    - aggregate-loan-async-callable-execution
     - cooperative-task-scope
     - structured-task-group
     - task-group-failure-finally

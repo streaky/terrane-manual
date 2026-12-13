@@ -239,6 +239,13 @@ documentation:
             divided by `-1`. Exact bounded integer-to-float conversions likewise use direct
             native conversion only when the compiler proves representability; conversion
             policy and failure behavior remain defined by Conversion analysis and lowering.
+
+            For adaptive integers, the selected operation determines both the local failure
+            edge and the errors that can escape to a caller. Named and infix spellings
+            agree. A checked division returning absence on zero does not take the default
+            division's error edge. A nonnegative count rules out a negative-count error, but
+            a left shift can still exceed the
+            [materialization limit](lang.numerics.integers#exact-int).
     - id: borrowed-observations
       title: Borrowed observations and native boundaries
       blocks:
@@ -250,6 +257,13 @@ documentation:
             flow-available storage retain their real owner. Computed members and fields
             requiring representation conversion still use their canonical value lowering;
             they are not fabricated as Rust fields.
+
+            Disjoint field paths alone are not sufficient to shorten a loan. Rust can assign
+            one lifetime to several fields of the same holder. When a stable, loan-free
+            field can be read independently, lowering borrows that field before a sibling
+            stores a loan and reads through that borrow. It does not copy the holder or
+            freeze a mutable field's earlier value. Without this proof the whole holder
+            remains live.
 
             Indexed places bind each checked lookup immediately with a fresh binding before
             later index or argument setup. This preserves nested element selection, failure
@@ -374,6 +388,8 @@ provenance:
   conformance:
     - list-append-bulk-mutation
     - guarded-checked-arithmetic
+    - aggregate-loan-try-adaptive-callers
+    - aggregate-loan-stash-nested-disjoint
     - native-read-storage
     - borrowed-text-observations
     - borrowed-throwable-text
@@ -391,9 +407,12 @@ implementation:
     - crates/terrane-compiler/src/lowering/emitter/native_callable.rs
     - crates/terrane-compiler/src/lowering/emitter/native_arguments.rs
     - crates/terrane-compiler/src/semantics/statement_owners.rs
+    - crates/terrane-compiler/src/semantics/scoped_regions/field_observations.rs
     - crates/terrane-compiler/src/lowering/emitter/members.rs
     - tests/conformance/run/list-append-bulk-mutation/case.trn
     - tests/fixtures/conformance-suites/value-protocols/tests/integration/guarded-checked-arithmetic/case.trn
+    - tests/conformance/run/aggregate-loan-try-adaptive-callers/case.trn
+    - tests/conformance/run/aggregate-loan-stash-nested-disjoint/case.trn
     - tests/conformance/run/native-read-storage/src/main.trn
     - tests/conformance/run/borrowed-text-observations/case.trn
     - tests/conformance/run/borrowed-throwable-text/case.trn

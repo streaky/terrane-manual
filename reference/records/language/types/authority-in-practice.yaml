@@ -128,11 +128,13 @@ documentation:
             includes methods supplied by a trait and overrides that store an argument even
             when the inherited method ignores it.
 
-            For an `async` function or method, awaiting a call does not turn references in
-            its result into owned values. Keep the original owner available until the last
-            use of the result, even if you stored the task before awaiting it. A call that
-            returns an empty list without retaining an argument does not borrow it through
-            the result.
+            An `async` call can borrow an input while the task runs and also return a
+            reference to it. Keep borrowed inputs available while the task is pending. After
+            `await`, keep each owner the result refers to available until the last use of
+            that result. An input used only during the call can be moved sooner, once the
+            task completes. This also applies when you store or move the task, call an async
+            function through a local alias, or invoke a shared async closure. An empty list
+            retaining no inputs borrows none through the result.
 
             If a method stores a reference in its own fields or through a mutable list
             parameter, finish using that storage before moving, replacing or mutating the
@@ -204,8 +206,13 @@ documentation:
             one.
 
             Putting a holder inside another class does not end its loans. If you append a
-            reference to the inner list, keep its owner alive through the last use of the
-            enclosing value.
+            reference to the inner list, keep its owner alive through the last use of that
+            list or the enclosing value. For a local holder initialized once, you can still
+            move the owner before reading an independent scalar field or the length of a
+            loan-free sibling collection. Use ordinary owned fields and keep the observed
+            fields read-only. For example, a loan stored in `b.in.stash` does not prevent
+            reading `b.other.length` or `b.in.count`. Reading `b.in.stash.length`, passing
+            the whole object, or reading through an alias is not an independent observation.
 
             Clearing a field through a mutable method does not replace the whole holder or
             shorten the lifetime of its type arguments. Finish using the holder before
