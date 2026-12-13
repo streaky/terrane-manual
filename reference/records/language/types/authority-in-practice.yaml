@@ -119,14 +119,20 @@ documentation:
             (`T0068`). This also applies when it stores a shared handle to a list containing
             that reference. Sharing the list does not extend the local's lifetime.
 
-            This distinction also applies to helper functions and directly resolved instance
-            methods, including generic methods. If a method stores a reference in its own
-            fields or through a mutable list parameter, finish using that storage before
-            moving, replacing or mutating the owner. For example, if a list holds a
-            reference to another list and you read the outer list later, you cannot append
-            to the inner list in between. The same rule applies to replacing an element. A
-            helper that ignores the reference and returns an empty list does not borrow from
-            that argument just because the result type can hold references.
+            This distinction also applies to helper functions and instance methods,
+            including generic methods. When a call can select different implementations,
+            keep every owner that any of them might retain alive. For example, if one
+            implementation returns a list containing the first reference and another returns
+            a list containing the second, finish reading the result before moving either
+            owner. An argument ignored by both does not acquire that restriction.
+
+            If a method stores a reference in its own fields or through a mutable list
+            parameter, finish using that storage before moving, replacing or mutating the
+            owner. For example, if a list holds a reference to another list and you read the
+            outer list later, you cannot append to the inner list in between. The same rule
+            applies to replacing an element. A helper that ignores the reference and returns
+            an empty list does not borrow from that argument just because the result type
+            can hold references.
 
             Storing a shared handle in another list keeps the same underlying list, not a
             snapshot. If its entries borrow a string, finish using the stored handle before
@@ -156,10 +162,16 @@ documentation:
             to a separate local list, including an initially empty list nested within plain
             local holders. You can print an indexed string directly or through a local `ref`
             to the list before the branch or on either arm. Finish reading before moving the
-            owner. Reading through the list or its reference after the join still prevents
-            the move. Assignments before taking the reference are fine: the reference
-            observes the value at the time of the borrow. A later use of the same list after
-            the branches join still requires its owner to be alive.
+            owner. A `mutable ref` used only to read the length also works. Reassigning a
+            read-only `ref` to a different list ends its association with the first list,
+            not the association of any other view. A read after the join still prevents the
+            move if the view can refer to the original list on that path.
+
+            In a synchronous `try`, an arm that moves the owner and returns can be separate
+            from one that stores the handle. If you move the owner in a `catch`, consider
+            which stores can have run before the error. A `finally` that reads the holder
+            also runs on a return from the handler, so a reference stored before the error
+            must still be valid then.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
