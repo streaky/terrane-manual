@@ -124,7 +124,9 @@ documentation:
             keep every owner that any of them might retain alive. For example, if one
             implementation returns a list containing the first reference and another returns
             a list containing the second, finish reading the result before moving either
-            owner. An argument ignored by both does not acquire that restriction.
+            owner. An argument ignored by both does not acquire that restriction. This
+            includes methods supplied by a trait and overrides that store an argument even
+            when the inherited method ignores it.
 
             If a method stores a reference in its own fields or through a mutable list
             parameter, finish using that storage before moving, replacing or mutating the
@@ -165,13 +167,19 @@ documentation:
             owner. A `mutable ref` used only to read the length also works. Reassigning a
             read-only `ref` to a different list ends its association with the first list,
             not the association of any other view. A read after the join still prevents the
-            move if the view can refer to the original list on that path.
+            move if the view can refer to the original list on that path. The compiler can
+            still reject a move when both branches read and then retarget a view, when the
+            retarget happens inside nested `try` blocks, or when a closure captures the
+            retargeted view.
 
             In a synchronous `try`, an arm that moves the owner and returns can be separate
             from one that stores the handle. If you move the owner in a `catch`, consider
-            which stores can have run before the error. A `finally` that reads the holder
+            which stores can have run before the error. An out-of-bounds list update or a
+            checked conversion in a local initializer can also enter the handler. A failed
+            update does not replace the previous value. A `finally` that reads the holder
             also runs on a return from the handler, so a reference stored before the error
-            must still be valid then.
+            must still be valid then. A loop that continues on one path and moves the owner
+            before breaking on another can still fail during backend validation.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
