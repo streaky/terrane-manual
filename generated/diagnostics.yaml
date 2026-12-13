@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 9867654a35dc3843a752e534ada5a05c4ea8990c1dac83a15a4900eb7dd55324
+  input-sha256: a6b3a7832d194385f7597b3d8372b1cfcc3ca06418fb68879c5b4b9a8275ea73
 format: 1
 generated: true
 diagnostics:
@@ -2200,7 +2200,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 4987
   - path: crates/terrane-compiler/src/semantics/scoped_regions/aggregate_loans.rs
-    line: 487
+    line: 576
 - code: T0060
   messages:
   - '{context} initializer type cannot be inferred'
@@ -2278,9 +2278,12 @@ diagnostics:
 - code: T0068
   messages:
   - returned reference is not proven to originate from one declared reference-parameter lender
+  - reference to local owner `{name}` cannot be stored outside its invocation
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 3662
+  - path: crates/terrane-compiler/src/semantics/scoped_regions/aggregate_loans.rs
+    line: 567
 - code: T0069
   messages:
   - native target rejects descriptor fields whose `shared ref` ownership graph can form a strong cycle;
