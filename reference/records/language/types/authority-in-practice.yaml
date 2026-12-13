@@ -136,6 +136,10 @@ documentation:
             an empty list does not borrow from that argument just because the result type
             can hold references.
 
+            Replacing a list through a `mutable ref` parameter is different from assigning a
+            fresh list to a local. Even if every implementation empties the list, finish
+            using the caller's list before moving an owner its original entries borrowed.
+
             Storing a shared handle in another list keeps the same underlying list, not a
             snapshot. If its entries borrow a string, finish using the stored handle before
             moving the string. You can use the destination list again as soon as the helper
@@ -169,17 +173,21 @@ documentation:
             not the association of any other view. A read after the join still prevents the
             move if the view can refer to the original list on that path. The compiler can
             still reject a move when both branches read and then retarget a view, when the
-            retarget happens inside nested `try` blocks, or when a closure captures the
-            retargeted view.
+            retarget happens inside a `try` containing `await`, or when a closure captures
+            the retargeted view. A definite retarget in a synchronous `try` can release the
+            original loan.
 
             In a synchronous `try`, an arm that moves the owner and returns can be separate
             from one that stores the handle. If you move the owner in a `catch`, consider
-            which stores can have run before the error. An out-of-bounds list update or a
-            checked conversion in a local initializer can also enter the handler. A failed
-            update does not replace the previous value. A `finally` that reads the holder
-            also runs on a return from the handler, so a reference stored before the error
-            must still be valid then. A loop that continues on one path and moves the owner
-            before breaking on another can still fail during backend validation.
+            which stores can have run before the error. Checked fixed-width arithmetic, a
+            conversion in a local initializer or an indexed field receiver can enter the
+            handler. A list update converts the index before evaluating the new value, then
+            checks bounds after evaluating it. A negative index can skip the new value's
+            side effects; a positive out-of-bounds index does not. Neither failure writes
+            the slot. A `finally` that reads the holder also runs on a return from the
+            handler, so a reference stored before the error must still be valid then. A loop
+            that continues on one path and moves the owner before breaking on another can
+            still fail during backend validation.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
