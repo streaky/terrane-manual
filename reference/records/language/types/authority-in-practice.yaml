@@ -124,6 +124,11 @@ documentation:
             helper that ignores the reference and returns an empty list does not borrow from
             that argument just because the result type can hold references.
 
+            Storing a shared handle in another list keeps the same underlying list, not a
+            snapshot. If its entries borrow a string, finish using the stored handle before
+            moving the string. You can use the destination list again as soon as the helper
+            returns.
+
             If a borrow made before an `if` can reach a holder on one branch and you read
             that holder after the branches join, you cannot move the owner on the other
             branch while it keeps the same holder. This applies to a list of references as
