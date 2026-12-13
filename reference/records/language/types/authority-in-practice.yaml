@@ -128,6 +128,12 @@ documentation:
             includes methods supplied by a trait and overrides that store an argument even
             when the inherited method ignores it.
 
+            For an `async` function or method, awaiting a call does not turn references in
+            its result into owned values. Keep the original owner available until the last
+            use of the result, even if you stored the task before awaiting it. A call that
+            returns an empty list without retaining an argument does not borrow it through
+            the result.
+
             If a method stores a reference in its own fields or through a mutable list
             parameter, finish using that storage before moving, replacing or mutating the
             owner. For example, if a list holds a reference to another list and you read the
@@ -171,23 +177,26 @@ documentation:
             owner. A `mutable ref` used only to read the length also works. Reassigning a
             read-only `ref` to a different list ends its association with the first list,
             not the association of any other view. A read after the join still prevents the
-            move if the view can refer to the original list on that path. The compiler can
-            still reject a move when both branches read and then retarget a view, when the
-            retarget happens inside a `try` containing `await`, or when a closure captures
-            the retargeted view. A definite retarget in a synchronous `try` can release the
-            original loan.
+            move if the view can refer to the original list on that path. You can read the
+            length before retargeting on both arms, or retarget only on the arm that moves
+            the owner and read the selected length afterward. A closure made before the
+            change can keep the original loan alive; one made after the change reads the new
+            view. A definite retarget in a synchronous `try` can release the original loan.
+            A `try` containing `await` can still keep the original loan in use.
 
             In a synchronous `try`, an arm that moves the owner and returns can be separate
             from one that stores the handle. If you move the owner in a `catch`, consider
             which stores can have run before the error. Checked fixed-width arithmetic, a
-            conversion in a local initializer or an indexed field receiver can enter the
-            handler. A list update converts the index before evaluating the new value, then
-            checks bounds after evaluating it. A negative index can skip the new value's
-            side effects; a positive out-of-bounds index does not. Neither failure writes
-            the slot. A `finally` that reads the holder also runs on a return from the
-            handler, so a reference stored before the error must still be valid then. A loop
-            that continues on one path and moves the owner before breaking on another can
-            still fail during backend validation.
+            negative shift count (including for `int`), a conversion in a local initializer
+            or an indexed field receiver can enter the handler. A list update converts the
+            index before evaluating the new value, then checks bounds after evaluating it. A
+            negative index can skip the new value's side effects; a positive out-of-bounds
+            index does not. Neither failure writes the slot. A `finally` that reads the
+            holder also runs on a return from the handler, so a reference stored before the
+            error must still be valid then. A loop can continue on one path and move the
+            owner before breaking on another. The `finally` runs on both paths. Moving
+            before a `continue` is not equivalent: the next iteration may need the owner
+            again.
 
             For a handle made from a list containing a reference to a stable local, the
             holder can have a custom constructor or other fields. Each construction runs
