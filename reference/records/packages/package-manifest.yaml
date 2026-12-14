@@ -352,6 +352,14 @@ documentation:
             repository plus exact `tag`, or a source `archive` URL. Git and archive require
             a full SHA-256 extracted-tree hash; local paths may omit it during development.
             There is no central registry or identity-only lookup.
+
+            Rust dependency aliases are shared across the application and its Terrane
+            libraries. If two packages declare the same `[rust-dependencies.<alias>]`, their
+            declarations must agree, including the version requirement, features, default
+            features, target and effects. Terrane reports `S2001` for conflicting
+            declarations before projection. It does not combine separate feature lists for
+            that alias. Align the declarations in the packages that use it; adding more
+            features in the application alone does not override a library's declaration.
         - type: example
           id: legacy-fence-002
           title: null
