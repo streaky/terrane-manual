@@ -47,9 +47,14 @@ documentation:
             used in `instance self;`.
 
             An inherited static factory that constructs `instance self;` constructs the
-            effective class. Calling a factory through a subclass does not otherwise rewrite
-            a result of the declaring class. For example, a factory that explicitly
-            constructs the base class still returns that base class.
+            effective class, including when it stores the new instance in a local or uses a
+            structured field initializer. A `self::` call or callable value in the factory
+            uses that same class and can select an override. This does not rewrite a
+            declared base result: constructing the base explicitly still returns the base.
+
+            A method supplied by a trait belongs to each class hierarchy that uses it. A
+            throwing override in one hierarchy can affect calls through that hierarchy's
+            base, but does not make an unrelated user's method throw.
 
             Inheritance does not change member-selection or call syntax. `value.name`
             selects an instance member, and invoking that member requires the explicit `;`
@@ -64,4 +69,5 @@ provenance:
   conformance:
     - inherited-static-factory
     - dispatch-slot-cross-unit-factories
+    - trait-user-slot-effects
   compiler: null

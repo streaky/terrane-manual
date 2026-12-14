@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: c792924992f822bd12efdba7b7c4451a98e0e2bf41ea618447b3c14c8741254c
+  input-sha256: af8972f590a8d9d66d7993e486102c6e716ccb736a370d5bf9285457b1f851f6
 format: 2
 generated: true
 records:
@@ -435,6 +435,10 @@ records:
     - aggregate-loan-async-callable-controls
     - callable-origin-controls
     - callable-origin-index-alias
+    - callable-origin-storage
+    - callable-origin-lookup-loan
+    - captured-specialized-throws
+    - list-callable-invocation-effects
     - effect-await-joined-and-operands
     compiler: null
   sections:
@@ -823,6 +827,8 @@ records:
     - source-async-field-lender
     - source-mutable-async-field-lender
     - source-async-field-receivers
+    - aggregate-loan-async-receiver-places
+    - aggregate-loan-async-shared-suspended-view
     - required-field-reference
     - required-field-reference-async-lender
     - explicit-ref-call-argument-grouped
@@ -966,6 +972,7 @@ records:
     conformance:
     - inherited-static-factory
     - dispatch-slot-cross-unit-factories
+    - trait-user-slot-effects
     compiler: null
   sections:
   - id: inheritance
@@ -3514,6 +3521,7 @@ records:
     - async-await
     - aggregate-loan-async-callable-controls
     - aggregate-loan-async-callable-execution
+    - async-mutable-capture-collections
     - cooperative-task-scope
     - structured-task-group
     - task-group-failure-finally
@@ -3660,6 +3668,9 @@ records:
     - source-async-field-lender
     - source-mutable-async-field-lender
     - source-async-field-receivers
+    - aggregate-loan-async-receiver-places
+    - aggregate-loan-async-shared-suspended-view
+    - aggregate-loan-async-writer-completion
     - required-field-reference
     - required-field-reference-async-lender
     - explicit-ref-call-argument-grouped
@@ -4093,6 +4104,11 @@ records:
     - aggregate-loan-try-conversion-order
     - aggregate-loan-try-conversion-after-store
     - nested-inline-finalizers
+    - finalizer-reaching-versions
+    - finalizer-reaching-version-live
+    - live-collection-receiver
+    - named-instance-receiver
+    - partial-field-finalizer-restoration
     - native-read-storage
     - borrowed-text-observations
     - borrowed-throwable-text

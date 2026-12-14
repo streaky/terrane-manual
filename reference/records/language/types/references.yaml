@@ -332,6 +332,12 @@ documentation:
                 `shared ref` already owns a child handle and remains supported without copying
                 the referent. This is a current scoped-lender limitation, not a promise that
                 scoped field lending is implemented.
+
+                A local read-only view of a collection field can be used to read its `length`
+                before suspension or another operation on the receiver. Each such read observes
+                the field under a bounded guard. Keeping the field reference across an `await`
+                instead requires an ordinary receiver with a stable lender; calling that method
+                through shared storage reports `T0135`.
             - type: example
               id: async-shared-atomic-helper
               title: Keep an async update inside a synchronous guarded helper
@@ -554,6 +560,8 @@ provenance:
     - source-async-field-lender
     - source-mutable-async-field-lender
     - source-async-field-receivers
+    - aggregate-loan-async-receiver-places
+    - aggregate-loan-async-shared-suspended-view
     - required-field-reference
     - required-field-reference-async-lender
     - explicit-ref-call-argument-grouped

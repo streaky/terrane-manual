@@ -144,12 +144,24 @@ documentation:
             invocation through that storage observes the written bound. The same rules apply
             to synchronous and asynchronous callable values.
 
+            Capturing a method on an applied interface retains its selected throwable
+            arguments, including arguments passed through an inherited interface. Invoking a
+            callable read from a collection propagates the element's effects whether the
+            call is immediate or goes through a local name.
+
             A shared async callable can return an aggregate borrowing from an ordinary
             reference parameter. Each invocation borrows from its own arguments, not from an
             earlier invocation. Assigning the callable to an alias with a broader `throws`
             bound does not change which arguments the result borrows. When different
             implementations can reach a call, any of them may supply the result. See
             [[lang.types.authority-in-practice]] for the ownership rules.
+
+            After awaiting an indirect call, a borrowed result keeps every input that a
+            possible target can return alive until its last use. An inferred collection
+            accounts for later insertions and replacements as well as its initial elements.
+            An input used only while the call runs can be moved after completion when none
+            of the possible results borrows it. A written callable signature without a
+            narrower result-loan contract must allow for all potential input lenders.
 
             Mutable and consuming async callable values cannot currently return such a
             parameter loan; use a shared invocation or call the named function directly.
@@ -287,5 +299,9 @@ provenance:
     - aggregate-loan-async-callable-controls
     - callable-origin-controls
     - callable-origin-index-alias
+    - callable-origin-storage
+    - callable-origin-lookup-loan
+    - captured-specialized-throws
+    - list-callable-invocation-effects
     - effect-await-joined-and-operands
   compiler: null

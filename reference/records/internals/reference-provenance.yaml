@@ -142,6 +142,13 @@ documentation:
             borrow of a temporary guard, or silently snapshot a child to change invocation
             identity. Explicit owned snapshots and fields that already contain an owning
             shared handle retain their separate supported paths.
+
+            A local read-only view of a collection field used only for length observations
+            before suspension or a receiver mutation can project the live field under a
+            bounded guard at each read. This does not create a borrow into the guard. When a
+            method needs an actual field loan across suspension, it remains usable on an
+            ordinary lender but cannot be invoked on a shared receiver. That restriction
+            follows calls through `this` and possible overrides.
   see-also:
     - lang.types.references
 
@@ -167,6 +174,9 @@ provenance:
     - source-async-field-lender
     - source-mutable-async-field-lender
     - source-async-field-receivers
+    - aggregate-loan-async-receiver-places
+    - aggregate-loan-async-shared-suspended-view
+    - aggregate-loan-async-writer-completion
     - required-field-reference
     - required-field-reference-async-lender
     - explicit-ref-call-argument-grouped

@@ -265,15 +265,24 @@ documentation:
             returning absence cannot do so merely because the key is missing. The decision
             to discard a receiver before a reset uses the same failure information.
 
+            For a stable receiver place, evaluate selectors once before explicit arguments,
+            but take the invocation borrow only after staging those arguments. A `get` call,
+            even through a shared handle, then sees changes made by its argument. Bracket
+            reads of ordinary local places also observe selector-side writes. Guarded
+            bracket reads instead preserve a bounded snapshot before a competing selector,
+            whether the result is borrowed or copied. A temporary receiver needs its own
+            storage for the duration of the call, including a pending async call.
+
             A synchronous finalizer can be shared by normal and abrupt exits when they agree
             on the initialization, moves and borrows needed by later code. Dispatch the
             pending exit after the cleanup, unless the cleanup replaces it. Where a move on
             a returning path would invalidate a different path's later read, keep those Rust
             control-flow edges separate. The loan analysis shares a finalizer only for
-            identical continuations. Other analyses can reuse the outcome of a finalizer for
-            equal incoming facts, but must still propagate each pending destination
-            separately. A task-group cleanup also depends on its enclosing handlers and loop
-            context.
+            identical continuations. Flow analysis can share a transfer when the incoming
+            states differ only in reaching writes. At each exit, preserve that route's
+            incoming origins where the old value survived, together with writes from the
+            cleanup. A cleanup that replaces an exit also replaces its destination. A
+            task-group cleanup also depends on its enclosing handlers and loop context.
     - id: borrowed-observations
       title: Borrowed observations and native boundaries
       blocks:
@@ -427,6 +436,11 @@ provenance:
     - aggregate-loan-try-conversion-order
     - aggregate-loan-try-conversion-after-store
     - nested-inline-finalizers
+    - finalizer-reaching-versions
+    - finalizer-reaching-version-live
+    - live-collection-receiver
+    - named-instance-receiver
+    - partial-field-finalizer-restoration
     - native-read-storage
     - borrowed-text-observations
     - borrowed-throwable-text

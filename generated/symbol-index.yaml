@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: c792924992f822bd12efdba7b7c4451a98e0e2bf41ea618447b3c14c8741254c
+  input-sha256: af8972f590a8d9d66d7993e486102c6e716ccb736a370d5bf9285457b1f851f6
 format: 1
 generated: true
 symbols:
@@ -975,6 +975,10 @@ symbols:
 - name: await
   record: lang.types.references
   section: lifetime
+  declaration: await
+- name: await
+  record: manual.changelog.unreleased
+  section: changes-2026-12-13
   declaration: await
 - name: await
   record: std.time
@@ -4756,6 +4760,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function generic-reference of (T) ref T; value ref T
+- name: get
+  record: internals.optimization.proof-guided-lowering
+  section: protected-operations
+  declaration: get
 - name: get.checked
   record: book.text-and-collections
   section: exercises
@@ -9869,6 +9877,14 @@ symbols:
   record: tool.packages.rust-dependencies
   section: interfaces
   declaration: Self
+- name: 'self::'
+  record: lang.classes.inheritance
+  section: inheritance
+  declaration: 'self::'
+- name: 'self::'
+  record: manual.changelog.unreleased
+  section: changes-2026-12-13
+  declaration: 'self::'
 - name: self::member
   record: lang.classes.methods
   section: receiver-mutability
@@ -11577,10 +11593,6 @@ symbols:
   record: internals.testing.conformance-timing
   section: collection-protocol
   declaration: TERRANE_TEST_TIMING_FILE
-- name: TerraneAsyncMutableState::with_receiver
-  record: internals.execution.runtime-selection
-  section: mutable-async-callables
-  declaration: TerraneAsyncMutableState::with_receiver
 - name: terraneGenerated
   record: tool.debugging
   section: frames-values

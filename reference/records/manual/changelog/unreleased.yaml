@@ -825,18 +825,25 @@ documentation:
               callback now leaves earlier writes visible to `catch` and `finally`. A failed
               argument, display or element conversion skips later operands, including when
               named arguments are supplied out of parameter order. Errors rethrown after
-              awaiting a callback now reach the caller's handler. Constant nonzero divisors
-              and proven-safe shifts no longer make an `int` operation require a throwing
-              callback.
+              awaiting a callback now reach the caller's handler. If construction fails,
+              initialized fields are cleaned up without running the incomplete object's
+              destructor. Constant nonzero divisors and proven-safe shifts no longer make an
+              `int` operation require a throwing callback.
             - **Fixed — interface checks.** Implementations whose inferred errors exceed the
               interface contract report `T0067` at the method, including for inherited
-              generic error bounds. Class dispatch accounts for throwing overrides. Classes
-              with borrowed field storage that an owned interface cannot represent report
-              `T0122`. See [[lang.classes.interfaces#interfaces]].
+              generic error bounds. Capturing a method preserves its specialized errors. A
+              throwing override does not affect unrelated classes that use the same trait.
+              Classes with borrowed field storage that an owned interface cannot represent
+              report `T0122`. See [[lang.classes.interfaces#interfaces]].
+            - **Fixed — inherited factories.** Calling another static method through
+              `self::` preserves the class on which the factory was invoked, including
+              across namespaces. Naming the base class explicitly still selects the base
+              implementation. See [[lang.classes.inheritance]].
             - **Fixed — async borrows.** Pending tasks retain references inside receivers
               and arguments passed by value. Shared async callables preserve result borrows
-              through conditional assignments, list elements, aliases and wider error
-              bounds. See [[lang.types.authority-in-practice]].
+              through conditional assignments, collection updates, aliases and wider error
+              bounds. An argument used only while the call runs can be moved after `await`.
+              See [[lang.types.authority-in-practice]].
             - **Improved — compile time.** Nested `finally` blocks and functions with many
               independent borrowed views avoid repeated analysis of the same state.
   see-also:

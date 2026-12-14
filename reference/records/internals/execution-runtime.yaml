@@ -263,12 +263,14 @@ documentation:
           since: null
           evidence:
             - mutable-async-overlap-serialization
+            - async-mutable-capture-collections
           markdown: |-
-            Generated mutable async callable values own one invocation gate. Bound-method
-            adapters acquire it through `TerraneAsyncMutableState::with_receiver`; anonymous
-            functions acquire the same kind of gate around their complete generated body.
-            The gate spans suspension, while committed capture and receiver values use only
-            short synchronous snapshot and commit locks.
+            Generated mutable async callable values own one invocation gate. A bound method
+            acquires it before taking its receiver snapshot and commits the receiver before
+            releasing the gate. An anonymous function acquires it around its complete body,
+            including any suspension. The committed values use short synchronous locks,
+            never held across an await. A callable without captures needs a gate but no
+            capture storage.
 
             Separating a callable clones its committed environment and creates an
             independent gate. Per-call handles share the original gate. This distinction
@@ -471,6 +473,7 @@ provenance:
     - async-await
     - aggregate-loan-async-callable-controls
     - aggregate-loan-async-callable-execution
+    - async-mutable-capture-collections
     - cooperative-task-scope
     - structured-task-group
     - task-group-failure-finally
