@@ -539,7 +539,8 @@ documentation:
               grapheme-based limits. Rebuild persisted folded/normalized indexes from
               original text and review stored length assumptions. Pinned and compatible
               system Rust builds share this profile rather than inheriting std casing
-              tables. Generated Rust now requires Rust 1.100.0. See
+              tables. Generated Rust now requires Rust 1.100.1, which fixes a regression in
+              1.100.0 that rejected some valid `Iterator` implementations. See
               [[lang.text.unicode#unicode-version]] and
               [[internals.build.toolchain-profiles#selected-inputs]].
             - **Unicode text fast paths.** ASCII case mapping, first-cased-character
