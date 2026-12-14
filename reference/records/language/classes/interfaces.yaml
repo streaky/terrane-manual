@@ -44,11 +44,16 @@ documentation:
             bound. This includes errors from arithmetic and from functions called by the
             method, even when its own declaration has no `throws` clause. A mismatch reports
             `T0067` at the implementation, including when a trait supplies it. Handle the
-            error there or, if callers should handle it, declare it on the interface. If the
-            bound is a type parameter, the check uses the actual type argument, including
-            through inherited interfaces. A call through a base class also accounts for
-            errors from overriding methods. An override cannot introduce an error outside a
-            written bound on the base method.
+            error there or, if callers should handle it, declare it on the interface.
+
+            A method declared with `throws E` requires a throwable type argument for `E`,
+            even if the interface does not spell out `E implements throwable`. This also
+            applies when a child interface forwards one of its own parameters to `E`. A
+            non-throwable argument reports `T0012`; a valid argument sets the actual bound
+            checked against the implementation.
+
+            A call through a base class also accounts for errors from overriding methods. An
+            override cannot introduce an error outside a written bound on the base method.
 
             Class and interface inheritance cycles, including cycles across namespaces,
             report `T0054` before recursive member lookup. Inherited lookup retains the
@@ -217,6 +222,10 @@ provenance:
     - interface-inferred-throw
     - interface-inferred-throw-bound
     - interface-inherited-inferred-throw
+    - dispatch-slot-throwable-bound
+    - interface-error-argument
+    - inherited-error-argument
+    - written-error-argument
     - interface-cross-file-trait-signature
     - interface-throwing-dispatch
     - dispatch-slot-effects

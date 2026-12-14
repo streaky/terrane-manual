@@ -846,6 +846,20 @@ documentation:
               See [[lang.types.authority-in-practice]].
             - **Improved — compile time.** Nested `finally` blocks and functions with many
               independent borrowed views avoid repeated analysis of the same state.
+    - id: changes-2026-12-14
+      title: "2026-12-14"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Fixed — generic errors.** Interface methods with `throws E` now reject
+              non-throwable type arguments with `T0012` instead of crashing the compiler.
+              Explicit `E implements throwable` bounds also work when inherited or forwarded
+              through another interface. See [[lang.classes.interfaces#interfaces]].
+            - **Fixed — radix conversion.** Calling `radix` on a borrowed or shared string
+              now parses the text just as it does on an owned string.
+            - **Fixed — async cleanup.** A loop can move an outer value on a returning path
+              through `try` and nested `finally` blocks without losing the value on
+              iterations that continue.
   see-also:
     - manual.changelog
     - lang.types.references
