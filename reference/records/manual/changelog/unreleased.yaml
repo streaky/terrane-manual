@@ -865,6 +865,21 @@ documentation:
               value to a directly awaited class or static method, just as it can to a free
               function. Type errors now identify executor-local futures. See
               [[lang.functions.asynchronous#transferability]].
+            - **Improved — reading resources.** Read a copyable field directly from an
+              indexed resource or use an ordinary `for` loop to observe a resource list.
+              Explicit borrowing still works. See [[std.collections#lookup]].
+            - **Improved — Rust callbacks.** A named callback can accept a matching
+              fixed-width integer directly. Existing adaptive `int` callbacks still work.
+              Checked return conversions now preserve overflow details for the enclosing
+              dependency panic handler without printing a second panic. See
+              [[tool.packages.rust-dependencies#callbacks]].
+            - **Fixed — synchronous error handling.** Moving a value inside `try` no longer
+              prevents a later read when every path to that read restores it. See
+              [[lang.errors.handling]].
+            - **Improved — signature help.** The editor and `signature-help` tooling query
+              share parameter selection. Incomplete edits can retain matching dependency
+              information without guessing between ambiguous imports. See
+              [[tool.editor-support]].
   see-also:
     - manual.changelog
     - lang.types.references

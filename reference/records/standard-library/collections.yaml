@@ -150,6 +150,8 @@ documentation:
             - collection-lookup-errors
             - checked-map-int-refinement
             - resource-owning-collections
+            - resource-owning-ordinary-loop-mutation
+            - resource-owning-index-snapshot
           markdown: |-
             `items[index]`, `items.get; index`, and `items.get.checked; index` read lists
             and tuples. Default indexing and `.get` throw `index-error` when the integer is
@@ -176,17 +178,20 @@ documentation:
             collection as a whole. Copyable collections retain their existing copy-on-write
             semantics.
 
-            Use `ref items[index]` or a reference parameter to borrow an element, and
-            `for item in ref items` to iterate over a resource list without taking its
-            items. For a resource map, iterate over `.keys;` and borrow values by key. Owned
-            indexing, `.get`, `.get.checked`, and value-snapshot iteration are unavailable;
-            map `.values;` and `.entries;` also need value copies. Mutation must not
-            invalidate a live element borrow. This does not extend resource storage to sets
-            or tuples.
+            Read a copyable field directly with `items[index].name` or `mapping[key].name`.
+            The lookup runs once and borrows the element; only the requested field becomes a
+            value. To retain a reference use `ref items[index]`. A reference parameter
+            borrows a compatible indexed argument directly. Use an explicit borrow for an
+            indexed method receiver.
 
-            Indexed field and method access requires an explicit borrow, as in
-            `(ref items[index]).name`. An indexed argument for a reference-typed parameter
-            is borrowed by the parameter contract instead.
+            `for item in items` observes a resource list without taking the items. An item
+            may supply a field read or a synchronous `ref` argument. A helper can return an
+            owned value such as the item's name, but cannot return or store a loan of the
+            item. `for item in ref items` remains available for explicit borrowing. For a
+            resource map, iterate over `.keys;` and look up values by key. Owned indexing,
+            `.get`, `.get.checked`, and value-snapshot iteration are unavailable; map
+            `.values;` and `.entries;` also need value copies. Mutation must not invalidate
+            a live element borrow. This does not extend resource storage to sets or tuples.
 
             Built-in lookup and mutator arguments stay in written order even when named.
             Both lookup forms accept `index` for lists and tuples or `key` for maps. Append

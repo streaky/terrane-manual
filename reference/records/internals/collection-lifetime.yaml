@@ -50,6 +50,11 @@ documentation:
             ownership lineage. Ordinary copyable collections continue to use the same
             copy-on-write paths.
 
+            Ordinary resource-list traversal borrows the unique backing for the loop. A
+            temporary owner lives through traversal and is then released. A named owner
+            remains usable after the loan ends. Reading a copyable field of a resource in a
+            list or map does not take or duplicate the rest of the element.
+
             List removal uses `Vec::remove` on unique storage, separating copyable backing
             first when shared. Ordered-map removal uses one `IndexMap::shift_remove`,
             preserving the remaining order without rebuilding the map. Unordered maps store

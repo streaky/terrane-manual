@@ -63,6 +63,12 @@ documentation:
             For a `string`, iteration visits grapheme clusters rather than bytes or Unicode
             scalar values.
 
+            Ordinary `for item in items` over a copyable list visits a value snapshot. Over
+            a resource-owning list it observes each element instead. You can read
+            `item.name` or pass the item to a compatible reference parameter without writing
+            `ref`. The loop does not take ownership of an item or permit a change that would
+            invalidate the traversal. See [[std.collections#lookup]].
+
             The three-clause `for` form has initialization, condition, and update clauses
             separated by semicolons. A call used within a clause must be grouped so that its
             call semicolon is not parsed as a clause separator:

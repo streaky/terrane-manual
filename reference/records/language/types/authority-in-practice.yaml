@@ -102,8 +102,10 @@ documentation:
         - type: markdown
           markdown: |-
             A `for` loop over a referenced collection borrows the collection for traversal.
-            The iteration variable is a logical value snapshot; moving or mutating the owner
-            while that traversal is live is rejected.
+            Moving or mutating the owner while that traversal is live is rejected. Ordinary
+            iteration over a copyable list uses value snapshots. For a resource list,
+            ordinary iteration instead lends each element for observation, so a field read
+            does not require an explicit reference. See [[std.collections#lookup]].
 
             A `list of ref string` keeps a borrow alive even when you append through a field
             or a mutable reference to the list. Finish using the list and any closure that

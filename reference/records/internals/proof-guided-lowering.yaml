@@ -312,6 +312,12 @@ documentation:
             canonical intrinsic member metadata, so stream decoding borrows its input buffer
             without copying it merely to obtain a reference.
 
+            For resource-owning list and map elements, a copyable field read observes the
+            indexed place without materializing the element. Ordinary traversal of a
+            resource list lends its items for observation. A value destination for an entire
+            item cannot silently become a stored borrow. Copyable lists retain snapshot
+            iteration and copy-on-write separation on subsequent mutation.
+
             Throwable envelope message and descriptor members expose borrowed text views to
             immediate printing, string builtins, comparisons, and composition. Their
             canonical read-place setup keeps temporary envelope owners and bounded read

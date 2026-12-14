@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 6ec450099919830bc96881aa41fee13e8e1d942ed6955151ff46aa478172b632
+  input-sha256: eee93ad15757101d0a8645f15d7bb98fcad382c4a6fd83f2c88b68c17d7ed739
 format: 1
 generated: true
 symbols:
@@ -393,10 +393,6 @@ symbols:
   section: rust-lowering
   declaration: /deps
 - name: /deps
-  record: tool.editor-support
-  section: editor-support
-  declaration: /deps
-- name: /deps
   record: tool.packages.rust-interop
   section: inline-rust
   declaration: /deps
@@ -540,6 +536,10 @@ symbols:
   record: std.time
   section: values
   declaration: add
+- name: add-name
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function add-name; names mutable ref list of string, name string
 - name: address
   record: tool.debugging
   section: commands
@@ -2861,6 +2861,10 @@ symbols:
   declaration: dependency-panic
 - name: dependency-panic
   record: tool.packages.rust-dependencies
+  section: callbacks
+  declaration: dependency-panic
+- name: dependency-panic
+  record: tool.packages.rust-dependencies
   section: workflow
   declaration: dependency-panic
 - name: dependency://
@@ -4593,6 +4597,10 @@ symbols:
   section: fields-and-collections
   declaration: for
 - name: for
+  record: manual.changelog.unreleased
+  section: changes-2026-12-14
+  declaration: for
+- name: for
   record: std.collections
   section: maps-and-entries
   declaration: for
@@ -5011,6 +5019,10 @@ symbols:
 - name: i64
   record: tool.packages.rust-dependencies
   section: borrowed-interiors
+  declaration: i64
+- name: i64
+  record: tool.packages.rust-dependencies
+  section: callbacks
   declaration: i64
 - name: i64
   record: tool.packages.rust-dependencies
@@ -5461,12 +5473,20 @@ symbols:
   section: changes-2026-12-13
   declaration: int
 - name: int
+  record: manual.changelog.unreleased
+  section: changes-2026-12-14
+  declaration: int
+- name: int
   record: std.core-display
   section: interpolation
   declaration: int
 - name: int
   record: tool.packages.rust-dependencies
   section: borrowed-interiors
+  declaration: int
+- name: int
+  record: tool.packages.rust-dependencies
+  section: callbacks
   declaration: int
 - name: int
   record: tool.packages.rust-dependencies
@@ -5543,6 +5563,10 @@ symbols:
 - name: int64
   record: lang.types.scalars
   section: scalar-types
+  declaration: int64
+- name: int64
+  record: tool.packages.rust-dependencies
+  section: callbacks
   declaration: int64
 - name: int8
   record: book.types
@@ -5912,6 +5936,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: payload-enums
   declaration: item-n1
+- name: item.name
+  record: lang.control-flow.branching-and-loops
+  section: if-while-for
+  declaration: item.name
 - name: items
   record: book.classes-interfaces-and-traits
   section: encapsulation-and-visibility
@@ -8729,6 +8757,10 @@ symbols:
   section: sequential-pipelines
   declaration: ref
 - name: ref
+  record: lang.control-flow.branching-and-loops
+  section: if-while-for
+  declaration: ref
+- name: ref
   record: lang.declarations.bindings
   section: declarations
   declaration: ref
@@ -8763,6 +8795,10 @@ symbols:
 - name: ref
   record: manual.changelog.unreleased
   section: changes-2026-10-26
+  declaration: ref
+- name: ref
+  record: std.collections
+  section: lookup
   declaration: ref
 - name: ref
   record: tool.packages.rust-dependencies
@@ -10157,6 +10193,14 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function shrink-shared int; owner shared ref holder
+- name: signature-help
+  record: manual.changelog.unreleased
+  section: changes-2026-12-14
+  declaration: signature-help
+- name: signature-help
+  record: tool.source-intelligence
+  section: queries
+  declaration: signature-help
 - name: signed-fixed-integer
   record: lang.types.descriptors
   section: type-descriptors
@@ -10880,6 +10924,10 @@ symbols:
 - name: T0058
   record: lang.classes.fields
   section: initialization
+  declaration: T0058
+- name: T0058
+  record: lang.errors.handling
+  section: structured-errors
   declaration: T0058
 - name: T0058
   record: lang.functions.callable-types
@@ -13149,6 +13197,10 @@ symbols:
   record: std.logging
   section: events
   declaration: with-field
+- name: with-name
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function with-name list of string; names list of string, name string
 - name: with-prefix
   record: lang.functions.fluent-apis
   section: receiver-design

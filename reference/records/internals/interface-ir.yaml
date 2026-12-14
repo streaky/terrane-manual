@@ -101,13 +101,23 @@ documentation:
             the method. These are binding and execution guarantees, not properties of the
             public `int` type.
 
+            For synchronous scalar methods returning no value, the checked call keeps the
+            binding and the destination of each operand in written order. Lowering uses the
+            binding's conversions directly, without reconstructing a projection. Expression
+            macros retain their checked target and unevaluated operands. Richer calls still
+            share a native operation record; its chain role determines which expression
+            closes the borrowed computation.
+
             Package analysis checks callers against published typed declarations, not the
-            rendered projection report. Supported native calls validate the paired binding
-            and resolve caller-dependent obligations during checking. A missing or
-            mismatched binding is not permission to rediscover it. Ordinary builds and test
-            tiers lower executable code through the same checked-program boundary without
-            reopening Rustdoc. Editor diagnostics share the checker; completion and
-            signature help use the published inventory even when caller checking fails.
+            rendered projection report. It selects demanded members from the published
+            index, keeping closed native owners distinct even when their public signatures
+            agree. Reading a declaration does not require a working implementation. A call
+            must validate its paired binding and resolve caller-dependent obligations during
+            checking. A missing or mismatched binding is not permission to rediscover it.
+            Ordinary builds and test tiers lower executable code through the same
+            checked-program boundary without reopening Rustdoc. Editor diagnostics share the
+            checker. Completion and signature help use the published inventory even when
+            caller checking fails.
     - id: producers
       title: Convert a surface and interpret gaps
       blocks:

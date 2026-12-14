@@ -642,6 +642,7 @@ documentation:
             - projected-callback-throwable
             - projected-generic-call-mismatch
             - projected-invocation-scoped-callback
+            - projected-callback-native-integer-width
             - projected-borrowed-interior-graphs
             - projected-borrowed-interior-binding
             - projected-borrowed-interior-return
@@ -675,8 +676,16 @@ documentation:
             A concrete Rust `Fn`, `FnMut`, or `FnOnce` bound projects as a shared, mutable,
             or consuming Terrane function contract respectively at either a free-function or
             method call. A callback whose result is a bounded future adds the orthogonal
-            `async` contract. The generated boundary closure converts each argument and
-            result without introducing a foreign callback runtime.
+            `async` contract. A compatible named function can pass directly to Rust. An
+            adapter converts arguments and results when required, without introducing a
+            foreign callback runtime. A by-value native integer input may use the matching
+            fixed-width Terrane parameter, such as `int64` for `i64`, instead of widening to
+            adaptive `int`. A different width or signedness does not match. A result that
+            must fit a narrower Rust integer is still checked. If a callback or implemented
+            trait method returns an out-of-range value to a Rust signature without an error
+            return, an enclosing unwinding dependency call reports `dependency-panic` with
+            the conversion failure. Mutations performed before the failed conversion are not
+            rolled back.
 
             Rustdoc blanket implementations may prove callback contracts whose parameter and
             result types contain correlated generics. Terrane jointly infers those generics
@@ -1006,9 +1015,10 @@ documentation:
             Owned persistent-list traversal and indexing that would copy an item containing
             a non-`Clone` projected foreign value remain rejected before lowering with
             `T0135` and the tracking key `collections/consume-non-clone-foreign-items`.
-            Borrowed traversal with `for item in ref records` instead lends each element
-            without cloning it. The owner remains live while those element references are
-            used.
+            Ordinary `for item in records` can observe a resource item's copyable fields
+            without taking the item. `for item in ref records` explicitly lends each
+            element. The owner remains live throughout traversal. Neither form transfers
+            ownership of the elements.
     - id: interfaces
       title: Implementing projected Rust traits
       blocks:

@@ -109,6 +109,12 @@ documentation:
             classes implementing only an ancestor interface. For a class method,
             implementation queries also return overrides in derived classes.
 
+            `signature-help` takes the same snapshot, URI and byte offset as `locate`. It
+            reports the Terrane signature, ordered parameter labels, active parameter when
+            known, optional documentation and whether the contract was selected by checking.
+            An incomplete call may have advisory declaration information but no active
+            parameter. An unresolved or ambiguous signature returns no result.
+
             Structural selectors may constrain kind, child field, containing span, source
             text, token kind, or canonical symbol/descriptor identity. With recovery
             matching disabled, only directly error/recovery/unsupported nodes are excluded;
