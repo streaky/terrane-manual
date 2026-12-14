@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 325c48bf25945f80fa1255aa4c3b3386db86dfb208a320c97e0c38636d2ce3be
+  input-sha256: 8e17c6eb21562240eec754c8f656b5db0b13235ee8b5a571f911e6c2b077a114
 format: 1
 generated: true
 diagnostics:
@@ -1825,25 +1825,25 @@ diagnostics:
   - bare `throw` is only valid inside a catch clause
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1397
+    line: 1398
 - code: T0021
   messages:
   - thrown values must implement `throwable`
   - '`{name}` is not a throwable descriptor'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1447
+    line: 1448
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1503
+    line: 1504
 - code: T0022
   messages:
   - catch-all clause is unreachable
   - catch descriptor `{name}` is unreachable
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1471
+    line: 1472
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1512
+    line: 1513
 - code: T0023
   messages:
   - '`.{member_name}` requires exactly {} argument{}'
@@ -2330,7 +2330,7 @@ diagnostics:
     state
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 945
+    line: 1038
 - code: T0074
   messages:
   - '`task-group` requires one child result type descriptor'
@@ -2388,9 +2388,9 @@ diagnostics:
   - task group cannot be copied, moved, borrowed, or returned; use its operations in the owning scope
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 1047
+    line: 1140
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 1061
+    line: 1154
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
     line: 43
   - path: crates/terrane-compiler/src/semantics/task_groups.rs
@@ -2553,9 +2553,9 @@ diagnostics:
   - caller-supplied conversion callback must be synchronous
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 1120
+    line: 1213
   - path: crates/terrane-compiler/src/semantics/bindings/async_tasks.rs
-    line: 1134
+    line: 1227
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 818
   - path: crates/terrane-compiler/src/semantics/expressions.rs
