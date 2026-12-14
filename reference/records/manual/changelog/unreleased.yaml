@@ -861,6 +861,10 @@ documentation:
             - **Fixed — async cleanup.** A loop can move an outer value on a returning path
               through `try` and nested `finally` blocks without losing the value on
               iterations that continue.
+            - **Fixed — async callbacks.** A transferable callback can now lend a local
+              value to a directly awaited class or static method, just as it can to a free
+              function. Type errors now identify executor-local futures. See
+              [[lang.functions.asynchronous#transferability]].
   see-also:
     - manual.changelog
     - lang.types.references

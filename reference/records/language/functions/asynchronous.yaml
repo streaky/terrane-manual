@@ -82,6 +82,9 @@ documentation:
           evidence:
             - rust-dependency-async-function
             - projected-async-local-task-threaded
+            - direct-async-method-loans
+            - async-method-local-override
+            - async-method-local-interface
             - select-task-outcomes
             - aggregate-loan-async-callable-threaded
           markdown: |-
@@ -100,9 +103,10 @@ documentation:
             known-safe reaching task semantically throwing.
 
             Spawning a task and awaiting it inside a worker are different operations. A
-            worker can own a value and lend it to a concrete helper while awaiting the
-            result. That does not permit spawning the borrowed task on its own. Calling
-            through an erased local async callable still produces a local future.
+            worker can own a value and lend it to a directly awaited function or class
+            method. All possible overrides must support transfer. The borrowed task itself
+            cannot be spawned on a threaded executor. A call through an erased local async
+            callable or a local interface slot still produces a local future.
     - id: structured-concurrency
       title: Scoped child tasks
       blocks:
