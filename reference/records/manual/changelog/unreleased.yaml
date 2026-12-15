@@ -880,6 +880,18 @@ documentation:
               share parameter selection. Incomplete edits can retain matching dependency
               information without guessing between ambiguous imports. See
               [[tool.editor-support]].
+            - **Changed — borrowed callback results.** Omit the former
+              `host-invocation-scoped-native` result annotation on named callbacks and
+              helpers. Start a homogeneous list of these results with `children = list;`.
+              See [[tool.packages.rust-dependencies#callbacks]].
+            - **Improved — Rust sequence arguments.** Pass a writable list or byte buffer
+              directly to a compatible mutable vector or slice parameter. Named arguments
+              use the declared parameter's access, regardless of their order. See
+              [[tool.packages.rust-dependencies#crossed-types]].
+            - **Fixed — native future failures.** With unwinding enabled, a panic while
+              constructing or converting a native future is catchable as `dependency-panic`,
+              just like a panic during polling. See
+              [[tool.packages.rust-dependencies#async-projected-calls]].
   see-also:
     - manual.changelog
     - lang.types.references

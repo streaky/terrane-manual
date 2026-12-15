@@ -101,23 +101,26 @@ documentation:
             the method. These are binding and execution guarantees, not properties of the
             public `int` type.
 
-            For synchronous scalar methods returning no value, the checked call keeps the
-            binding and the destination of each operand in written order. Lowering uses the
-            binding's conversions directly, without reconstructing a projection. Expression
-            macros retain their checked target and unevaluated operands. Richer calls still
-            share a native operation record; its chain role determines which expression
-            closes the borrowed computation.
+            The checked call keeps the destination of each operand in written order.
+            Synchronous scalar methods use the binding's argument and result conversions
+            directly. Other functions, constructors and methods share a selected invocation:
+            the native target, input and output representations, execution and failure
+            modes, and any role in a borrowed expression. Candidate requirements belong to
+            selection, not the invocation. Lowering does not reconstruct a discovery record.
+            Expression macros retain their checked target and unevaluated operands.
 
             Package analysis checks callers against published typed declarations, not the
             rendered projection report. It selects demanded members from the published
             index, keeping closed native owners distinct even when their public signatures
-            agree. Reading a declaration does not require a working implementation. A call
-            must validate its paired binding and resolve caller-dependent obligations during
-            checking. A missing or mismatched binding is not permission to rediscover it.
-            Ordinary builds and test tiers lower executable code through the same
-            checked-program boundary without reopening Rustdoc. Editor diagnostics share the
-            checker. Completion and signature help use the published inventory even when
-            caller checking fails.
+            agree. The declaration supplies the types needed to follow a call chain, even if
+            a binding is missing. In that case the error belongs to the call missing its
+            implementation, not the next member on its result. A call must validate its
+            paired binding and resolve caller-dependent obligations during checking. A
+            missing or mismatched binding is not permission to rediscover it. Ordinary
+            builds and test tiers lower executable code through the same checked-program
+            boundary without reopening Rustdoc. Editor diagnostics share the checker.
+            Completion and signature help use the published inventory even when caller
+            checking fails.
     - id: producers
       title: Convert a surface and interpret gaps
       blocks:

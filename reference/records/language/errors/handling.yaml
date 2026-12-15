@@ -116,8 +116,9 @@ documentation:
             In a synchronous `try`, a moved binding may be used again after it is rebound on
             every path that reaches the read. This includes reads in handlers, `finally`,
             later loop iterations and code following the statement. A failed replacement
-            expression does not restore the binding. A reachable read of the moved value
-            before restoration reports `T0058`.
+            expression does not restore the binding. A contained Rust panic can also
+            interrupt the move or replacement, even for a call without a declared error. A
+            reachable read of the moved value before restoration reports `T0058`.
 
             The binding is an envelope-only throwable value, not a typed view of the
             original class instance. Arbitrary fields and methods from that source object

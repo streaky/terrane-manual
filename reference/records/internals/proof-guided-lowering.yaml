@@ -375,6 +375,15 @@ documentation:
             Stage native receiver references outside the task body so `async move` does not
             accidentally consume their owners. Shared-backed copyable inputs retain bounded
             snapshots rather than carrying a guard across suspension.
+
+            For compatible native sequence inputs the same list expression can lend its
+            vector, transfer unique storage to an owned vector, or supply an exclusive
+            writable place. Writable vectors and slices require the same element
+            representation: there is no temporary with a separate write-back step. Shared
+            value storage separates before the write; non-duplicable elements require unique
+            storage. `native-read-storage` checks backing addresses, observable mutations,
+            retained reads and failure after a write. Address identity is evidence, not a
+            source guarantee.
     - id: statement-owner-loans
       title: Statement-local shared owner loans
       blocks:

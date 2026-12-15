@@ -214,6 +214,11 @@ documentation:
             - tuple-append-fixed
             - stable-list-sorting
             - resource-owning-collections
+            - native-read-storage
+            - native-read-storage-readonly
+            - native-read-storage-overlap
+            - native-read-storage-retained-reuse
+            - native-read-storage-deferred-write
           markdown: |-
             Lists expose `.length`, integer indexing, `.get.checked`, `.append; value`,
             `.set; index, value`, `.remove; index`, `.clear;`, `.sort;`, and
@@ -227,6 +232,20 @@ documentation:
             expression results would copy the updated list. Removal still returns the
             original stored item by transfer. Replacement and clear release the values they
             displace, and dropping the list releases what remains.
+
+            Pass a list to a native operation with the usual argument syntax. A compatible
+            slice or vector read can borrow the list's storage. An operation taking an owned
+            vector receives independent contents: the last owner can transfer the backing
+            storage, while a still-needed value is preserved. A retained read must own its
+            lender. A list of non-duplicable resources can be lent or transferred, never
+            silently copied.
+
+            A writable native vector or slice requires an exclusive, writable place with
+            matching element storage. Writes affect that place, not other list values that
+            shared its backing storage. A change made before a native error remains visible.
+            A read-only reference, an overlapping loan or a conversion to different element
+            storage cannot supply that authority. Await an asynchronous write immediately;
+            it cannot retain a writable list in a stored task.
 
             Tuples expose `.length`, integer indexing, and `.get.checked`. They are
             homogeneous and fixed-length after construction, so they have no append, set,

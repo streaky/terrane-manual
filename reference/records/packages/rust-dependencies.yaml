@@ -248,7 +248,15 @@ documentation:
             Identity-represented elements borrow the existing list slice, retaining its
             lender across an immediate native await. Elements requiring conversion use the
             normal checked native conversion into an owned vector for the call. Empty lists
-            are valid. Mutable slice parameters remain unavailable.
+            are valid. A compatible `&Vec<T>` can also read the backing vector. A retained
+            task owns the input it reads, transferring a move-only list.
+
+            For `&mut [T]` and `&mut Vec<T>`, pass a writable list directly. For mutable
+            `u8` buffers, pass `bytes`. The element representation must match: Terrane does
+            not convert a temporary and copy changes back. Independent list values separate
+            before a write. Mutations are visible even if the native call then returns an
+            error. A read-only reference is not writable, and the same place cannot supply
+            overlapping read and write arguments. Await an asynchronous write immediately.
 
             Native read-only `&str`, `&String`, byte-buffer, foreign-object, and
             identity-element list inputs retain storage-preserving borrows through both
@@ -642,12 +650,16 @@ documentation:
             - projected-callback-throwable
             - projected-generic-call-mismatch
             - projected-invocation-scoped-callback
+            - projected-scoped-expression-macros
             - projected-callback-native-integer-width
             - projected-borrowed-interior-graphs
             - projected-borrowed-interior-binding
             - projected-borrowed-interior-return
             - projected-invocation-scoped-nominal-escape
             - projected-invocation-scoped-incompatible-graph
+            - projected-invocation-scoped-wrong-return
+            - projected-invocation-scoped-unresolved-cycle
+            - projected-invocation-scoped-aggregate-escape
             - projected-invocation-scoped-local-borrow
             - projected-invocation-scoped-bound-local-borrow
             - projected-invocation-scoped-bound-wrapper
@@ -795,21 +807,19 @@ documentation:
             associated results without a resolved ownership proof decline rather than
             assuming that an owned receiver implies an owned result.
 
-            Higher-ranked callback input borrows are retained as exact native parameter
-            types. A named Terrane function may declare the corresponding parameter by `ref`
-            and may return one exact lifetime-dependent native producer type. Semantic
-            analysis resolves direct returns, local-binding aliases, and return-forwarding
-            edges per scoped function, converges recursive components without merging a
-            nested callee's producer into its caller, records each function's resulting
-            native value type against its source identity, and attaches that typed plan to
-            the analyzed unit. Authored calls consume that plan during semantic type
-            inference and rebind the producer to the caller invocation region. Projected
-            consumers compare those concrete producer families before lowering, including
-            values passed through local bindings and helper calls. Lowering consumes the
-            same plan directly rather than walking return syntax or re-inferring producer
-            types. The compiler passes the named function directly to the proven native
-            callback blanket, so the native implementation—not a compiler-forged trait
-            implementation—owns the terminal conversion.
+            A named synchronous callback may return a native value that borrows one of its
+            inputs for this invocation. Write the borrowed parameter with `ref` and omit the
+            result type. For example, `function view; state ref string` can use
+            `return borrowed_label; state` as its body. The returned expression or the
+            selected callback must establish one exact native result. A helper forwarding
+            that result uses the same syntax. Keep the result type on functions that return
+            ordinary owned values. A function with no value returns stays a no-result
+            function; a final call statement is not an implicit return.
+
+            The lifetime of the result does not say whether Rust keeps the callback. A
+            retained callback may borrow its input on each invocation, but still cannot
+            capture borrowed state or a borrowed receiver. The native implementation
+            performs any terminal conversion its callback contract provides.
 
             A projected native function may combine several retained callbacks whose input
             and result types share open native generics, including boot, mutable update,
@@ -822,21 +832,14 @@ documentation:
             trait object. These rules preserve the relationship between a view input borrow
             and its returned native value across the complete callback set.
 
-            Exact invocation-scoped callbacks currently require every explicit return from
-            one function to have the same native producer type. Nested scoped functions may
-            use distinct producer types when each function converges independently. The
-            source spelling `host-invocation-scoped-native` requests this compiler-managed,
-            non-storable native value category. The source declaration remains an explicit
-            unresolved semantic template until callback specialization selects a concrete
-            producer; Rust `_` inference syntax is emitted only at the corresponding native
-            inference site. Invocation-scoped values of that type may be bound locally,
-            passed through projected constructors and ordinary Terrane helpers, selected by
-            branches, called recursively, and collected into a homogeneous scoped child list
-            while the graph remains inside one callback invocation. Native inputs and nested
-            sequence elements retain the projected lifetime relationship. The enclosing
-            scoped-function span is the stable region identity; because such values cannot
-            escape or cross invocations, each dynamic invocation is checked under that
-            static identity.
+            Every return in a function must agree on one native producer type. Helpers may
+            return different producers from their callers. A recursive group must resolve to
+            a concrete result; forwarding in a cycle alone does not establish one. Within
+            the invocation, a result may flow through bindings, branches, projected
+            constructors and helpers. A homogeneous child list can start with
+            `children = list;` when its appended scoped results establish the item type. No
+            placeholder type is needed on the function or list, and none can be used as a
+            parameter type.
 
             A lifetime-bearing producer may borrow the callback's lender parameter,
             including through a named scoped helper, but may not borrow an ordinary
@@ -1531,11 +1534,11 @@ documentation:
             generated call's concrete generic substitutions.
 
             Panic handling follows the selected profile. Under an unwinding profile,
-            projected crossings use panic containment. Receiver-free crossings use Rust’s
-            `UnwindSafe` proof, while receiver crossings use the receiver-specific
-            logical-invariant unwind assertion. Under an abort profile, unwind conversion is
-            omitted and generated Cargo configuration uses abort semantics. Deferring future
-            construction until first poll does not change these result or panic boundaries.
+            projected crossings contain a panic during future construction, conversion with
+            `IntoFuture`, or any poll. Each reports `dependency-panic` for the operation
+            that failed. This does not turn cancellation or a panic during destruction into
+            a failed poll. Under an abort profile, unwind conversion is omitted and
+            generated Cargo configuration uses abort semantics.
 
             Native panics and generic dependency errors use Cargo package metadata for
             declared and bound dependencies, independently of Terrane import aliases or Rust

@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: eee93ad15757101d0a8645f15d7bb98fcad382c4a6fd83f2c88b68c17d7ed739
+  input-sha256: 8bba023642aa918de150b81e1340abaa7d4053f32f2e18a23ba3f9bdbe66b572
 format: 1
 generated: true
 symbols:
@@ -2860,6 +2860,14 @@ symbols:
   section: projected-dependencies
   declaration: dependency-panic
 - name: dependency-panic
+  record: manual.changelog.unreleased
+  section: changes-2026-12-14
+  declaration: dependency-panic
+- name: dependency-panic
+  record: tool.packages.rust-dependencies
+  section: async-projected-calls
+  declaration: dependency-panic
+- name: dependency-panic
   record: tool.packages.rust-dependencies
   section: callbacks
   declaration: dependency-panic
@@ -4616,6 +4624,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function forward-key ref string; value ref string
+- name: forward-write
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function forward-write; items mutable ref list of string
 - name: fractional-part
   record: lang.numerics.floating-point
   section: ieee-boundaries
@@ -4973,8 +4985,8 @@ symbols:
   section: compilation-reuse
   declaration: HOST
 - name: host-invocation-scoped-native
-  record: tool.packages.rust-dependencies
-  section: callbacks
+  record: manual.changelog.unreleased
+  section: changes-2026-12-14
   declaration: host-invocation-scoped-native
 - name: html
   record: lang.declarations.modifiers
@@ -6933,6 +6945,10 @@ symbols:
   record: book.testing-and-debugging
   section: drive-the-built-application
   declaration: native-raw
+- name: native-read-storage
+  record: internals.optimization.proof-guided-lowering
+  section: borrowed-observations
+  declaration: native-read-storage
 - name: native-socket-address
   record: std.networking.operations
   section: native-transport
@@ -12253,6 +12269,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function touch int; owner shared ref counter
+- name: traced
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function traced list of string; label string
 - name: tracing
   record: internals.observability.runtime
   section: dependency-bridge
@@ -12509,6 +12529,10 @@ symbols:
   record: internals.projection.resolution
   section: destination-results
   declaration: u8
+- name: u8
+  record: tool.packages.rust-dependencies
+  section: crossed-types
+  declaration: u8
 - name: uint128
   record: lang.numerics.integers
   section: fixed-integers
@@ -12737,10 +12761,6 @@ symbols:
   record: tool.packages.terrane-packages
   section: package-manifest
   declaration: unwind
-- name: UnwindSafe
-  record: tool.packages.rust-dependencies
-  section: async-projected-calls
-  declaration: UnwindSafe
 - name: upper
   record: lang.functions.fluent-apis
   section: calling
