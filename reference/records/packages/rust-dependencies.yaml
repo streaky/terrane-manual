@@ -299,11 +299,14 @@ documentation:
             requiring borrowed projected asynchronous operations to be awaited immediately.
 
             A method whose returned native future borrows the receiver can be used with an
-            immediate `await` on a stable local owner. The receiver stays borrowed until
-            completion; it is not cloned to manufacture an independent task. The future
-            cannot be retained, and a receiver that requires a shared-storage guard cannot
-            lend through suspension. Failure of the concrete native future to satisfy the
-            method or completion requirements is diagnosed at the call.
+            immediate `await` on a stable local owner or a fresh owned call result. The
+            producing call must not itself suspend. It runs once before the method
+            arguments, and the receiver stays alive until the future completes or is
+            dropped. It is not cloned to manufacture an independent task. The future cannot
+            be retained. A field, an unfinished borrowed chain or a receiver requiring a
+            shared-storage guard cannot supply that temporary owner. Failure of the concrete
+            native future to satisfy the method or completion requirements is diagnosed at
+            the call.
 
             Shared storage uses bounded guards. Simple repeated reads of one canonical
             shared owner can use one guard for a synchronous invocation. A retained native
@@ -645,6 +648,8 @@ documentation:
           since: null
           evidence:
             - rust-dependency-callbacks
+            - projected-callback-open-bound
+            - projected-deferred-callback-template
             - projected-callback-borrowed-capture
             - projected-callback-nontransferable-capture
             - projected-callback-throwable
@@ -729,6 +734,15 @@ documentation:
             obligations. Unsupported structural supertraits, auto-trait principals without a
             callable method, and multi-method protocols still decline with the unsupported
             trait shape named in the source diagnostic.
+
+            A synchronous call can borrow a local shared callback that reads ordinary
+            references. This works for both a local binding and an inline function when the
+            selected Rust parameter is a direct `Fn` with an owned result and the operation
+            cannot retain the callback. The callback may run more than once, and a binding
+            remains usable after the call. No capture annotation is needed. An owning
+            carrier, an additional lifetime or transfer requirement, an async operation or a
+            result that could carry the callback does not grant this permission. Lack of a
+            written `'static` bound alone is not enough.
 
             Mutable callbacks retain repeatable owned state, and separating the Terrane
             callable copies its current environment instead of aliasing it. A consuming

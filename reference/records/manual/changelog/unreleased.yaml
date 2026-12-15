@@ -892,6 +892,21 @@ documentation:
               constructing or converting a native future is catchable as `dependency-panic`,
               just like a panic during polling. See
               [[tool.packages.rust-dependencies#async-projected-calls]].
+    - id: changes-2026-12-15
+      title: "2026-12-15"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Changed — read-only calls.** Pass a computed value directly to a
+              [[lang.types.references#lowering|read-only parameter]] when the call cannot
+              keep the loan. Synchronous shared methods and function values can also observe
+              [[std.collections#lookup|collection elements]] without copying them.
+            - **Changed — Rust calls.** A synchronous
+              [[tool.packages.rust-dependencies#callbacks|shared callback]] can read
+              borrowed locals when the selected operation cannot retain it. A method that
+              borrows its receiver across an
+              [[tool.packages.rust-dependencies#crossed-types|immediate await]] can use a
+              fresh owned call result directly.
   see-also:
     - manual.changelog
     - lang.types.references

@@ -132,7 +132,14 @@ documentation:
             consults both these owner facts and explicit reference provenance when selecting
             scalar storage and inline-Rust snapshots. A scalar lent to `ref int` therefore
             keeps the adaptive integer representation required by its borrow, rather than
-            retaining incompatible compact integer storage.
+            retaining incompatible compact integer storage. A computed read has no owner
+            binding to record. The checked call marks the operand only when the selected
+            parameter is read-only and cannot flow to the result or any store, including
+            intermediate writes. Dispatch uses the possible implementations, not just one
+            body. An erased callable needs sufficient signature evidence instead. A directly
+            awaited call keeps its staged owners in the enclosing await expression; an
+            escaping task or a separately constructed selection case cannot use that
+            lifetime.
 
             Shared-async source dispatch selects a handle-taking helper only when receiver
             lowering actually produces that helper's handle binding. An outer receiver's

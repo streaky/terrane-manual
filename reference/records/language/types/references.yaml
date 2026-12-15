@@ -109,23 +109,33 @@ documentation:
             determines borrowing. Returning an ordinary reference likewise writes the lender
             expression directly, without `ref`. Local bindings such as
             `selected = ref cameras[id]` establish a reference independently of any function
-            signature. Implicit ordinary borrows require an owner-proven name, field, or
-            collection element; a computed temporary has no owner path and is rejected with
-            `T0064`. The declaration does not extend the owner's lifetime or permit
-            returning references to local values. `ref T` preserves the referent's declared
-            representation: borrowing does not perform an owned numeric conversion or wrap
-            an owner in a different value carrier. It currently requires an exact referent
-            type; subtype/interface assignability and owner-to-reference-base borrowing are
-            not supported. This documents current expressibility only; it does not decide
-            whether future assignability support should be added. Plain `ref T` is read-only
-            for both authored and projected native values: direct field, nested field,
-            indexed, compound, and increment/decrement writes receive `T0147`, as do
-            mutation-capable calls. Use an owned receiver, `mutable ref T`, or an explicit
-            shared owner with its checked access model. Returning `ref T` from a function
-            declared to return an owned generic `T` receives `T0015`; declare a reference
-            result when borrowing is intended. Projected Rust borrowed arguments follow
-            their projected signature's conversion contract; invocation-scoped native views
-            retain their separate lifetime rules.
+            signature.
+
+            A read-only parameter can observe a literal, a calculation or an owned call
+            result directly. The expression runs once, in written argument order. The
+            temporary lives through the call, including an immediate `await`, but not
+            through a stored task or a `select` case. The selected call must not return or
+            store that loan. For example, an argument ignored by a helper can be temporary
+            even if the helper stores a different argument. Through a function value, the
+            signature itself must rule out an escaping loan.
+
+            If the parameter needs mutation or the loan can escape, pass a stable owner
+            instead (`T0064`). An unsupported field or index is not silently copied to make
+            a temporary. These rules do not permit returning references to local values.
+            `ref T` preserves the referent's declared representation: borrowing does not
+            perform an owned numeric conversion or wrap an owner in a different value
+            carrier. It currently requires an exact referent type; subtype/interface
+            assignability and owner-to-reference-base borrowing are not supported. This
+            documents current expressibility only; it does not decide whether future
+            assignability support should be added. Plain `ref T` is read-only for both
+            authored and projected native values: direct field, nested field, indexed,
+            compound, and increment/decrement writes receive `T0147`, as do mutation-capable
+            calls. Use an owned receiver, `mutable ref T`, or an explicit shared owner with
+            its checked access model. Returning `ref T` from a function declared to return
+            an owned generic `T` receives `T0015`; declare a reference result when borrowing
+            is intended. Projected Rust borrowed arguments follow their projected
+            signature's conversion contract; invocation-scoped native views retain their
+            separate lifetime rules.
 
             Inferred ordinary-reference bindings retain the same owner provenance and weak
             storage as explicitly typed observers. Copying such an observer copies only its

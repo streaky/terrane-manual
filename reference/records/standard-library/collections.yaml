@@ -183,22 +183,26 @@ documentation:
             Read a copyable field directly with `items[index].name` or `mapping[key].name`.
             The lookup runs once and borrows the element; only the requested field becomes a
             value. This also works if another field has an unconstrained type or the element
-            itself cannot be copied. To retain a reference use `ref items[index]`. A
-            reference parameter borrows a compatible indexed argument directly. Use an
-            explicit borrow for an indexed method receiver.
+            itself cannot be copied. A synchronous shared method such as
+            `items[index].inspect;` can likewise observe the element when it neither returns
+            nor stores the loan. A compatible `ref` argument borrows an indexed place
+            directly, including through a function value whose signature rules out
+            retention. Use `ref items[index]` to bind an element reference explicitly.
 
             When a shared collection cannot be copied, evaluate a selector that calls a
             function or reads other shared storage before the lookup. Putting it inside the
             brackets would need a snapshot across that operation and reports T0135.
 
             `for item in items` observes a resource list without taking the items. An item
-            may supply a field read or a synchronous `ref` argument. A helper can return an
-            owned value such as the item's name, but cannot return or store a loan of the
-            item. `for item in ref items` remains available for explicit borrowing. For a
-            resource map, iterate over `.keys;` and look up values by key. Owned indexing,
-            `.get`, `.get.checked`, and value-snapshot iteration are unavailable; map
-            `.values;` and `.entries;` also need value copies. Mutation must not invalidate
-            a live element borrow. This does not extend resource storage to sets or tuples.
+            may supply a field read, a synchronous shared method receiver or a synchronous
+            `ref` argument. A helper can return an owned value such as the item's name, but
+            cannot return or store a loan of the item. A mutable or consuming call is not an
+            observation. `for item in ref items` remains available for explicit borrowing.
+            For a resource map, iterate over `.keys;` and look up values by key. Owned
+            indexing, `.get`, `.get.checked`, and value-snapshot iteration are unavailable;
+            map `.values;` and `.entries;` also need value copies. Mutation must not
+            invalidate a live element borrow. This does not extend resource storage to sets
+            or tuples.
 
             Built-in lookup and mutator arguments stay in written order even when named.
             Both lookup forms accept `index` for lists and tuples or `key` for maps. Append

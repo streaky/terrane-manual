@@ -389,6 +389,13 @@ documentation:
             temporary converted Terrane value for that invocation. `FnMut` records Rust
             invocation multiplicity but adds no mutable Terrane capture cell.
 
+            The proof that a direct shared callback may borrow its environment is separate
+            from the absence of a static bound. Check that the callback is isolated from
+            other inputs, predicates and result types, including opaque returns. The
+            selected synchronous operation must also have an owned callback result after
+            specialization. Only this argument slot can use lexical storage; owning carriers
+            and source callable types keep their own requirements.
+
             Owning callback metadata retains `Box` versus `Arc` separately from invocation
             authority, exact native input spelling, retention and marker bounds. Resolve
             provider aliases after cross-dependency enrichment, and install the canonical
