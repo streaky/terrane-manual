@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 6dac1c930d8fd5a5f3c5868a04484cd4e4255430e6c18c44eb967854a9e5825f
+  input-sha256: d4ca1efe8f4c0e3ecdefa2928e6e9880c5966a24ab22141096b322d529efd06c
 format: 1
 generated: true
 symbols:
@@ -5957,6 +5957,10 @@ symbols:
   section: always-reserved
   declaration: item
 - name: item
+  record: lang.types.references
+  section: lowering
+  declaration: item
+- name: item
   record: std.collections
   section: lookup
   declaration: item
@@ -6497,6 +6501,10 @@ symbols:
   record: std.logging
   section: async-transport
   declaration: make-event
+- name: make-holder
+  record: lang.types.references
+  section: lowering
+  declaration: make-holder
 - name: make-logger
   record: std.logging
   section: construction
@@ -7452,6 +7460,10 @@ symbols:
 - name: number
   record: lang.types.generics
   section: authored-bounds
+  declaration: number
+- name: number
+  record: lang.types.references
+  section: lowering
   declaration: number
 - name: number
   record: lang.types.relations

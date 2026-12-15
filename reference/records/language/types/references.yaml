@@ -119,6 +119,72 @@ documentation:
             even if the helper stores a different argument. Through a function value, the
             signature itself must rule out an escaping loan.
 
+            Passing an owned call result is different from passing one of its fields.
+            Terrane currently requires a stable owner for the field, even when the parameter
+            only reads it during the call. Bind the result before selecting the field, or
+            bind the field's value if you need only that value.
+        - type: example
+          id: temporary-field-read
+          title: A field of a temporary has no stable owner
+          language: terrane
+          mode: reject
+          source: |-
+            namespace reference-examples/temporary-field-read
+
+            class holder
+                value int = 7
+
+            function make-holder holder;
+                return instance holder;
+
+            function read; value ref int
+                print; value
+
+            function main;
+                read; (make-holder;).value
+          diagnostic: T0064
+          markdown: >-
+            The argument is a field access, not the whole result of `make-holder`. Terrane
+            does not silently copy the field to satisfy `ref int`.
+        - type: example
+          id: bounded-result-read
+          title: Pass a whole result directly or name the field's owner
+          language: terrane
+          mode: run
+          source: |-
+            namespace reference-examples/bounded-result-read
+
+            class holder
+                value int = 7
+
+            function make-holder holder;
+                return instance holder;
+
+            function make-value int;
+                return 3
+
+            function read; value ref int
+                print; value
+
+            function main;
+                read; (make-value;)
+                item = make-holder;
+                read; item.value
+                number = (make-holder;).value
+                read; number
+          response:
+            kind: stdout
+            language: text
+            display: on-run
+            content: |-
+              3
+              7
+              7
+          markdown: >-
+            The second call borrows the field of `item`. The third borrows the local
+            `number`, not the original field.
+        - type: markdown
+          markdown: |-
             A borrowed receiver or argument stays borrowed while later arguments run. A
             nested call cannot replace an element or mutate its collection while an earlier
             argument still borrows that element (`T0149`). Reading a field by value before
