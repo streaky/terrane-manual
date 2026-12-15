@@ -119,6 +119,11 @@ documentation:
             even if the helper stores a different argument. Through a function value, the
             signature itself must rule out an escaping loan.
 
+            A borrowed receiver or argument stays borrowed while later arguments run. A
+            nested call cannot replace an element or mutate its collection while an earlier
+            argument still borrows that element (`T0149`). Reading a field by value before
+            the write is different: the call sees the original value.
+
             If the parameter needs mutation or the loan can escape, pass a stable owner
             instead (`T0064`). An unsupported field or index is not silently copied to make
             a temporary. These rules do not permit returning references to local values.

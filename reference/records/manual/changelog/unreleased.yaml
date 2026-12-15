@@ -912,6 +912,13 @@ documentation:
               [[lang.functions.asynchronous#cancellation|cancellation]] interrupts an
               assignment, `finally` cannot read the missing value, even when a `catch` would
               have replaced it on error.
+            - **Fixed — call order and borrowing.** Native receivers now run before their
+              arguments, even on conversion failure. A nested write cannot invalidate an
+              earlier borrow. A native receiver cannot hold a shared-storage guard across
+              suspension, and a `select` header cannot borrow a writable native sequence.
+            - **Fixed — editor hints.** Static methods remain discoverable during edits.
+              Changing the published dependency surface invalidates stale hints. An unknown
+              named argument no longer highlights the first parameter.
   see-also:
     - manual.changelog
     - lang.types.references

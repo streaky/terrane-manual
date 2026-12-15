@@ -198,11 +198,13 @@ documentation:
             to receive their diagnostics.
 
             Signature help uses the compiler's call query to identify the active argument,
-            including named arguments and grouped imports with aliases. During an incomplete
-            edit, a previously resolved dependency surface can still supply advisory help if
-            its inputs match. With no matching surface, native help may be unavailable until
-            the source parses. An ambiguous dependency alias does not pick the first import.
-            Advisory information never makes a call valid.
+            including named arguments and grouped imports with aliases. If an argument
+            cannot be matched, the signature can still appear without a highlight. During an
+            incomplete edit, static and instance methods can both supply advisory help while
+            the published dependency surface and its inputs match. With no matching surface,
+            native help may be unavailable until the source parses. An ambiguous dependency
+            alias does not pick the first import. Advisory information never makes a call
+            valid.
   see-also:
     - tool.build-time-tools
     - tool.debugging

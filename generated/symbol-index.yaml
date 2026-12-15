@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: dfb128fc2c11cee7cdf3b79277c856250bc5397d682b149034cfb3ba0d04d784
+  input-sha256: 6dac1c930d8fd5a5f3c5868a04484cd4e4255430e6c18c44eb967854a9e5825f
 format: 1
 generated: true
 symbols:
@@ -995,6 +995,10 @@ symbols:
 - name: await
   record: tool.packages.rust-dependencies
   section: async-members
+  declaration: await
+- name: await
+  record: tool.packages.rust-dependencies
+  section: async-projected-calls
   declaration: await
 - name: await
   record: tool.packages.rust-dependencies
@@ -6565,6 +6569,10 @@ symbols:
   record: book.classes-interfaces-and-traits
   section: project-model-a-small-task-list
   declaration: mark-complete
+- name: marked-text
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function marked-text string
 - name: marker
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
@@ -9097,6 +9105,10 @@ symbols:
   record: manual.changelog.unreleased
   section: changes-2026-10-12
   declaration: replace
+- name: replace-during-call
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function replace-during-call list of string; items mutable ref list of string
 - name: replace-error
   record: lang.text.transformation
   section: string-transform
@@ -9898,12 +9910,20 @@ symbols:
   section: lowering
   declaration: select
 - name: select
+  record: manual.changelog.unreleased
+  section: changes-2026-12-15
+  declaration: select
+- name: select
   record: std.time
   section: coordination
   declaration: select
 - name: select
   record: std.time
   section: deadlines
+  declaration: select
+- name: select
+  record: tool.packages.rust-dependencies
+  section: crossed-types
   declaration: select
 - name: select_text_value
   record: tool.packages.rust-dependencies
@@ -11191,6 +11211,10 @@ symbols:
   declaration: T0149
 - name: T0149
   record: lang.types.references
+  section: lowering
+  declaration: T0149
+- name: T0149
+  record: lang.types.references
   section: mutable-references
   declaration: T0149
 - name: T0226
@@ -12305,6 +12329,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function traced list of string; label string
+- name: traced-record
+  record: internals.optimization.proof-guided-lowering
+  section: compiler-synopsis
+  declaration: function traced-record Record
 - name: tracing
   record: internals.observability.runtime
   section: dependency-bridge

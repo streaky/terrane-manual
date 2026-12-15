@@ -256,7 +256,10 @@ documentation:
             not convert a temporary and copy changes back. Independent list values separate
             before a write. Mutations are visible even if the native call then returns an
             error. A read-only reference is not writable, and the same place cannot supply
-            overlapping read and write arguments. Await an asynchronous write immediately.
+            overlapping read and write arguments. Await an asynchronous write immediately. A
+            `select` case retains its outer operation rather than polling it immediately. It
+            cannot borrow a writable sequence, and a move-only sequence given to a retained
+            read is transferred even if a different case wins.
 
             Native read-only `&str`, `&String`, byte-buffer, foreign-object, and
             identity-element list inputs retain storage-preserving borrows through both
@@ -1505,6 +1508,12 @@ documentation:
             cancellation drops the native future; it is available again afterward. The
             completed output must have an owned projected representation. Unresolved,
             borrowed, lifetime-escaping, or unrepresentable outputs are declined.
+
+            A receiver borrowed through polling must not require a shared-storage guard,
+            even for a direct `await` or under an abort profile. This applies to the
+            original shared owner, aliases, and fields reached through shared storage.
+            Evaluate a computed receiver before its arguments, including when an argument
+            conversion fails and the method itself never runs.
 
             Immediate awaits also work when their result is explicitly discarded or the
             native receiver is initialized inside a `try` block. Flow-available storage

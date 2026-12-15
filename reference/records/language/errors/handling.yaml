@@ -116,10 +116,11 @@ documentation:
             In `try`, a moved binding may be used again after it is rebound on every path
             that reaches the read. This includes reads in handlers, `finally`, later loop
             iterations and code following the statement. A failed replacement expression
-            does not restore the binding. A contained Rust panic can interrupt a replacement
-            even for a call without a declared error. At an `await`, cancellation can also
-            enter `finally` without completing an assignment or running a `catch`. A
-            reachable read before restoration reports `T0058`.
+            does not restore the binding. A contained Rust panic can interrupt a call or an
+            `await` even without a declared error. Cancellation can enter `finally` without
+            completing an assignment or running a `catch`. This also applies to bindings
+            first assigned inside `try`. A reachable read before restoration reports
+            `T0058`.
 
             The binding is an envelope-only throwable value, not a typed view of the
             original class instance. Arbitrary fields and methods from that source object
