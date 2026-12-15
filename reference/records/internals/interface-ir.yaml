@@ -101,13 +101,23 @@ documentation:
             the method. These are binding and execution guarantees, not properties of the
             public `int` type.
 
-            The checked call keeps the destination of each operand in written order.
-            Synchronous scalar methods use the binding's argument and result conversions
-            directly. Other functions, constructors and methods share a selected invocation:
-            the native target, input and output representations, execution and failure
-            modes, and any role in a borrowed expression. Candidate requirements belong to
-            selection, not the invocation. Lowering does not reconstruct a discovery record.
-            Expression macros retain their checked target and unevaluated operands.
+            Ordinary and native calls use the signature selected by checking, including
+            closed type arguments, mutation requirements and the destination of each operand
+            in written order. Lowering evaluates supplied operands in that order before
+            arranging them into parameter or record field order. The selected declaration
+            and the physical dispatch slot determine the failure boundary. Synchronous
+            scalar methods use the binding's argument and result conversions directly. Other
+            functions, constructors and methods share a selected invocation: the native
+            target, input and output representations, execution and failure modes, and any
+            role in a borrowed expression. Candidate requirements belong to selection, not
+            the invocation. Lowering does not reconstruct a discovery record. Expression
+            macros retain their checked target and unevaluated operands.
+
+            Each callback input pairs its Terrane type with its native representation and
+            how the callback receives it. A native reference can supply a value snapshot, a
+            loan of a converted view or a loan of the original storage. Only the last
+            permits write-through. This distinction survives aliases and specialization;
+            lowering does not infer it from rendered Rust syntax.
 
             Package analysis checks callers against published typed declarations, not the
             rendered projection report. It selects demanded members from the published
