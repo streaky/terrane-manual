@@ -907,6 +907,11 @@ documentation:
               borrows its receiver across an
               [[tool.packages.rust-dependencies#crossed-types|immediate await]] can use a
               fresh owned call result directly.
+            - **Changed — moves in asynchronous `try`.** A moved local or parameter can be
+              used again after every path to the read restores it. If
+              [[lang.functions.asynchronous#cancellation|cancellation]] interrupts an
+              assignment, `finally` cannot read the missing value, even when a `catch` would
+              have replaced it on error.
   see-also:
     - manual.changelog
     - lang.types.references

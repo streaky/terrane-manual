@@ -110,8 +110,11 @@ documentation:
           markdown: |-
             Lowering emits async runtime support only for a package that uses asynchronous
             functions. It adds a selected entrypoint executor only for an asynchronous
-            `main`, projected-future support only when a referenced projected async function
-            exists, and task-scope support only when the semantic package uses a scope.
+            `main` or async test, projected-future support for outbound async calls, and
+            task-scope support only when the semantic package uses a scope. The separate
+            inbound cleanup driver is needed when a transferable Rust interface calls an
+            asynchronous Terrane implementation. Awaiting a Rust-provided default without
+            overriding it does not create an inbound callback.
 
             An asynchronous entrypoint is wrapped in exactly one selected wake-driven
             runtime. Cargo dependency selection also accounts for emitted support: async
@@ -245,15 +248,17 @@ documentation:
           markdown: |-
             Lowering emits one fairness cursor in the actual async callable activation that
             owns each static `select`, including anonymous async functions. Each case
-            retains a distinct pinned future and typed result slot; no helper task or
-            universal result box is used.
+            retains a distinct pinned future and typed result slot. One drain flag is
+            borrowed by all cases. Only the selecting activation sets it and polls the
+            losers, so no per-case cancellation waker, helper task or universal result box
+            is needed.
 
-            Source-only selection uses the cooperative poll-future support. Task scopes,
-            asynchronous finalization, or projected async cases select native cancellation
-            support through ordinary execution requirements. Once a winner is fixed, one
-            finalization guard shields the complete reverse-order loser drain. Native
-            cancellation continues polling the suspended selection while cleanup depth is
-            nonzero rather than dropping it before nested cleanup can finish.
+            Only programs with `select` include a selection driver. Source-only selection
+            can use cooperative polling. When native cancellation is active, each case gets
+            its own cancellation and cleanup state. Once a winner is fixed, one finalization
+            guard shields the complete reverse-order loser drain. Native cancellation
+            continues polling the suspended selection while cleanup depth is nonzero rather
+            than dropping it before nested cleanup can finish.
     - id: mutable-async-callables
       title: Mutable async callable serialization
       blocks:

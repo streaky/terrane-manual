@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 21a393f12499bfcf0281a19157374934529dc8a5562b41e4902bbba6ad1a9eb7
+  input-sha256: dfb128fc2c11cee7cdf3b79277c856250bc5397d682b149034cfb3ba0d04d784
 format: 1
 generated: true
 symbols:
@@ -949,6 +949,10 @@ symbols:
   section: throwable-inference
   declaration: await
 - name: await
+  record: lang.errors.handling
+  section: structured-errors
+  declaration: await
+- name: await
   record: lang.functions.asynchronous
   section: invocation
   declaration: await
@@ -1501,12 +1505,20 @@ symbols:
   section: structured-errors
   declaration: catch
 - name: catch
+  record: lang.functions.asynchronous
+  section: cancellation
+  declaration: catch
+- name: catch
   record: lang.types.authority-in-practice
   section: fields-and-collections
   declaration: catch
 - name: catch
   record: manual.changelog.unreleased
   section: changes-2026-12-13
+  declaration: catch
+- name: catch
+  record: manual.changelog.unreleased
+  section: changes-2026-12-15
   declaration: catch
 - name: categorized
   record: book.classes-interfaces-and-traits
@@ -4195,6 +4207,10 @@ symbols:
 - name: finally
   record: manual.changelog.unreleased
   section: changes-2026-12-14
+  declaration: finally
+- name: finally
+  record: manual.changelog.unreleased
+  section: changes-2026-12-15
   declaration: finally
 - name: finally
   record: tool.packages.rust-dependencies
@@ -12456,6 +12472,10 @@ symbols:
 - name: try
   record: manual.changelog.unreleased
   section: changes-2026-12-14
+  declaration: try
+- name: try
+  record: manual.changelog.unreleased
+  section: changes-2026-12-15
   declaration: try
 - name: try
   record: tool.packages.rust-dependencies

@@ -296,12 +296,19 @@ documentation:
             - cancelled-nested-finally-order
             - cancelled-finally-error-wins
             - borrow-parameter-in-async-finally
+            - async-finalizer-ownership-routes
+            - completion-cancelled-replacement
           markdown: |-
             Cancellation observed while a task is suspended drops the in-flight operation
             but does not skip Terrane `finally` blocks. The compiler retains cleanup-owned
             state separately, enters applicable cleanup blocks once in innermost-first
             order, and drives asynchronous cleanup shielded from the cancellation that
             initiated it. The scope's join remains pending until cleanup finishes.
+
+            Moving an input into an awaited operation happens before its result can be
+            assigned. If cancellation interrupts the assignment, a `catch` does not run.
+            Keep any state needed by `finally` available on that path. A later move after
+            the suspension is safe when every path to a read restores the value first.
 
             If cleanup fails, that error replaces pending cancellation in the affected
             child's outcome: `error` is present and `cancelled` is false. The scope's

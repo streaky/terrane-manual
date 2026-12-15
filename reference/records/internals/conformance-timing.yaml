@@ -162,8 +162,9 @@ documentation:
             extra clock call. `shared-object-field-comparisons` and
             `static-call-throw-inference` now live in the object and control-flow suites;
             their original outputs and case identities remain unchanged. Compatible native
-            loan-flow scenarios share the `native-lifetimes` suite and its existing native
-            fixture graph, while demand-sensitive and rejection programs remain isolated.
+            loan-flow, alias rebinding, loop-exit and generic method scenarios share the
+            `native-lifetimes` suite and its existing native fixture graph. Demand-sensitive
+            and rejection programs remain isolated.
 
             Consolidation must retain every original observable check and filterable case
             identity. Audit the migration by mapping original sources and expectations to

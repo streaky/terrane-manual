@@ -771,23 +771,21 @@ documentation:
             the alias is live. This does not revive a value killed before the alias was
             created, and post-last-use mutation remains valid.
 
-            Current `try` lowering captures its body and catch clauses in one closure.
-            Native loans therefore keep captured lenders stable across that whole boundary,
-            including a catch whose body is statically unreachable and loans created inside
-            the try. Conflicting body/catch accesses report T0240 rather than leaking a Rust
-            borrow error. Acquire and consume the loan within one non-conflicting boundary,
-            or move the lender mutation outside it. A non-Copy value acquired inside the
-            boundary is consumed from its owned availability slot, not by copying a
-            reference. Consuming and rebinding an outer non-Copy value cannot restore the
-            caller's binding for a later use without an intervening dominating rewrite;
-            these forms report T0058. The rule includes consuming source-class receivers and
-            Clone-only scoped natives. An unconditional rewrite before every later use,
-            including a rewrite within the receiving catch or finally clause, establishes a
-            new value; a conditional rewrite does not discharge the other path. A rewrite
-            and subsequent read within the same non-repeating body, catch or finally retain
-            ordinary local ownership behavior, as do proven Copy values and non-conflicting
-            last-use/finally paths. These are current closure-lowering limits, not a claim
-            that Rust could never express the operation.
+            When `try` lowering captures the body and catch clauses together, native loans
+            keep captured lenders stable across that whole boundary, including a catch whose
+            body is statically unreachable and loans created inside the try. Conflicting
+            body/catch accesses report T0240 rather than leaking a Rust borrow error.
+            Acquire and consume the loan within one non-conflicting boundary, or move the
+            lender mutation outside it. A non-Copy value acquired inside the boundary is
+            consumed from its owned availability slot, not by copying a reference.
+
+            For moves of outer bindings, check reachable reads rather than assuming that
+            every captured binding is read on entry. This includes consuming source-class
+            receivers and Clone-only scoped natives. A rewrite before every later read,
+            including one in the receiving catch or finally clause, establishes a new value.
+            A conditional rewrite does not discharge the other path. Cancellation at
+            suspension skips handlers and can reach cleanup before an assignment commits.
+            Any read still reachable without restoration reports T0058.
 
             These checks apply to actual transfers. An ordinary argument whose canonical
             Clone conversion preserves the original binding does not consume it, including
