@@ -932,6 +932,10 @@ documentation:
               [[tool.packages.rust-dependencies#foreign-value-ownership|opaque union values]]
               such as `MaybeUninit<u32>` through Terrane, including values returned by
               `await`. Initialization and field access stay in Rust.
+            - **Added — positioned YAML events.**
+              [[std.documents.typed-decoding#positioned-yaml|`scan-yaml`]] keeps scalar
+              styles, source spans, repeated keys and alias references available before
+              document conversion. Existing `parse-yaml` callers need no changes.
   see-also:
     - manual.changelog
     - lang.types.references

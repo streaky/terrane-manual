@@ -17,8 +17,8 @@ documentation:
   title: JSON, YAML, and typed documents
   title-style: text
   summary: >-
-    Parses, constructs, encodes, and decodes bounded dynamic JSON/YAML documents and
-    explicitly opted-in typed class values.
+    Works with bounded JSON and YAML values, typed class mappings and positioned YAML
+    events for readers that need scalar spelling or key locations.
   tags:
     - documents
     - json
@@ -160,6 +160,84 @@ documentation:
             rejected before typed conversion. Syntax diagnostics report structured parser
             locations rather than upstream prose that can misclassify malformed input.
             Limits are errors, not truncation.
+    - id: positioned-yaml
+      title: Reading YAML before value conversion
+      blocks:
+        - type: rule
+          id: rule.documents.positioned-yaml
+          level: must
+          since: null
+          evidence:
+            - positioned-yaml-events
+          markdown: |-
+            Use `parse-yaml` for document values. Use `scan-yaml` from
+            `/core/documents/yaml` when spelling, repeated keys or source positions matter.
+            It borrows UTF-8 `bytes` and returns an owned `yaml-event-stream`. It does not
+            assign scalar types, construct a map or expand an alias. A successful scan
+            therefore does not imply a valid dynamic document.
+
+            On success, `events` is a list of `yaml-event` values between `stream` and
+            `end-stream`, inclusive. Each `document` and `end-document` pair encloses one
+            root. A stream may contain zero or several documents. `map` and `end-map`
+            delimit alternating key and value nodes in source order, including duplicates.
+            `list` and `end-list` delimit items. A `scalar` has decoded `text` and a `style`
+            of `plain`, `single`, `double`, `literal` or `folded`. An omitted value is an
+            empty plain scalar. Non-scalars have empty text and style.
+
+            A node's `tag` is the explicit tag as written, or an empty string. An `anchor`
+            of zero means no anchor. A positive number identifies a definition; an `alias`
+            event carries the number it refers to in that document. These numbers are local
+            to one scan. An alias can refer to the collection containing it. Readers that
+            follow aliases need their own cycle checks and expansion limits.
+
+            `source` omits one initial UTF-8 byte-order mark. `lines` starts at zero and
+            records the offset following each LF, CR or CRLF. Event `start` and exclusive
+            `end` count Unicode scalar values in `source`, not bytes or grapheme clusters.
+            `line` and `column` locate the start, counting from one. A scalar span includes
+            its quotes or block header and any node properties. Collection events mark their
+            opening and closing boundaries, not the entire collection. Implicit boundaries
+            can have zero width. Use the opening start through the matching end for a whole
+            collection.
+
+            The optional limits, in order, are `max-depth` (128 open collections, at most
+            255), `max-bytes` (16 MiB including any signature), `max-events` (131,072
+            including stream and document boundaries) and `max-lines` (262,144 line starts).
+            Each limit is inclusive. Negative limits fail. At depth zero a scalar root is
+            still allowed.
+
+            Check `failed` first. On failure, `problem` is `encoding` for invalid UTF-8,
+            `syntax` for malformed input, `unknown-alias` for an undefined or cross-document
+            reference, or `limit` for an invalid or exceeded budget. Use `message`, `line`
+            and `column` for diagnostics. Any events already returned are only a diagnostic
+            prefix. `source` and `lines` are empty on failure.
+        - type: example
+          id: example.documents.yaml-spelling
+          title: Distinguish a plain exponent from a quoted string
+          language: terrane
+          mode: run
+          target: yaml-spelling.trn
+          timeout-ms: null
+          source: |-
+            #!/usr/bin/env terrane
+            from /core/documents/yaml import scan-yaml
+
+            function main;
+                scanned = scan-yaml; b'[1e3, "1000"]'
+                if scanned.failed
+                    print; scanned.message
+                    return
+                for event in scanned.events
+                    if event.kind == 'scalar'
+                        print; event.style, ' ', event.text, ' at column ', event.column
+          response:
+            kind: stdout
+            language: text
+            display: on-run
+            content: |-
+              plain 1e3 at column 2
+              double 1000 at column 7
+          diagnostic: null
+          markdown: null
     - id: native-boundary
       title: Native Serde boundary
       blocks:

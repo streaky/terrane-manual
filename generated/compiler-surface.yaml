@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 7b78664074eb92607bf575020ad98c65ed6022a36fb623f11451c1a91bbe88dc
+  input-sha256: 85b328926556e33a8f8b7b9b7afa7a52ea1255db8a9fdc9f3e904b04a93140e3
 format: 1
 generated: true
 modules:
@@ -1194,19 +1194,26 @@ modules:
 - source: crates/terrane-compiler/src/core/yaml.trn
   declarations:
   - declaration: class yaml-options
-    line: 7
+    line: 8
   - declaration: function construct; max-depth int, max-bytes int, max-alias-nodes int
-    line: 12
+    line: 13
   - declaration: function default-yaml-options yaml-options
-    line: 17
+    line: 18
   - declaration: function make-yaml-options yaml-options; max-depth int, max-bytes int, max-alias-nodes
       int
-    line: 20
+    line: 21
+  - declaration: class yaml-event
+    line: 25
+  - declaration: class yaml-event-stream
+    line: 36
+  - declaration: function scan-yaml yaml-event-stream; input ref bytes, max-depth int = 128, max-bytes
+      int = 16777216, max-events int = 131072, max-lines int = 262144
+    line: 46
   - declaration: function parse-yaml document-result; input string, options yaml-options
-    line: 23
+    line: 57
   - declaration: function stringify-yaml document-result; value document-value, options yaml-options
-    line: 27
+    line: 61
   - declaration: function decode-yaml document-result; input string, mapping deserializable, options yaml-options
-    line: 32
+    line: 66
   - declaration: function encode-yaml document-result; value serializable, options yaml-options
-    line: 38
+    line: 72

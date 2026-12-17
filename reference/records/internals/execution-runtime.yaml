@@ -202,6 +202,7 @@ documentation:
           since: null
           evidence:
             - networking-tcp-loopback
+            - positioned-yaml-events
           markdown: |-
             Private host intrinsics have no source `FunctionContract`. The byte-buffer and
             TCP/TLS bridge adaptations therefore record ABI parameter names alongside
@@ -211,6 +212,13 @@ documentation:
             `crates/terrane-compiler/src/lowering/emitter/calls.rs`; when adding a bridge
             operation, update those names and semantic return inference as well as Rust
             emission.
+
+            The YAML scan bridge borrows input bytes and converts the four named limits
+            separately. Native document support supplies events directly to the result
+            list's builder. The bridge uses the bundled `yaml-event` and `yaml-event-stream`
+            class identities, not a dynamic document tree. The same support module must be
+            present in generated application and test builds. See
+            [[std.documents.typed-decoding#positioned-yaml]].
     - id: callback-snapshot-ownership
       title: Async callback snapshots and erased ownership
       blocks:
