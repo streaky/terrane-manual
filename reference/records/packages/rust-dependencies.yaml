@@ -1006,6 +1006,12 @@ documentation:
             structs retain opaque foreign projection when they have no lifetime parameters;
             an equivalent lifetime-bearing struct is declined rather than guessed.
 
+            Public Rust unions with representable type parameters can cross the boundary as
+            opaque values. For example, a Rust function can return `MaybeUninit<u32>` for
+            another Rust function to consume. Terrane keeps the exact type arguments but
+            does not expose a union constructor or field access. Only the Rust code knows
+            which field, if any, is initialized.
+
             When a source class stores a non-`Clone` foreign Rust value in a field, that
             class becomes resource-owning transitively. Assignment transfers the enclosing
             class value; generated Rust never derives `Clone` across a field whose foreign
@@ -1084,6 +1090,16 @@ documentation:
             signatures use owned, non-`Result` parameters and results. A local class adopts
             the projected identity with ordinary `implements`, and lowering emits the
             corresponding foreign Rust implementation.
+
+            Terrane does not currently project recursive interface signatures. If checking a
+            member would require projecting the same trait again, directly or through other
+            traits, that member declines with `recursive interface`. A required member with
+            this problem makes the whole interface unavailable. A provided method is omitted
+            instead: the other methods remain available if at least one receiver method
+            projects and the trait otherwise qualifies. For example, a default method
+            accepting `Box<dyn Node>` on `Node` does not prevent a separate required method
+            from projecting. A direct `&dyn Node` parameter is already unsupported by the
+            ownership rule below, even without a cycle.
 
             Concrete native arguments and written result destinations select supported
             generic operations without requiring every bound trait to become an interface.

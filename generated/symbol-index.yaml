@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: d4ca1efe8f4c0e3ecdefa2928e6e9880c5966a24ab22141096b322d529efd06c
+  input-sha256: 7dcc2b9b003088dfd6eedfdbe77a90cad1b2f2d08986643711335c3bcada132a
 format: 1
 generated: true
 symbols:
@@ -987,6 +987,10 @@ symbols:
 - name: await
   record: manual.changelog.unreleased
   section: changes-2026-12-13
+  declaration: await
+- name: await
+  record: manual.changelog.unreleased
+  section: changes-2026-12-17
   declaration: await
 - name: await
   record: std.time
@@ -2483,6 +2487,18 @@ symbols:
   record: internals.projection.resolution
   section: destination-results
   declaration: core::io
+- name: core::ops::Range
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: core::ops::Range
+- name: core::ops::range::Range
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: core::ops::range::Range
+- name: core::range::Range
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: core::range::Range
 - name: CORPUS.md
   record: internals.projection.interface-ir
   section: evidence
@@ -7137,6 +7153,10 @@ symbols:
   record: lang.types.generics
   section: destinations
   declaration: 'no'
+- name: Node
+  record: tool.packages.rust-dependencies
+  section: interfaces
+  declaration: Node
 - name: none
   record: book.async
   section: joining-tasks-and-observing-outcomes
@@ -8512,6 +8532,10 @@ symbols:
   record: tool.rust-package-integrations.godot
   section: verification
   declaration: projected-generated-api-reexport
+- name: projected-into-future-output
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: projected-into-future-output
 - name: projected-query-chain
   record: internals.projection.resolution
   section: native-receiver-regions
@@ -10481,6 +10505,14 @@ symbols:
   record: internals.projection.resolution
   section: destination-results
   declaration: std::io::ErrorKind
+- name: std::mem::ManuallyDrop
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: std::mem::ManuallyDrop
+- name: std::mem::MaybeUninit
+  record: internals.projection.resolution
+  section: destination-results
+  declaration: std::mem::MaybeUninit
 - name: std::os::fd::RawFd
   record: internals.projection.resolution
   section: destination-results

@@ -919,6 +919,19 @@ documentation:
             - **Fixed — editor hints.** Static methods remain discoverable during edits.
               Changing the published dependency surface invalidates stale hints. An unknown
               named argument no longer highlights the first parameter.
+    - id: changes-2026-12-17
+      title: "2026-12-17"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Fixed — projected Rust traits.** A
+              [[tool.packages.rust-dependencies#interfaces|recursive interface signature]]
+              now reports a projection limit instead of overflowing the compiler stack. An
+              unsupported default method need not prevent other methods from projecting.
+            - **Improved — Rust values.** Rust functions can exchange
+              [[tool.packages.rust-dependencies#foreign-value-ownership|opaque union values]]
+              such as `MaybeUninit<u32>` through Terrane, including values returned by
+              `await`. Initialization and field access stay in Rust.
   see-also:
     - manual.changelog
     - lang.types.references
