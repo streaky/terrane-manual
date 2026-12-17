@@ -208,8 +208,10 @@ documentation:
             Check `failed` first. On failure, `problem` is `encoding` for invalid UTF-8,
             `syntax` for malformed input, `unknown-alias` for an undefined or cross-document
             reference, or `limit` for an invalid or exceeded budget. Use `message`, `line`
-            and `column` for diagnostics. Any events already returned are only a diagnostic
-            prefix. `source` and `lines` are empty on failure.
+            and `column` for diagnostics. A syntax error can point to the start of a
+            construct rather than the offending character. For example, invalid indentation
+            in a block scalar can point to its header. Any events already returned are only
+            a diagnostic prefix. `source` and `lines` are empty on failure.
         - type: example
           id: example.documents.yaml-spelling
           title: Distinguish a plain exponent from a quoted string
