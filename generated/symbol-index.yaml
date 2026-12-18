@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 79def090c2a9f1790b744fbb65fc04de609fd9890ecdd3a070fe57dfef58c9d9
+  input-sha256: 5a005757b9fbe29a4e7221265fe3a7310b7556cd115594ce426d15d08c7f5a18
 format: 1
 generated: true
 symbols:
@@ -580,6 +580,10 @@ symbols:
   record: std.documents.typed-decoding
   section: opt-in
   declaration: allow-unknown
+- name: allowConsumerExecution
+  record: tool.source-intelligence
+  section: language-server
+  declaration: allowConsumerExecution
 - name: already-exists
   record: std.filesystem
   section: error-kinds
@@ -1476,6 +1480,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: workflow
   declaration: Cargo.lock
+- name: Cargo.toml
+  record: tool.source-intelligence
+  section: language-server
+  declaration: Cargo.toml
 - name: CARGO_BUILD_TARGET
   record: internals.projection.resolution
   section: identity
@@ -5356,10 +5364,6 @@ symbols:
   record: tool.debugging
   section: lifecycle
   declaration: initialized
-- name: initOptions
-  record: tool.source-intelligence
-  section: language-server
-  declaration: initOptions
 - name: inner
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
@@ -5876,6 +5880,10 @@ symbols:
   record: tool.source-intelligence
   section: queries
   declaration: invalid
+- name: invalid-analysis
+  record: tool.source-intelligence
+  section: language-server
+  declaration: invalid-analysis
 - name: invalid-data
   record: std.filesystem
   section: directories-and-links
@@ -8024,6 +8032,10 @@ symbols:
   record: internals.testing.conformance-timing
   section: checking-independent-inputs
   declaration: PackageLoadError
+- name: packages/
+  record: tool.source-intelligence
+  section: language-server
+  declaration: packages/
 - name: packing-list.trn
   record: book.first-taste
   section: a-slightly-more-useful-program
@@ -8704,6 +8716,10 @@ symbols:
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
   declaration: projection_misses
+- name: projects/
+  record: tool.source-intelligence
+  section: language-server
+  declaration: projects/
 - name: projects/godot-test
   record: tool.rust-package-integrations.godot
   section: verification
@@ -9305,10 +9321,18 @@ symbols:
   record: book.namespaces-imports-and-packages
   section: exercises
   declaration: reporting/format/summary.trn
+- name: reportNavigationErrors
+  record: tool.source-intelligence
+  section: language-server
+  declaration: reportNavigationErrors
 - name: request_id
   record: tool.source-intelligence
   section: protocol
   declaration: request_id
+- name: RequestFailed
+  record: tool.source-intelligence
+  section: language-server
+  declaration: RequestFailed
 - name: require-entry
   record: book.errors
   section: exercises
@@ -12644,6 +12668,10 @@ symbols:
 - name: 'true'
   record: tool.packages.terrane-packages
   section: package-manifest
+  declaration: 'true'
+- name: 'true'
+  record: tool.source-intelligence
+  section: language-server
   declaration: 'true'
 - name: truncate
   record: lang.numerics.conversion

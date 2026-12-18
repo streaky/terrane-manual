@@ -431,10 +431,12 @@ documentation:
                 For language-server clients, `allowConsumerExecution: true` grants permission
                 for the session. The narrower value `"workspace"` only permits packages whose
                 resolved manifest is inside a local workspace folder supplied at initialization
-                (or `rootUri` if the folder list is absent). Adding folders later does not
-                expand this grant. A symlink into another checkout does not bring that checkout
-                inside the trusted root. Only enable execution if you trust those packages,
-                including nested projects and the tools and dependencies they select.
+                (or `rootUri` if the folder list is absent). Folder changes do not alter this
+                grant. A symlink into another checkout does not bring that checkout inside the
+                trusted root. Opening only `pkg/src` leaves `pkg/package.toml` outside the
+                grant, so configured consumers report `S2060`. To run them, start a new session
+                with the package directory as an initial root. Only do this if you trust its
+                contents, including nested projects and the tools and dependencies they select.
 
                 Edit previews validate generated contracts without publishing editor-generated
                 files. A trusted preview still executes consumers, which may update their own

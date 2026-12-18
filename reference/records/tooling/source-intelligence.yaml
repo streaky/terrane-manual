@@ -211,19 +211,28 @@ documentation:
             encoding pass and does not define syntax or semantic meaning.
 
             Each document resolves its own package, including in nested checkouts and
-            folders added during the session. Removing a workspace folder does not close its
-            open documents. Test files use their own tier without replacing open production
-            files' analysis. A folder change is not an execution grant; see
-            [[tool.build-time-tools#editor-preparation-and-trust]].
+            folders added during the session. Adding or removing a folder does not close
+            documents, refresh packages, or change the execution grant. Test files use open
+            overlays and unopened sources from their own tier. A caller sees unsaved
+            dependency edits without replacing the dependency's own diagnostics or
+            navigation results. The same isolation applies to tests and production files.
+            See [[tool.build-time-tools#editor-preparation-and-trust]].
 
             When an error elsewhere prevents package analysis, the language server reports
             `Package analysis blocked by an error in …` in affected open documents so
             missing semantic results are not silent. The diagnostic identifies the blocking
             source and error, which may be in a dependency or generated unit rather than an
             open editor. Diagnostics for the affected documents are refreshed as the shared
-            package snapshot changes. When analysis is blocked, definition, implementation
-            and reference requests report the blocking diagnostic rather than a successful
-            empty result.
+            package snapshot changes.
+
+            By default, blocked definition, implementation and reference requests return
+            `null`. Editors such as VS Code can request definitions while you type; the
+            published diagnostics explain the blocker without repeated error notifications.
+            Clients that need the reason in the response can set the initialization option
+            `reportNavigationErrors` to `true`. They receive `RequestFailed` (`-32803`) with
+            the blocking diagnostic, or `invalid-analysis` when no error diagnostic is
+            available. Tooling failures without a blocking diagnostic report their own code
+            and message rather than claiming the document changed.
 
             Introducing an alias by changing `from /namespace import f` to
             `from /namespace import f as x` is not an LSP rename operation. Rename must not
@@ -261,7 +270,10 @@ documentation:
                   "args": [],
                   "fileTypes": [".trn"],
                   "languageId": "terrane",
-                  "initOptions": { "allowConsumerExecution": "workspace" },
+                  "initOptions": {
+                    "allowConsumerExecution": "workspace",
+                    "reportNavigationErrors": true
+                  },
                   "rootMarkers": ["Cargo.toml"]
                 }
               }
@@ -270,9 +282,12 @@ documentation:
           diagnostic: null
           markdown: |-
             This development configuration requires oh-my-pi to start at the repository
-            root. Build with `cargo build --release -p terrane-language-server`. This
-            configuration permits package generators under the initial root, including
-            nested checkouts. Omit `initOptions` to disable generator execution.
+            root. Build with `cargo build --release -p terrane-language-server`. The
+            repository opts into workspace execution to resolve generated declarations in
+            nested projects, including ignored checkouts under `projects/` and `packages/`.
+            The initial folders sent by the client determine the grant, not the nearest
+            `Cargo.toml` to the open file. Omit `allowConsumerExecution` to disable
+            generators while retaining explicit navigation errors.
         - type: admonition
           id: note.source-intelligence-running-server-rebuild
           kind: warning
