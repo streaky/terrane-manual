@@ -40,7 +40,10 @@ documentation:
             identifies the compiler and schema versions, a content-derived immutable
             snapshot ID, every source hash, the selected target/profile, capabilities, and
             an optional exact build ID. Unsaved overlays are the supplied bytes; queries
-            never replace them with disk contents.
+            never replace them with disk contents. With a manifest and `options.testing`
+            enabled, supply a test source from one configured tier alongside the production
+            sources. The snapshot uses that tier's profile and source roles and keeps the
+            package's consumer configuration.
 
             Semantic snapshots can prepare configured declaration consumers when
             `options.allow_consumer_execution` is explicitly enabled. Generated source
@@ -207,12 +210,20 @@ documentation:
             canonical UTF-8 byte offsets. Token highlighting retains a direct lossless-lexer
             encoding pass and does not define syntax or semantic meaning.
 
+            Each document resolves its own package, including in nested checkouts and
+            folders added during the session. Removing a workspace folder does not close its
+            open documents. Test files use their own tier without replacing open production
+            files' analysis. A folder change is not an execution grant; see
+            [[tool.build-time-tools#editor-preparation-and-trust]].
+
             When an error elsewhere prevents package analysis, the language server reports
             `Package analysis blocked by an error in …` in affected open documents so
             missing semantic results are not silent. The diagnostic identifies the blocking
             source and error, which may be in a dependency or generated unit rather than an
             open editor. Diagnostics for the affected documents are refreshed as the shared
-            package snapshot changes.
+            package snapshot changes. When analysis is blocked, definition, implementation
+            and reference requests report the blocking diagnostic rather than a successful
+            empty result.
 
             Introducing an alias by changing `from /namespace import f` to
             `from /namespace import f as x` is not an LSP rename operation. Rename must not
@@ -246,10 +257,11 @@ documentation:
             {
               "servers": {
                 "terrane-language-server": {
-                  "command": "./target/debug/terrane-language-server",
+                  "command": "./target/release/terrane-language-server",
                   "args": [],
                   "fileTypes": [".trn"],
                   "languageId": "terrane",
+                  "initOptions": { "allowConsumerExecution": "workspace" },
                   "rootMarkers": ["Cargo.toml"]
                 }
               }
@@ -258,8 +270,9 @@ documentation:
           diagnostic: null
           markdown: |-
             This development configuration requires oh-my-pi to start at the repository
-            root. Build the executable with `cargo build -p terrane-language-server`;
-            installation and `PATH` changes are unnecessary.
+            root. Build with `cargo build --release -p terrane-language-server`. This
+            configuration permits package generators under the initial root, including
+            nested checkouts. Omit `initOptions` to disable generator execution.
         - type: admonition
           id: note.source-intelligence-running-server-rebuild
           kind: warning

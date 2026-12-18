@@ -427,6 +427,15 @@ documentation:
                 closes or is evicted, and on normal engine shutdown. Modified files, untracked
                 files, symlinks, and other sessions are not collected. A crash or failed
                 deletion can leave abandoned output; startup does not scavenge other sessions.
+
+                For language-server clients, `allowConsumerExecution: true` grants permission
+                for the session. The narrower value `"workspace"` only permits packages whose
+                resolved manifest is inside a local workspace folder supplied at initialization
+                (or `rootUri` if the folder list is absent). Adding folders later does not
+                expand this grant. A symlink into another checkout does not bring that checkout
+                inside the trusted root. Only enable execution if you trust those packages,
+                including nested projects and the tools and dependencies they select.
+
                 Edit previews validate generated contracts without publishing editor-generated
                 files. A trusted preview still executes consumers, which may update their own
                 private cache or state. Editor and build consumer state directories are
