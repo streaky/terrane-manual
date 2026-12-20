@@ -249,6 +249,12 @@ documentation:
             target instead. The generated conformance workspaces define line-table-only
             `dev` and `test` profiles with incremental compilation enabled.
 
+            Ordinary tests and coverage runs use the same configured cache as the CLI and
+            editor. Conformance workers share eligible saved source and Rust dependency
+            preparation across processes, but do not load completed package compilations.
+            Cache state affects timing. Use private storage for controlled cold runs and
+            tests that remove or damage cache entries.
+
             A filesystem lock serializes corpus invocations before they prepare inputs or
             replace shared executables. Retained workspaces also hold role-specific build
             locks. Runtime working directories and native-test temporary files remain
@@ -308,11 +314,12 @@ documentation:
             source file, then advance to the next input. These are compiler results, not a
             final Cargo check of the emitted Rust.
 
-            The scope shares unchanged preparation on the calling thread, not diagnostics or
-            verdicts. A parallel runner opens one scope per worker around its own loop, as
-            the conformance harness does. Nested scopes on a thread share the outer scope;
-            its retained inputs are released on return or unwind. This does not enable
-            persistent compilation caching.
+            `with_check_batch` shares unchanged preparation in memory on the calling thread.
+            Use `with_shared_check_batch` to also consult and populate the user cache for
+            eligible inputs. The conformance harness opens one such scope per worker around
+            its loop. Nested scopes share the outer in-memory batch; it is released on
+            return or unwind. Neither function enables persistent reuse of completed
+            compilations, diagnostics or verdicts.
     - id: compiler-phase-profiling
       title: Compiler phase profiling
       blocks:
