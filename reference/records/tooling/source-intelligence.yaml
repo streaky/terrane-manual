@@ -136,11 +136,12 @@ documentation:
             callers, possible uses and candidate tests with a path back to the function.
             Calls without an enclosing function, such as global initializers, appear in
             `unscoped_calls` (`unscopedCalls` in the language server). Test tiers use live
-            test files but keep the snapshot's production and dependency sources. No tests
-            run during this check. Pass `include_tests: false` to skip that work. Inspect
-            blocked and skipped tiers and the stated limitations. Callbacks, external test
-            harnesses and other application packages can add coverage the graph cannot
-            prove.
+            test files but keep the snapshot's Terrane production and dependency sources.
+            Rust projections use current Cargo inputs and local Rust sources, so a native
+            change can alter or block a tier even before you reopen the snapshot. No tests
+            run during this check. Pass `include_tests: false` to skip it. Inspect blocked
+            and skipped tiers and the stated limitations. Callbacks, external test harnesses
+            and other application packages can add coverage the graph cannot prove.
 
             Use `explain-ownership` on the value use rather than its type. A reason can
             point to the parameter, binding, loan or later read behind a move, borrow or
@@ -294,10 +295,12 @@ documentation:
             triggering another analysis. `terrane/batchQuery` uses LSP positions and an open
             document as its package context. Set `waitMs` to zero to start or join
             preparation without waiting. A pending response has status rather than answers.
-            Work-done tokens report phases on long searches. The server keeps capacity for
-            status, cancellation and zero-wait batches when ordinary requests queue up. On
-            `Server busy` (`-32000`), let existing requests finish before retrying. An
-            obsolete anchor version returns `ContentModified` even if analysis is not ready.
+            Edits to a queued document keep its place and replace the text to analyze.
+            Work-done tokens report phases on long searches. The server reserves transport
+            capacity for status, cancellation and zero-wait batches. Even with a ready
+            snapshot, a zero-wait batch returns `Server busy` (`-32000`) rather than waiting
+            for a query worker. Let outstanding work finish before retrying. An obsolete
+            anchor version returns `ContentModified` even during preparation.
 
             The standard incoming and outgoing call hierarchy retains the originating
             package when following a dependency. Incoming calls and `terrane/changeImpact`
@@ -305,6 +308,11 @@ documentation:
             unrelated checkouts. `terrane/explainOwnership` and `terrane/changeImpact` take
             a text-document position. Use the current version to avoid interpreting
             positions after an edit.
+
+            Rename uses open buffer versions, not their saved contents. After preview it
+            checks unopened targets against the original bytes. If any target is missing,
+            unreadable or changed, the entire edit fails with `ContentModified`. Files can
+            still change between that check and the editor applying the edit.
 
             Introducing an alias by changing `from /namespace import f` to
             `from /namespace import f as x` is not an LSP rename operation. Rename must not
