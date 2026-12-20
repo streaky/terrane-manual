@@ -119,7 +119,11 @@ documentation:
                 `tool = "owner/package::tool-name"` from its resolved Terrane dependencies.
                 Terrane builds the tool for the host, preparing its own consumers recursively,
                 before invoking it. Real tool-build action cycles diagnose; a tool depending on
-                the library that exports it is not by itself a cycle.
+                the library that exports it is not by itself a cycle. On Linux, running a built
+                tool requires access to `/proc/self/fd` and a
+                [[tool.packages.command-line#shared-cache|cache directory]] on a filesystem that
+                allows execution. If the cache mount uses `noexec`, choose a different cache
+                location. A `command` consumer runs directly from its configured path.
 
                 A tool from a downloaded package may read bundled resources through paths
                 established during its build. If Terrane stages a private copy of the package,
@@ -455,18 +459,19 @@ documentation:
                 Authored document changes prepare immediately. A completed analysis can satisfy
                 another queued edit only within the same package and source tier and with
                 current editor buffers. Nested packages run their own preparation even when an
-                outer source directory contains them. Semantic requests reuse their document's
-                snapshot for up to one second; the first request after that interval consults
-                consumers again, even without a source-document edit. The editor may reuse
-                unchanged declarations in memory, but still runs the consumer. A terminal build
-                and an editor with different build environments can each reuse their compiled
-                tool without replacing the other's cache entry. External-only changes therefore
-                have bounded request-time staleness, not an immediate file-watch guarantee.
-                Consumers may read inputs outside the workspace; the editor does not infer those
-                dependencies. Generated units participate in snapshot identity; opening an
-                editor-generated file retains its owning caller graph for definition and
-                reference queries. Source snapshot and query contracts are documented in
-                [[tool.source-intelligence]].
+                outer source directory contains them. An unrelated edit in the same session can
+                cause an extra refresh rather than risk missing a changed input. Semantic
+                requests reuse their document's snapshot for up to one second; the first request
+                after that interval consults consumers again, even without a source-document
+                edit. The editor may reuse unchanged declarations in memory, but still runs the
+                consumer. A terminal build and an editor with different build environments can
+                each reuse their compiled tool without replacing the other's cache entry.
+                External-only changes therefore have bounded request-time staleness, not an
+                immediate file-watch guarantee. Consumers may read inputs outside the workspace;
+                the editor does not infer those dependencies. Generated units participate in
+                snapshot identity; opening an editor-generated file retains its owning caller
+                graph for definition and reference queries. Source snapshot and query contracts
+                are documented in [[tool.source-intelligence]].
     - id: annotation-driven-generation
       title: Annotation-driven generation and validation
       blocks:

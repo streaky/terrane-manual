@@ -129,7 +129,8 @@ documentation:
             the locked tool entry, separate from a verified dependency's source tree. The
             provider's Cargo configuration still applies. The compiler opens a verified
             executable by content identity before releasing the build lock. Invocations can
-            overlap and do not block rebuilds or cache collection.
+            overlap with rebuilds. The collector skips any staged workspace still in use
+            rather than waiting for the tool to finish.
 
             Terrane does not create a workspace directory for each source revision.
             Recognized legacy hash-named generated workspaces are removed during the
