@@ -57,9 +57,11 @@ documentation:
           markdown: |-
             Leave `terrane.server.path` empty to use the first executable named
             `terrane-language-server` in an absolute directory on `PATH`. Empty and relative
-            search entries are skipped. If the extension host cannot find the installation,
-            set `terrane.server.path` to the absolute executable path. An invalid override
-            reports an error instead of falling back to `PATH`.
+            search entries are skipped. If the installation is missing, VS Code shows setup
+            guidance whether it restores a Terrane file or you open one later. Install the
+            server on the extension host or set `terrane.server.path` to its absolute
+            executable path, then reload the window. An invalid override reports an error
+            instead of falling back to `PATH`.
 
             A trusted single-folder workspace can select a development build with a
             folder-relative path such as `target/release/terrane-language-server`. Untrusted

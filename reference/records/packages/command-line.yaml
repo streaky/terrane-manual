@@ -195,10 +195,13 @@ documentation:
           markdown: |-
             Use positive integers with `B`, `KiB`, `MiB` or `GiB` for sizes and `m`, `h` or
             `d` for times. When the interval expires, cache startup schedules a background
-            collection rather than making a build or editor request scan the cache.
-            `terrane cache info` shows entry counts and logical bytes. `terrane cache gc`
-            removes expired entries, then the least recently used entries until under the
-            limit. Use times are approximate. `terrane cache clean` removes all idle
+            collection rather than making a build or editor request scan the cache. The
+            interval restarts only after successful collection. If a background job fails or
+            is interrupted, the next cache startup can try again. `terrane cache info` shows
+            entry counts and logical bytes. `terrane cache gc` removes expired entries, then
+            the least recently used entries until under the limit. Add `--if-due` to
+            `terrane cache gc` for a quiet check that skips collection if the interval has
+            not elapsed. Use times are approximate. `terrane cache clean` removes all idle
             entries. Both operations skip busy entries, so the limit is a target, not a
             quota. An open editor protects the downloads used by its retained snapshots, not
             all packages. Removing downloaded sources may require a network connection next
