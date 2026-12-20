@@ -32,6 +32,16 @@ documentation:
       blocks:
         - type: markdown
           markdown: |-
+            From the Terrane repository root, `make install` installs `terrane` and
+            `terrane-language-server` using Cargo. Use `make install-cli` or
+            `make install-language-server` to install only one. Put the installation
+            prefix's `bin` directory on `PATH`. The prefix defaults to `~/.local`;
+            `CARGO_INSTALL_ROOT` overrides it and an explicit `PREFIX` takes precedence.
+
+            `make build` builds both optimized binaries in the checkout without replacing
+            installed copies. Use `make build-cli` or `make build-language-server` to build
+            just one.
+
             `terrane --version` (or `terrane -V`) reports the Terrane package version, build
             identity, and the Rust build and projection Rustdoc toolchains.
 

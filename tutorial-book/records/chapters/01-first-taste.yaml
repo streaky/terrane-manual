@@ -132,7 +132,9 @@ documentation:
             toolchain. The generated Cargo manifest records the Unicode version so an
             inspected build states which tables define its text behavior.
 
-            From the root of the Terrane repository, install the command-line compiler:
+            From the root of the Terrane repository, use GNU Make to install the compiler
+            and language server. Use `make install-cli` instead if you only want the
+            compiler.
         - type: example
           id: legacy-fence-003
           title: null
@@ -141,15 +143,15 @@ documentation:
           target: null
           timeout-ms: null
           source: |2
-            cargo install --path crates/terrane-cli
+            make install
           response: null
           diagnostic: null
           markdown: null
 
         - type: markdown
           markdown: |-
-            Ensure Cargo's executable directory (normally `$HOME/.cargo/bin`) is on your
-            shell's `PATH`, then check the installed command:
+            Add the default installation directory to your shell's `PATH`, provision the
+            Rust toolchains Terrane needs and check the installed compiler:
         - type: example
           id: legacy-fence-005
           title: null
@@ -158,6 +160,8 @@ documentation:
           target: null
           timeout-ms: null
           source: |2
+            export PATH="$HOME/.local/bin:$PATH"
+            terrane toolchain install
             terrane --version
           response: null
           diagnostic: null

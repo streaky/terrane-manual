@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 6df766282c69f9e10590e82bab31220d41f2a03069ff9aaac11397a46d381142
+  input-sha256: 8e74359852a5fb00d84f81aa06520f147438a79d2abd220d7f5661550bf11759
 format: 1
 generated: true
 symbols:
@@ -1076,6 +1076,10 @@ symbols:
   record: lang.lexical-structure.keywords
   section: implementation-language-keywords
   declaration: become
+- name: bin
+  record: tool.packages.command-line
+  section: version
+  declaration: bin
 - name: binary-exponential
   record: lang.numerics.floating-point
   section: operations
@@ -1516,6 +1520,10 @@ symbols:
   record: tool.packages.testing
   section: execution
   declaration: CARGO_HOME
+- name: CARGO_INSTALL_ROOT
+  record: tool.packages.command-line
+  section: version
+  declaration: CARGO_INSTALL_ROOT
 - name: cargo_workspace.rs
   record: internals.projection.resolution
   section: resolution
@@ -3367,10 +3375,6 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: editors/vscode
-- name: editors/vscode/server/
-  record: tool.editor-support
-  section: editor-support
-  declaration: editors/vscode/server/
 - name: effects
   record: tool.packages.package-manifest
   section: capabilities-and-effects
@@ -8200,6 +8204,10 @@ symbols:
   record: book.namespaces-imports-and-packages
   section: namespaces-and-paths
   declaration: PATH
+- name: PATH
+  record: manual.changelog.unreleased
+  section: changes-2026-12-20
+  declaration: PATH
 - name: path
   record: std.filesystem
   section: authority
@@ -8251,6 +8259,10 @@ symbols:
 - name: PATH
   record: tool.packages.command-line
   section: scripts
+  declaration: PATH
+- name: PATH
+  record: tool.packages.command-line
+  section: version
   declaration: PATH
 - name: path
   record: tool.packages.package-manifest
@@ -8400,6 +8412,10 @@ symbols:
   record: book.types
   section: function-types
   declaration: predicate
+- name: PREFIX
+  record: tool.packages.command-line
+  section: version
+  declaration: PREFIX
 - name: prelude
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -10409,14 +10425,6 @@ symbols:
   record: tool.packages.rust-dependencies
   section: integration-boundaries
   declaration: serve
-- name: server/terrane-language-server
-  record: tool.editor-support
-  section: editor-support
-  declaration: server/terrane-language-server
-- name: server/terrane-language-server.exe
-  record: tool.editor-support
-  section: editor-support
-  declaration: server/terrane-language-server.exe
 - name: servers
   record: lang.collections.protocols
   section: sequential-pipelines
@@ -11929,6 +11937,10 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: terrane-language-server
+- name: terrane-language-server
+  record: tool.packages.command-line
+  section: version
+  declaration: terrane-language-server
 - name: terrane-platform-support/src/networking_native.rs
   record: internals.execution.runtime-selection
   section: readiness-io
@@ -11989,6 +12001,10 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: terrane.securityRegions.rust
+- name: terrane.server.path
+  record: manual.changelog.unreleased
+  section: changes-2026-12-20
+  declaration: terrane.server.path
 - name: terrane.server.path
   record: tool.editor-support
   section: editor-support

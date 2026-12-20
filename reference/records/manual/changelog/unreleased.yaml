@@ -952,6 +952,11 @@ documentation:
               [[tool.build-time-tools#editor-preparation-and-trust|compiled consumer tools]]
               without repeatedly replacing each other's caches. Unsaved edits no longer
               overwrite the package's projection report.
+            - **Changed — VS Code installation.** The extension now uses a
+              [[tool.editor-support#editor-support|separately installed language server]].
+              Run `make install` on the extension host to install both the compiler and
+              server, then reload the window. Use `make build` to build without installing.
+              Leave `terrane.server.path` empty to search `PATH` or select a specific build.
   see-also:
     - manual.changelog
     - lang.types.references
