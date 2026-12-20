@@ -936,6 +936,20 @@ documentation:
               [[std.documents.typed-decoding#positioned-yaml|`scan-yaml`]] keeps scalar
               styles, source spans, repeated keys and alias references available before
               document conversion. Existing `parse-yaml` callers need no changes.
+    - id: changes-2026-12-20
+      title: "2026-12-20"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Added — [[tool.packages.command-line#shared-cache|shared compiler cache]].**
+              Projects and the editor can reuse saved Terrane source work, verified
+              downloads and compatible Rust dependency builds under `~/.terrane/cache`. Use
+              `terrane cache info`, `gc` or `clean` to manage the cache.
+            - **Improved — editor responsiveness.** Large packages spend less time checking
+              interface conformance. The editor and terminal can reuse their
+              [[tool.build-time-tools#editor-preparation-and-trust|compiled consumer tools]]
+              without repeatedly replacing each other's caches. Unsaved edits no longer
+              overwrite the package's projection report.
   see-also:
     - manual.changelog
     - lang.types.references

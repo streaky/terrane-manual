@@ -1732,17 +1732,19 @@ documentation:
             `.trn/terrane-projection.generated.trn` rooted at the package; `package.toml`
             and `terrane-dependencies.lock` remain at package root, and ignored
             `.trn/projection-cache.json` stores disposable local projection cache/history.
-            The generated source remains restricted to current imports. It orders demanded
-            unavailable declarations and a required-admitted index first, active
-            compiler-owned Terrane source second, and the unreachable unavailable inventory
-            last. Every physical line of native inventory metadata, including multiline Rust
-            paths and signatures, remains a comment. Only `Generated source unit` markers at
-            the start of a line introduce active source. Each marker starts an ordinary
-            one-namespace virtual source unit, so a single physical artifact may contain
-            `/deps/iced`, `/deps/iced/application`, and other namespaces without weakening
-            the authored-source `S2002` rule. Projection screens candidate member renderings
-            for syntax before including them as active report source; package analysis does
-            not reparse the assembled report before writing it. Semantic checking consumes
+            Editor snapshots and edit previews check their own imports without replacing the
+            package's generated report with demand from unsaved buffers. The generated
+            source remains restricted to current imports. It orders demanded unavailable
+            declarations and a required-admitted index first, active compiler-owned Terrane
+            source second, and the unreachable unavailable inventory last. Every physical
+            line of native inventory metadata, including multiline Rust paths and
+            signatures, remains a comment. Only `Generated source unit` markers at the start
+            of a line introduce active source. Each marker starts an ordinary one-namespace
+            virtual source unit, so a single physical artifact may contain `/deps/iced`,
+            `/deps/iced/application`, and other namespaces without weakening the
+            authored-source `S2002` rule. Projection screens candidate member renderings for
+            syntax before including them as active report source; package analysis does not
+            reparse the assembled report before writing it. Semantic checking consumes
             published typed declarations, not the report text. Namespace dependency cycles
             do not prevent independent unit generation. Native identity and Terrane source
             naming are separate. Canonical public re-exports and repeated observations of

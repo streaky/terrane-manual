@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 5a005757b9fbe29a4e7221265fe3a7310b7556cd115594ce426d15d08c7f5a18
+  input-sha256: 8281d586871fdb6c534a19df74dc48af7856eaaf200471bdf81082017544bab4
 format: 1
 generated: true
 symbols:
@@ -1036,6 +1036,10 @@ symbols:
   record: lang.numerics.arithmetic
   section: integer-operators
   declaration: b
+- name: B
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: B
 - name: b.in.count
   record: lang.types.authority-in-practice
   section: fields-and-collections
@@ -1258,6 +1262,10 @@ symbols:
   declaration: build
 - name: build
   record: tool.packages.command-line
+  section: compilation-reuse
+  declaration: build
+- name: build
+  record: tool.packages.command-line
   section: generated-package-state
   declaration: build
 - name: build
@@ -1396,6 +1404,10 @@ symbols:
   record: lang.types.relations
   section: type-tests
   declaration: c
+- name: cache.directory
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: cache.directory
 - name: cache_hit
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
@@ -1702,6 +1714,10 @@ symbols:
   declaration: check
 - name: check
   record: tool.packages.command-line
+  section: compilation-reuse
+  declaration: check
+- name: check
+  record: tool.packages.command-line
   section: generated-package-state
   declaration: check
 - name: check_batch
@@ -1788,6 +1804,10 @@ symbols:
   record: book.functions
   section: small-functions-that-compose
   declaration: classify
+- name: clean
+  record: manual.changelog.unreleased
+  section: changes-2026-12-20
+  declaration: clean
 - name: clear
   record: internals.collections.lifetime
   section: mutation-release-points
@@ -2691,6 +2711,10 @@ symbols:
   record: tool.profiling
   section: sample-profile-feedback
   declaration: cycles:u
+- name: d
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: d
 - name: data
   record: std.filesystem
   section: whole-file-synopsis
@@ -4868,6 +4892,10 @@ symbols:
   record: internals.lowering.rust-output
   section: rust-lowering
   declaration: Future::Output
+- name: gc
+  record: manual.changelog.unreleased
+  section: changes-2026-12-20
+  declaration: gc
 - name: gen
   record: lang.lexical-structure.keywords
   section: implementation-language-keywords
@@ -4912,6 +4940,10 @@ symbols:
   record: tool.packages.rust-dependencies
   section: borrowed-interiors
   declaration: get_cloned
+- name: GiB
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: GiB
 - name: git
   record: book.namespaces-imports-and-packages
   section: dependencies
@@ -5012,6 +5044,10 @@ symbols:
   record: std.compression
   section: compression
   declaration: gzip
+- name: h
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: h
 - name: height
   record: book.functions
   section: local-scope
@@ -6173,6 +6209,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function key-length int; value ref string
+- name: KiB
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: KiB
 - name: kind
   record: lang.declarations.annotations
   section: docs-and-metadata
@@ -6493,6 +6533,10 @@ symbols:
   record: lang.namespaces.declarations
   section: namespace-paths
   declaration: lpt9
+- name: m
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: m
 - name: macro
   record: lang.lexical-structure.keywords
   section: implementation-language-keywords
@@ -6825,6 +6869,10 @@ symbols:
   record: internals.projection.resolution
   section: resolution
   declaration: methods.rs
+- name: MiB
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: MiB
 - name: migration_detects_replay_drift
   record: internals.projection.resolution
   section: history
@@ -9511,6 +9559,10 @@ symbols:
   declaration: run
 - name: run
   record: tool.packages.command-line
+  section: compilation-reuse
+  declaration: run
+- name: run
+  record: tool.packages.command-line
   section: generated-package-state
   declaration: run
 - name: run-process
@@ -9576,6 +9628,10 @@ symbols:
 - name: rust
   record: tool.editor-support
   section: editor-support
+  declaration: rust
+- name: rust
+  record: tool.packages.command-line
+  section: compilation-reuse
   declaration: rust
 - name: rust
   record: tool.packages.rust-interop
@@ -11933,6 +11989,10 @@ symbols:
   record: tool.source-intelligence
   section: language-server
   declaration: terrane/generatedRust
+- name: TERRANE_CACHE_DIR
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: TERRANE_CACHE_DIR
 - name: terrane_compiler
   record: internals.testing.conformance-timing
   section: checking-independent-inputs
@@ -13549,10 +13609,6 @@ symbols:
   record: book.namespaces-imports-and-packages
   section: dependencies
   declaration: with_capacity
-- name: with_compilation_cache
-  record: tool.packages.command-line
-  section: compilation-reuse
-  declaration: with_compilation_cache
 - name: WithRegion
   record: lang.declarations.modifiers
   section: implementation

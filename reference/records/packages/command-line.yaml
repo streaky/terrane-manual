@@ -146,15 +146,60 @@ documentation:
             builds. A failed build retains the active-stage message and normal diagnostics
             without claiming completion. Stdout remains only the artifact path, so scripts
             can continue capturing it. Other commands are unchanged.
+    - id: shared-cache
+      title: Shared compiler cache
+      blocks:
+        - type: markdown
+          markdown: |-
+            Terrane defaults to `~/.terrane/cache`. The CLI and editor share verified
+            package downloads, saved source-file work, compatible Rust dependency
+            intermediates and projections, and compiled consumer tools. A canonical source
+            path chooses the local file's cache entry, not its validity. Content and
+            relevant compiler inputs must still match, even if a file retains its size and
+            timestamp. Readers wait for a producer of the same entry and recheck it. An
+            unsaved buffer does not replace the saved file's cache entry.
+
+            Use a private local filesystem that supports advisory locks and atomic renames.
+            To relocate the cache, set an absolute `cache.directory` in
+            `~/.terrane/config.yaml` or set `TERRANE_CACHE_DIR` in the process environment.
+            The environment setting takes precedence. Restart running language servers after
+            changes. The file is optional; these are the default limits:
+        - type: example
+          id: cache-settings
+          title: Example user configuration
+          language: text
+          mode: illustrative
+          target: null
+          timeout-ms: null
+          source: |2
+            cache:
+              directory: /mnt/fast/terrane-cache
+              max-size: 50GiB
+              max-age: 90d
+              gc-interval: 24h
+          response: null
+          diagnostic: null
+          markdown: null
+        - type: markdown
+          markdown: |-
+            Use positive integers with `B`, `KiB`, `MiB` or `GiB` for sizes and `m`, `h` or
+            `d` for times. Collection runs opportunistically on cache startup, not on every
+            lookup. `terrane cache info` shows entry counts and logical bytes.
+            `terrane cache gc` removes expired entries, then the least recently used entries
+            until under the limit. Use times are approximate. `terrane cache clean` removes
+            all idle entries. Both operations skip busy entries, so the limit is a target,
+            not a quota. Removing downloaded sources may require a network connection next
+            time. Neither operation removes project outputs, lockfiles, Cargo's own
+            registry, or unrelated files at the configured location.
     - id: compilation-reuse
       title: Compilation reuse and invalidation
       blocks:
         - type: markdown
           markdown: |-
-            CLI compilation explicitly enables persistent caches; ordinary library, editor,
-            determinism-test, and conformance calls do not read or write these snapshots.
-            Library clients may opt in with `with_compilation_cache`. Successful CLI outputs
-            persist in `.trn/cache/compilation.json`. An exact content-input match reuses
+            Compiler snapshots under the
+            [[tool.packages.command-line#shared-cache|shared cache]] retain successful
+            compilations across CLI commands. `build`, `run`, `check`, and `rust` lower only
+            when necessary for the selected options. An exact content-input match reuses
             semantic analysis and Rust generation, including diagnostics, source
             associations, debug information, runtime requirements, and authored Rust
             modules. Keys cover the compiler content identity, source contents and
@@ -162,15 +207,13 @@ documentation:
             native dependency inputs, Cargo configuration, and environment inputs. Same-size
             edits are changes; timestamps alone never authorize reuse.
 
-            On a package snapshot miss, binding analysis can still reuse file-local mutation
-            candidates from `.trn/cache/mutation-sites/`. Each source path gets one slot.
-            Reuse requires exact source contents and matching normalized syntax, because
-            edits elsewhere can change how a file is normalized. Terrane resolves the cached
-            candidates against current types and callable contracts rather than caching
-            whether a particular binding is mutable. Renamed and deleted paths leave unused
-            slots until `.trn/cache` is removed. A single compilation may see only one test
-            tier, so absence from that compilation is not proof that a cached path is no
-            longer in use.
+            On a package snapshot miss, the compiler can still reuse parsing and mutation
+            candidates by source path. It validates both the text and normalized syntax for
+            the latter and resolves candidates against current types and callable contracts
+            rather than caching whether a binding is mutable. Renamed and deleted paths
+            leave idle entries for collection: a single compilation may see only one test
+            tier. Cargo can reuse compatible intermediates independently of project-local
+            final outputs under `.trn/cache/target`.
 
             The compiler build identity includes Rust, bundled Terrane and TOML source
             inputs in the selected compiler, Rust-analysis, ABI and support crates, plus
@@ -191,24 +234,21 @@ documentation:
             execution suppresses reuse/publication rather than storing old results under new
             inputs.
 
-            Declaration consumers have a separate successful metadata snapshot in
-            `.trn/cache/declarations.json`. Successful declaration analysis remains reusable
-            even when a subsequent consumer rejects the input or its generated source cannot
-            be attached, provided the original compiler inputs are still unchanged. The
-            rejection itself is never cached. Consumers still execute on every invocation,
-            and generated output is reconciled before the final compilation-cache lookup.
-            Identical generated output may reuse compilation; changed or removed output
-            cannot retain an obsolete compiled result. A declaration-metadata cache hit
-            leaves its snapshot file untouched: only fresh, successful analysis is
-            published, including after a later consumer rejection when the inputs remain
-            unchanged.
+            Declaration consumers have a separate successful metadata snapshot. Successful
+            declaration analysis remains reusable even when a subsequent consumer rejects
+            the input or its generated source cannot be attached, provided the original
+            compiler inputs are still unchanged. The rejection itself is never cached.
+            Consumers still execute on every invocation, and generated output is reconciled
+            before the final compilation-cache lookup. Identical generated output may reuse
+            compilation; changed or removed output cannot retain an obsolete compiled
+            result. A declaration-metadata cache hit leaves its snapshot file untouched:
+            only fresh, successful analysis is published, including after a later consumer
+            rejection when the inputs remain unchanged.
 
             Test discovery and runner compilation keep one successful exact snapshot per
-            tier and phase: `.trn/cache/test-<tier>-discovery.json` and
-            `.trn/cache/test-<tier>-runner.json`. Discovery still covers every populated
-            tier before filters apply. Runner keys include the selected compiler options and
-            dispatch registry inputs. Test verdicts are never cached; selected cases run in
-            fresh processes.
+            tier and phase. Discovery still covers every populated tier before filters
+            apply. Runner keys include the selected compiler options and dispatch registry
+            inputs. Test verdicts are never cached; selected cases run in fresh processes.
 
             `TERRANE_DEMAND_CACHE` optionally shares generated-Rust identifier summaries
             across consumers that enable compiler persistence. Point it at a trusted
@@ -217,7 +257,7 @@ documentation:
             cache semantic checking or test verdicts.
 
             An edited source invalidates the exact compilation snapshot, but unchanged
-            native semantic queries can reuse `.trn/cache/native-reconciliation.json`. This
+            native semantic queries can reuse the package's reconciliation snapshot. This
             cache is keyed by the compiler, the full projected semantic graph, and each
             query's concrete type and signature inputs, including generic argument metadata
             and associated-type context. Both successful and unavailable native selections
@@ -242,10 +282,10 @@ documentation:
             Cache format, compiler identity, input identity, and payload integrity must
             match. Missing, incompatible, or malformed compiler snapshots recompute
             normally; compiler snapshot persistence is best-effort. This does not suppress
-            errors reading actual inputs or executing consumers or native tools. Removing
-            `.trn/cache` discards the compiler snapshots. Build progress reports exact
-            compilation reuse, declaration-metadata reuse, and aggregate native query hits
-            on stderr.
+            errors reading actual inputs or executing consumers or native tools.
+            `terrane cache clean` discards idle compiler snapshots. Build progress reports
+            exact compilation reuse, declaration-metadata reuse, and aggregate native query
+            hits on stderr.
 
             Compilation, declaration, and native reconciliation snapshots each keep one
             entry per package; test snapshots are separate per tier and phase. Switching
@@ -259,9 +299,9 @@ documentation:
           id: note.command-line.ignore-generated-state
           kind: note
           markdown: |-
-            Terrane stores generated source, native build artifacts, and reusable package
-            state in `.trn/` directories. This state is derived from the package and should
-            not be committed to version control.
+            Terrane stores generated source, final native build artifacts and project state
+            in `.trn/` directories. This state is derived from the package and should not be
+            committed to version control.
 
             Add this pattern to the repository's root `.gitignore` before the first `check`,
             `build`, `run`, or `test`:

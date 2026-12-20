@@ -1454,10 +1454,12 @@ documentation:
             `.trn/dependencies/projection.json` holds the current projection, and
             `oracle.json` holds identity-scoped native proof batches. Cache fingerprints are
             stored inside those files; changed inputs regenerate and atomically replace
-            them. Under `.trn/dependencies/target/terrane-rustdoc-cache`, the `owner` and
-            `dependency` roles keep separate `<slot>/<crate>.json` records. A slot
-            identifies the Cargo package ID, crate and target, so two versions of the same
-            crate can coexist.
+            them. For portable graphs the CLI and language server keep compatible Rustdoc
+            records in the [[tool.packages.command-line#shared-cache|user cache]]. Otherwise
+            `.trn/dependencies/target/terrane-rustdoc-cache` retains them locally. The
+            `owner` and `dependency` roles keep separate records. A slot identifies the
+            Cargo package ID, crate and target, so two versions of the same crate can
+            coexist.
 
             Each Rustdoc record validates the shared build inputs (including the manifest,
             lock, Cargo configuration, environment and toolchain) and the package's resolved
@@ -1467,9 +1469,9 @@ documentation:
             path-override packages instead depend on their source-tree contents and the
             aggregate local-source identity. This captures a build script or inclusion
             directive reading another tracked local package, not arbitrary files outside
-            those trees. A successful local resolution prunes unused slots; exact and
-            published projection hits do not discard slots merely because those paths did
-            not need to read Rustdoc.
+            those trees. A successful local resolution prunes unused local slots, never the
+            shared store. Exact and published projection hits do not discard slots merely
+            because those paths did not need to read Rustdoc.
 
             Injecting exact recursive-owner and bound-owner edges deliberately rewrites only
             the generated Cargo manifest. `terrane-dependencies.lock` preserves the complete

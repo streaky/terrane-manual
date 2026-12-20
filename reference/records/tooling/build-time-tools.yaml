@@ -450,7 +450,10 @@ documentation:
                 Authored document changes prepare immediately. Semantic language-server requests
                 reuse their document's prepared snapshot for up to one second after preparation;
                 the first request after that interval consults consumers again, even without a
-                source-document edit. External-only changes therefore have bounded request-time
+                source-document edit. The editor may reuse unchanged declarations in memory, but
+                still runs the consumer. A terminal build and an editor with different build
+                environments can each reuse their compiled tool without replacing the other's
+                cache entry. External-only changes therefore have bounded request-time
                 staleness, not an immediate file-watch guarantee. Consumers may read inputs
                 outside the workspace; the editor does not infer those dependencies. Generated
                 units participate in snapshot identity; opening an editor-generated file retains

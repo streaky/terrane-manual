@@ -410,10 +410,9 @@ documentation:
             and `.trn` directories. README files, ignored build output, and editor files
             therefore affect a local tree hash. Symbolic links are rejected, and abbreviated
             hashes are not accepted. Git verifies the exact requested tag; archives verify
-            the extracted source tree before publication to the application-local cache.
-            Cache validation and publication are serialized by a per-digest filesystem lock
-            outside the replaceable entry. Each cache miss owns a unique staging directory;
-            invalid cache files or directories are replaced only after acquiring the lock.
+            the extracted source tree before publication to the user cache. Readers validate
+            under a shared lock. A cache miss acquires an exclusive per-digest lock, checks
+            the tree again, and stages any replacement before publication.
 
             Calculate or record declarations with these commands:
         - type: example
@@ -435,13 +434,10 @@ documentation:
           markdown: null
         - type: markdown
           markdown: |-
-            The hash is not a Git object ID. It is the complete deterministic SHA-256 of
-            every normalized package-relative file path and file byte, excluding only `.git`
-            and `.trn` directories. README files, ignored build output, and editor files
-            therefore affect a local tree hash. Symbolic links are rejected, and abbreviated
-            hashes are not accepted. For Git sources, Terrane verifies the exact requested
-            tag and the temporary checkout's source hash before publishing it into the
-            application-local `.trn/packages/<digest>` cache.
+            Loads of a verified Git or archive package reuse a normalized tree in the
+            [[tool.packages.command-line#shared-cache|user cache]] by its full source
+            digest. Other projects with the same pin can reuse it offline. Hits are rehashed
+            before use. An edited local path dependency is read directly.
 
             Each library source unit retains its own manifest's `prelude` setting.
             Reflection, executor, capability and panic profile, build toolchain, and testing
