@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 550e062b03dc33e12ab260169ccb78d0f58df8ca516e61a42d6abc4c14f861eb
+  input-sha256: 3fe7684c6aeca6ea83cde7e6017d7aef192bd09a8a50cce841688af82ea4fb51
 format: 1
 generated: true
 diagnostics:
@@ -1050,9 +1050,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/compiler.rs
     line: 695
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 871
+    line: 872
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 895
+    line: 914
 - code: S2018
   messages:
   - compiler-owned declaration `{text}` is not kebab-case
@@ -1076,7 +1076,7 @@ diagnostics:
   - declared namespace `{namespace}` does not match `{expected}` required by its source directory
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 269
+    line: 270
 - code: S2021
   messages:
   - plain namespace assignment cannot replace program-global binding `{}`
@@ -1134,23 +1134,23 @@ diagnostics:
   - Rust dependency `{dependency}` is not declared in `package.toml`
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1019
+    line: 1020
 - code: S2028
   messages:
   - 'cannot write complete dependency projection inventory `{}`: {error}'
   - <terrane>/projected/{}.trn
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 320
+    line: 321
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 452
+    line: 453
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 691
+    line: 692
 - code: S2029
   messages: []
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1097
+    line: 1098
 - code: S2031
   messages:
   - Rust dependency member `{}` in `{}` was present in a previous projection at dependency version `{}`,
@@ -1161,7 +1161,7 @@ diagnostics:
     {}, but is absent from the current projection at version {}
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1058
+    line: 1059
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 2252
   - path: crates/terrane-compiler/src/semantics/member_inference.rs
@@ -1171,7 +1171,7 @@ diagnostics:
   - profile `{}` forbids capability `{capability}` required by `{}` imported by `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 948
+    line: 949
 - code: S2033
   messages:
   - namespace-wide dependency imports are not implemented; import dependency objects explicitly
@@ -1205,30 +1205,30 @@ diagnostics:
   - test-only namespace `{}` is unavailable to production sources
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 935
+    line: 936
 - code: S2054
   messages:
   - integration test cannot declare production namespace `{}`
   - end-to-end test must drive the application artifact instead of importing `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 899
+    line: 900
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 994
+    line: 995
 - code: S2055
   messages:
   - production source cannot import test-only namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 981
+    line: 982
 - code: S2056
   messages:
   - 'Rust dependency member `{}` in `{}` is ambiguous: {details}'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 381
+    line: 382
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1043
+    line: 1044
 - code: S2060
   messages:
   - manifest `{}` configures compile-time consumers {consumers}; enable trusted consumer execution in
@@ -1828,25 +1828,25 @@ diagnostics:
   - bare `throw` is only valid inside a catch clause
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1421
+    line: 1422
 - code: T0021
   messages:
   - thrown values must implement `throwable`
   - '`{name}` is not a throwable descriptor'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1477
+    line: 1478
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1533
+    line: 1534
 - code: T0022
   messages:
   - catch-all clause is unreachable
   - catch descriptor `{name}` is unreachable
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1501
+    line: 1502
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1542
+    line: 1543
 - code: T0023
   messages:
   - '`.{member_name}` requires exactly {} argument{}'
@@ -2575,7 +2575,7 @@ diagnostics:
   - conversion callback must accept exactly one `{source_type}` parameter
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 591
+    line: 592
   - path: crates/terrane-compiler/src/semantics/bindings/callbacks.rs
     line: 1804
   - path: crates/terrane-compiler/src/semantics/expressions.rs
@@ -3338,7 +3338,7 @@ diagnostics:
   - awaited destructors require the threaded executor
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1225
+    line: 1226
 - code: T0139
   messages:
   - mutating callback parameter `{}` requires a mutable native reference; the selected callback supplies
@@ -3659,7 +3659,7 @@ diagnostics:
   - required field `{field}` must be initialized exactly once during construction
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1264
+    line: 1265
   - path: crates/terrane-compiler/src/semantics/initialization.rs
     line: 261
   - path: crates/terrane-compiler/src/semantics/initialization.rs

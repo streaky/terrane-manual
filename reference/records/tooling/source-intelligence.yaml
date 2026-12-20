@@ -127,15 +127,20 @@ documentation:
           markdown: |-
             At a function name, use `prepare-call-hierarchy`, `incoming-calls` and
             `outgoing-calls` to distinguish actual calls from other references. Expansions
-            preserve repeated call sites and follow checked Terrane source dependencies. An
-            interface invocation is not proof that a particular override ran.
+            preserve repeated call sites and follow checked Terrane source dependencies. A
+            call to an unsafe overload points to that declaration, not a safe function with
+            the same name. An interface invocation is not proof that a particular override
+            ran.
 
             Use `change-impact` before editing a signature. It gives direct and transitive
-            callers, possible uses and candidate tests with a path back to the function. It
-            can read and check test tiers but does not run tests. Pass
-            `include_tests: false` to skip that work. Inspect blocked and skipped tiers and
-            the stated limitations. Callbacks, external test harnesses and other application
-            packages can add coverage the graph cannot prove.
+            callers, possible uses and candidate tests with a path back to the function.
+            Calls without an enclosing function, such as global initializers, appear in
+            `unscoped_calls` (`unscopedCalls` in the language server). Test tiers use live
+            test files but keep the snapshot's production and dependency sources. No tests
+            run during this check. Pass `include_tests: false` to skip that work. Inspect
+            blocked and skipped tiers and the stated limitations. Callbacks, external test
+            harnesses and other application packages can add coverage the graph cannot
+            prove.
 
             Use `explain-ownership` on the value use rather than its type. A reason can
             point to the parameter, binding, loan or later read behind a move, borrow or
@@ -289,7 +294,10 @@ documentation:
             triggering another analysis. `terrane/batchQuery` uses LSP positions and an open
             document as its package context. Set `waitMs` to zero to start or join
             preparation without waiting. A pending response has status rather than answers.
-            Work-done tokens report phases on long searches.
+            Work-done tokens report phases on long searches. The server keeps capacity for
+            status, cancellation and zero-wait batches when ordinary requests queue up. On
+            `Server busy` (`-32000`), let existing requests finish before retrying. An
+            obsolete anchor version returns `ContentModified` even if analysis is not ready.
 
             The standard incoming and outgoing call hierarchy retains the originating
             package when following a dependency. Incoming calls and `terrane/changeImpact`

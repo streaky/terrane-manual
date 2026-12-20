@@ -962,6 +962,10 @@ documentation:
               language server and query tools report analysis readiness, answer batches of
               symbol questions, navigate calls, explain ownership at a value use and
               identify callers and candidate tests before a change.
+            - **Fixed — semantic navigation.** References distinguish unsafe overloads,
+              change impact includes global initializer calls and preserves captured
+              dependencies, and ownership explanations account for callable clones. Status
+              and cancellation stay available while requests wait for analysis.
   see-also:
     - manual.changelog
     - lang.types.references
