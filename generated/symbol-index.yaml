@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 9ada76a54438ca48bf6383ed484d9ce1dc4771cf88504d2af8675839ee01298f
+  input-sha256: b30ca0bebd709226da19f7b1f4db37072611b326ddfcca5c3730da210a3ce57e
 format: 1
 generated: true
 symbols:
@@ -588,6 +588,10 @@ symbols:
   record: std.filesystem
   section: error-kinds
   declaration: already-exists
+- name: analysis-status
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: analysis-status
 - name: anchor
   record: std.documents.typed-decoding
   section: positioned-yaml
@@ -1072,6 +1076,10 @@ symbols:
   record: internals.projection.interface-ir
   section: evidence
   declaration: baseline
+- name: batch-query
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: batch-query
 - name: become
   record: lang.lexical-structure.keywords
   section: implementation-language-keywords
@@ -1620,6 +1628,10 @@ symbols:
   record: lang.numerics.conversion
   section: declared-family
   declaration: ceiling
+- name: change-impact
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: change-impact
 - name: channel
   record: std.concurrency.channels
   section: construction
@@ -3739,6 +3751,10 @@ symbols:
   record: std.time
   section: deadlines
   declaration: expires-at
+- name: explain-ownership
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: explain-ownership
 - name: exponential
   record: lang.numerics.floating-point
   section: operations
@@ -5316,6 +5332,10 @@ symbols:
   record: tool.source-intelligence
   section: language-server
   declaration: import-export-rename
+- name: incoming-calls
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: incoming-calls
 - name: INDENT
   record: internals.parser.call-layout
   section: lexer-activation
@@ -7916,6 +7936,10 @@ symbols:
   record: lang.functions.callable-types
   section: syntax
   declaration: Outer
+- name: outgoing-calls
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: outgoing-calls
 - name: output
   record: std.process
   section: child-streams
@@ -8444,6 +8468,10 @@ symbols:
   record: tool.packages.terrane-packages
   section: package-manifest
   declaration: prelude
+- name: prepare-call-hierarchy
+  record: tool.source-intelligence
+  section: navigating-changes
+  declaration: prepare-call-hierarchy
 - name: prepared
   record: lang.functions.declarations
   section: unreferenced
@@ -12009,6 +12037,22 @@ symbols:
   record: tool.editor-support
   section: editor-support
   declaration: terrane.server.path
+- name: terrane/analysisStatus
+  record: tool.source-intelligence
+  section: language-server
+  declaration: terrane/analysisStatus
+- name: terrane/batchQuery
+  record: tool.source-intelligence
+  section: language-server
+  declaration: terrane/batchQuery
+- name: terrane/changeImpact
+  record: tool.source-intelligence
+  section: language-server
+  declaration: terrane/changeImpact
+- name: terrane/explainOwnership
+  record: tool.source-intelligence
+  section: language-server
+  declaration: terrane/explainOwnership
 - name: terrane/fidelity
   record: book.testing-and-debugging
   section: debug-from-the-terrane-boundary-inward
@@ -12277,6 +12321,10 @@ symbols:
   record: std.text-bytes-codecs
   section: string-operations
   declaration: text.split
+- name: textDocument
+  record: tool.source-intelligence
+  section: language-server
+  declaration: textDocument
 - name: TextValue
   record: tool.packages.rust-dependencies
   section: borrowed-interiors
@@ -13525,6 +13573,10 @@ symbols:
   record: std.process
   section: child-streams
   declaration: wait
+- name: waitMs
+  record: tool.source-intelligence
+  section: language-server
+  declaration: waitMs
 - name: warning
   record: internals.observability.runtime
   section: ownership

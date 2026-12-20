@@ -90,6 +90,56 @@ documentation:
           markdown: |-
             Set `options.semantic` for canonical symbol/type queries and `options.generated`
             for build-bound generated-Rust associations.
+    - id: navigating-changes
+      title: Investigating a change
+      blocks:
+        - type: markdown
+          markdown: |-
+            Start with `analysis-status` on a semantic snapshot. A ready graph can still
+            contain an unresolved selection. A blocked graph reports its diagnostic; fix the
+            input rather than repeating the query. Use `batch-query` to ask for definitions
+            and references together, with diagnostics once per file. Supply up to 256
+            labelled positions in the same snapshot. Check each result's error and
+            completeness before treating an empty reference list as evidence of no uses.
+        - type: example
+          id: source-intelligence-batch-query
+          title: One request after opening a semantic snapshot
+          language: json
+          mode: illustrative
+          target: null
+          timeout-ms: null
+          source: |-
+            {
+              "schema_version": "1.0",
+              "request_id": "inspect",
+              "operation": "batch-query",
+              "snapshot_id": "$last",
+              "items": [
+                {"id": "entry", "uri": "file:///work/main.trn", "offset": 24},
+                {"id": "helper", "uri": "file:///work/main.trn", "offset": 82}
+              ],
+              "diagnostics": ["file:///work/main.trn"]
+            }
+          response: null
+          diagnostic: null
+          markdown: null
+        - type: markdown
+          markdown: |-
+            At a function name, use `prepare-call-hierarchy`, `incoming-calls` and
+            `outgoing-calls` to distinguish actual calls from other references. Expansions
+            preserve repeated call sites and follow checked Terrane source dependencies. An
+            interface invocation is not proof that a particular override ran.
+
+            Use `change-impact` before editing a signature. It gives direct and transitive
+            callers, possible uses and candidate tests with a path back to the function. It
+            can read and check test tiers but does not run tests. Pass
+            `include_tests: false` to skip that work. Inspect blocked and skipped tiers and
+            the stated limitations. Callbacks, external test harnesses and other application
+            packages can add coverage the graph cannot prove.
+
+            Use `explain-ownership` on the value use rather than its type. A reason can
+            point to the parameter, binding, loan or later read behind a move, borrow or
+            clone. A source-level copy does not imply an allocation.
     - id: queries
       title: Trees and queries
       blocks:
@@ -233,6 +283,20 @@ documentation:
             the blocking diagnostic, or `invalid-analysis` when no error diagnostic is
             available. Tooling failures without a blocking diagnostic report their own code
             and message rather than claiming the document changed.
+
+            For a slow request, `terrane/analysisStatus` with a `textDocument` reports
+            preparation, stale input, blockers, failures and active searches without
+            triggering another analysis. `terrane/batchQuery` uses LSP positions and an open
+            document as its package context. Set `waitMs` to zero to start or join
+            preparation without waiting. A pending response has status rather than answers.
+            Work-done tokens report phases on long searches.
+
+            The standard incoming and outgoing call hierarchy retains the originating
+            package when following a dependency. Incoming calls and `terrane/changeImpact`
+            can also consult open applications using that dependency; they do not scan
+            unrelated checkouts. `terrane/explainOwnership` and `terrane/changeImpact` take
+            a text-document position. Use the current version to avoid interpreting
+            positions after an edit.
 
             Introducing an alias by changing `from /namespace import f` to
             `from /namespace import f as x` is not an LSP rename operation. Rename must not
