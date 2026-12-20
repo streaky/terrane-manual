@@ -157,7 +157,8 @@ documentation:
             path chooses the local file's cache entry, not its validity. Content and
             relevant compiler inputs must still match, even if a file retains its size and
             timestamp. Readers wait for a producer of the same entry and recheck it. An
-            unsaved buffer does not replace the saved file's cache entry.
+            unsaved buffer does not replace the saved file's cache entry. Editor-generated
+            files are not saved in the shared syntax or mutation caches.
 
             Use a private local filesystem that supports advisory locks and atomic renames.
             To relocate the cache, set an absolute `cache.directory` in
@@ -183,14 +184,27 @@ documentation:
         - type: markdown
           markdown: |-
             Use positive integers with `B`, `KiB`, `MiB` or `GiB` for sizes and `m`, `h` or
-            `d` for times. Collection runs opportunistically on cache startup, not on every
-            lookup. `terrane cache info` shows entry counts and logical bytes.
-            `terrane cache gc` removes expired entries, then the least recently used entries
-            until under the limit. Use times are approximate. `terrane cache clean` removes
-            all idle entries. Both operations skip busy entries, so the limit is a target,
-            not a quota. Removing downloaded sources may require a network connection next
+            `d` for times. When the interval expires, cache startup schedules a background
+            collection rather than making a build or editor request scan the cache.
+            `terrane cache info` shows entry counts and logical bytes. `terrane cache gc`
+            removes expired entries, then the least recently used entries until under the
+            limit. Use times are approximate. `terrane cache clean` removes all idle
+            entries. Both operations skip busy entries, so the limit is a target, not a
+            quota. An open editor protects the downloads used by its retained snapshots, not
+            all packages. Removing downloaded sources may require a network connection next
             time. Neither operation removes project outputs, lockfiles, Cargo's own
             registry, or unrelated files at the configured location.
+
+            **Upgrading from per-project caches.** There is no automatic migration or
+            deletion. Stop older Terrane commands and editors first. If you work offline,
+            keep `.trn/packages/` until you have fetched and checked each project with the
+            new compiler while online. The new compiler does not search that old directory.
+            You can then remove that directory, the old `.trn/build/consumer-tool/`,
+            `.trn/cache/mutation-sites/`, and old compiler snapshots (`compilation.json`,
+            `declarations.json`, `test-*.json`, `native-reconciliation.json`) directly in
+            `.trn/cache/`. Do not remove the whole `.trn/` directory or the project's
+            `terrane-dependencies.lock`. `.trn/cache/target/` still holds Cargo outputs;
+            removing it while idle reclaims older intermediates but requires a rebuild.
     - id: compilation-reuse
       title: Compilation reuse and invalidation
       blocks:
@@ -206,6 +220,10 @@ documentation:
             membership, source roles and IDs, package configuration, compilation options,
             native dependency inputs, Cargo configuration, and environment inputs. Same-size
             edits are changes; timestamps alone never authorize reuse.
+
+            Projects opened through different paths, such as a symbolic link and its target,
+            share the same producer lock. They retain separate package snapshots so each can
+            report the requested paths in diagnostics and debug information.
 
             On a package snapshot miss, the compiler can still reuse parsing and mutation
             candidates by source path. It validates both the text and normalized syntax for

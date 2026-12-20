@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 8281d586871fdb6c534a19df74dc48af7856eaaf200471bdf81082017544bab4
+  input-sha256: 3932e2c6ae92d8cdb53288e8b336af274c6db3b0f4499185e663e807735aa400
 format: 1
 generated: true
 symbols:
@@ -2052,6 +2052,10 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: command-option
+- name: compilation.json
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: compilation.json
 - name: compilation.warnings
   record: internals.testing.conformance-timing
   section: checking-independent-inputs
@@ -2767,6 +2771,10 @@ symbols:
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
   declaration: declarations
+- name: declarations.json
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: declarations.json
 - name: decode
   record: manual.changelog.unreleased
   section: changes-2026-11-24
@@ -7173,6 +7181,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: borrowed-observations
   declaration: native-read-storage
+- name: native-reconciliation.json
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: native-reconciliation.json
 - name: native-socket-address
   record: std.networking.operations
   section: native-transport
@@ -11864,6 +11876,10 @@ symbols:
 - name: terrane-dependencies.lock
   record: tool.packages.command-line
   section: fetch
+  declaration: terrane-dependencies.lock
+- name: terrane-dependencies.lock
+  record: tool.packages.command-line
+  section: shared-cache
   declaration: terrane-dependencies.lock
 - name: terrane-dependencies.lock
   record: tool.packages.rust-dependencies

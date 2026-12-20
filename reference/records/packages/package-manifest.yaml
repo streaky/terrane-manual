@@ -437,7 +437,10 @@ documentation:
             Loads of a verified Git or archive package reuse a normalized tree in the
             [[tool.packages.command-line#shared-cache|user cache]] by its full source
             digest. Other projects with the same pin can reuse it offline. Hits are rehashed
-            before use. An edited local path dependency is read directly.
+            before use. Building a tool exported by the package leaves that tree unchanged.
+            A damaged download can be replaced only after all users of that tree, including
+            retained editor snapshots, release it. An edited local path dependency is read
+            directly.
 
             Each library source unit retains its own manifest's `prelude` setting.
             Reflection, executor, capability and panic profile, build toolchain, and testing

@@ -119,6 +119,18 @@ documentation:
             backend validation. Test harnesses and application executables cannot share that
             cache. Cargo keeps the final outputs under `.trn/cache/target` and reusable
             intermediates in the [[tool.packages.command-line#shared-cache|user cache]].
+            Cargo locks a build directory through linking. Native and Rustdoc builds prefer
+            the first idle directory for the same compatible inputs. Only overlapping builds
+            allocate additional directories, up to eight per key. This can duplicate
+            dependency work during contention; further builds wait for the primary
+            directory. Idle directories are eligible for normal cache collection.
+
+            Buildable consumer tools keep their mutable host crate and target together in
+            the locked tool entry, separate from a verified dependency's source tree. The
+            provider's Cargo configuration still applies. The compiler opens a verified
+            executable by content identity before releasing the build lock. Invocations can
+            overlap and do not block rebuilds or cache collection.
+
             Terrane does not create a workspace directory for each source revision.
             Recognized legacy hash-named generated workspaces are removed during the
             cutover.
