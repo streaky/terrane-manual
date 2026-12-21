@@ -968,7 +968,10 @@ documentation:
               rejects changes to unopened targets during preview. Bursts of edits share a
               queue position, and zero-wait batches report a busy server rather than waiting
               behind other searches. Status and cancellation stay available while requests
-              wait for analysis.
+              wait for analysis. Definitions and references remain available for resolved
+              names despite unrelated source errors. Check batch completeness before
+              assuming a search found every use. Independent packages can prepare in
+              parallel. Code actions are disabled; use Format Document for formatting.
   see-also:
     - manual.changelog
     - lang.types.references

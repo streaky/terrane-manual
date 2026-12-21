@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: d1e98dc24e00c3ae2aacfd154f3eb51de5087810fe76cea0d907347df220c833
+  input-sha256: da6333c7a47e2ff4d5b37cc932f84bc88208f70d4985038910f6ffe8edd1890c
 format: 1
 generated: true
 diagnostics:
@@ -962,68 +962,68 @@ diagnostics:
   - declaration has no resolvable name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 365
+    line: 382
 - code: S2005
   messages:
   - duplicate program-global declaration `{}`; first declared in {} at source {} offset {}
   - duplicate test identity `{}::{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 345
+    line: 362
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 448
+    line: 465
 - code: S2006
   messages:
   - malformed import
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 492
+    line: 509
 - code: S2007
   messages:
   - namespace path escapes above root
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 504
+    line: 521
 - code: S2008
   messages:
   - import has no name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 522
+    line: 539
 - code: S2009
   messages:
   - unresolved name `{}` in `{}`
   - unknown namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 651
+    line: 668
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 661
+    line: 678
 - code: S2010
   messages:
   - name `{}` is inaccessible
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 626
+    line: 643
 - code: S2011
   messages:
   - object import collides on `{name}`; use an `as` alias
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 688
+    line: 705
 - code: S2012
   messages:
   - duplicate binding `{name}` in the same lexical scope
   - duplicate binding `{}` in the same lexical scope
   sources:
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 213
+    line: 254
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 298
+    line: 339
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 415
+    line: 456
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 663
+    line: 704
 - code: S2013
   messages:
   - unresolved name `{name}`
@@ -1085,7 +1085,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
     line: 5825
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 535
+    line: 576
 - code: S2022
   messages:
   - constant binding `{name}` cannot be reassigned
@@ -1097,9 +1097,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/bindings.rs
     line: 75
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 494
+    line: 535
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 523
+    line: 564
 - code: S2023
   messages:
   - binding `{}` cannot reference itself in its initializer
@@ -1119,7 +1119,7 @@ diagnostics:
   - namespace variable `{}` cannot be public
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 393
+    line: 410
 - code: S2026
   messages:
   - namespace variable `{name}` cannot cross a function boundary
@@ -1177,7 +1177,7 @@ diagnostics:
   - namespace-wide dependency imports are not implemented; import dependency objects explicitly
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 571
+    line: 588
 - code: S2050
   messages: []
   sources:
@@ -1199,7 +1199,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/compiler.rs
     line: 1226
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 448
+    line: 465
 - code: S2053
   messages:
   - test-only namespace `{}` is unavailable to production sources
@@ -1272,7 +1272,7 @@ diagnostics:
   - an explicit import alias must differ from the imported name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 546
+    line: 563
 - code: S2110
   messages:
   - ",\n        "
@@ -1467,9 +1467,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/collections.rs
     line: 803
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 190
+    line: 196
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 205
+    line: 211
   - path: crates/terrane-compiler/src/semantics/source_associated.rs
     line: 252
   - path: crates/terrane-compiler/src/semantics/types.rs
@@ -1674,7 +1674,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/expressions.rs
     line: 1167
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 170
+    line: 176
   - path: crates/terrane-compiler/src/semantics/objects.rs
     line: 468
   - path: crates/terrane-compiler/src/semantics/objects.rs
@@ -1828,25 +1828,25 @@ diagnostics:
   - bare `throw` is only valid inside a catch clause
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1422
+    line: 1470
 - code: T0021
   messages:
   - thrown values must implement `throwable`
   - '`{name}` is not a throwable descriptor'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1478
+    line: 1526
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1534
+    line: 1582
 - code: T0022
   messages:
   - catch-all clause is unreachable
   - catch descriptor `{name}` is unreachable
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1502
+    line: 1550
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1543
+    line: 1591
 - code: T0023
   messages:
   - '`.{member_name}` requires exactly {} argument{}'
@@ -3338,7 +3338,7 @@ diagnostics:
   - awaited destructors require the threaded executor
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1226
+    line: 1267
 - code: T0139
   messages:
   - mutating callback parameter `{}` requires a mutable native reference; the selected callback supplies
@@ -3659,7 +3659,7 @@ diagnostics:
   - required field `{field}` must be initialized exactly once during construction
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1265
+    line: 1316
   - path: crates/terrane-compiler/src/semantics/initialization.rs
     line: 261
   - path: crates/terrane-compiler/src/semantics/initialization.rs
@@ -3813,9 +3813,9 @@ diagnostics:
   - namespace-wide import leaves declared `{name}` from `{}` in place instead of `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 701
-  - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 718
+  - path: crates/terrane-compiler/src/semantics/namespaces.rs
+    line: 735
 - code: W4005
   messages:
   - function `{}` is never referenced

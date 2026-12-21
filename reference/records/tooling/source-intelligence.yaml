@@ -96,11 +96,12 @@ documentation:
         - type: markdown
           markdown: |-
             Start with `analysis-status` on a semantic snapshot. A ready graph can still
-            contain an unresolved selection. A blocked graph reports its diagnostic; fix the
-            input rather than repeating the query. Use `batch-query` to ask for definitions
-            and references together, with diagnostics once per file. Supply up to 256
-            labelled positions in the same snapshot. Check each result's error and
-            completeness before treating an empty reference list as evidence of no uses.
+            contain an unresolved selection. A blocked graph reports its diagnostic, but you
+            can still navigate names whose bindings are known in the current source. Use
+            `batch-query` to ask for definitions and references together, with diagnostics
+            once per file. Supply up to 256 labelled positions in the same snapshot. Check
+            each result's error and completeness before treating an empty reference list as
+            evidence of no uses.
         - type: example
           id: source-intelligence-batch-query
           title: One request after opening a semantic snapshot
@@ -252,8 +253,9 @@ documentation:
           markdown: |-
             The language server stores compiler snapshot IDs for open documents and uses the
             shared engine for diagnostics, semantic hover, definitions, references,
-            implementations, identity-safe rename, document symbols, formatting, and source
-            code actions. Ordinary open/change analysis does not compile generated Rust. The
+            implementations, identity-safe rename, document symbols and formatting. Code
+            actions are disabled. Use Format Document for formatting and make other edits
+            directly. Ordinary open/change analysis does not compile generated Rust. The
             custom `terrane/generatedRust` request lazily opens a short-lived generated
             snapshot from the current package and editor overlays, exposes source
             associations with the corresponding rendered Rust text, and closes it before
@@ -279,16 +281,23 @@ documentation:
             missing semantic results are not silent. The diagnostic identifies the blocking
             source and error, which may be in a dependency or generated unit rather than an
             open editor. Diagnostics for the affected documents are refreshed as the shared
-            package snapshot changes.
+            package snapshot changes. Go to Definition and Find References can still return
+            locations from intact declarations, imports and lexical scopes, including in a
+            package using the broken dependency. No previous version or text search is
+            substituted. Reference lists may be partial: use `terrane/batchQuery` and check
+            `complete` before concluding that these are all the uses. An incomplete search
+            with no known uses does not establish zero references. Rename still requires
+            successful analysis.
 
-            By default, blocked definition, implementation and reference requests return
-            `null`. Editors such as VS Code can request definitions while you type; the
-            published diagnostics explain the blocker without repeated error notifications.
-            Clients that need the reason in the response can set the initialization option
-            `reportNavigationErrors` to `true`. They receive `RequestFailed` (`-32803`) with
-            the blocking diagnostic, or `invalid-analysis` when no error diagnostic is
-            available. Tooling failures without a blocking diagnostic report their own code
-            and message rather than claiming the document changed.
+            When a blocker prevents an answer, definition, implementation and reference
+            requests return `null` by default. Editors can request definitions as you type;
+            the published diagnostics explain the blocker without repeated error
+            notifications. Clients that need the reason in the response can set the
+            initialization option `reportNavigationErrors` to `true`. They receive
+            `RequestFailed` (`-32803`) with the blocking diagnostic, or `invalid-analysis`
+            when no error diagnostic is available. Tooling failures without a blocking
+            diagnostic report their own code and message rather than claiming the document
+            changed.
 
             For a slow request, `terrane/analysisStatus` with a `textDocument` reports
             preparation, stale input, blockers, failures and active searches without
@@ -296,13 +305,15 @@ documentation:
             document as its package context. Set `waitMs` to zero to start or join
             preparation without waiting. A pending response has status rather than answers.
             Edits to a queued document keep its place and replace the text to analyze.
-            Requests waiting for the previous text stop waiting when the document changes or
-            closes. An unversioned batch can return pending status for the new text.
-            Work-done tokens report phases on long searches. The server reserves transport
-            capacity for status, cancellation and zero-wait batches. Even with a ready
-            snapshot, a zero-wait batch returns `Server busy` (`-32000`) rather than waiting
-            for a query worker. Let outstanding work finish before retrying. An obsolete
-            anchor version returns `ContentModified` even during preparation.
+            Independent packages can prepare concurrently. Large reference searches can also
+            divide the source files among workers within a single request. Requests waiting
+            for the previous text stop waiting when the document changes or closes. An
+            unversioned batch can return pending status for the new text. Work-done tokens
+            report phases on long searches. The server reserves transport capacity for
+            status, cancellation and zero-wait batches. Even with a ready snapshot, a
+            zero-wait batch returns `Server busy` (`-32000`) rather than waiting for a query
+            worker. Let outstanding work finish before retrying. An obsolete anchor version
+            returns `ContentModified` even during preparation.
 
             The standard incoming and outgoing call hierarchy retains the originating
             package when following a dependency. Incoming calls and `terrane/changeImpact`
