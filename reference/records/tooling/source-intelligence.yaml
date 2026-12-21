@@ -283,11 +283,13 @@ documentation:
             open editor. Diagnostics for the affected documents are refreshed as the shared
             package snapshot changes. Go to Definition and Find References can still return
             locations from intact declarations, imports and lexical scopes, including in a
-            package using the broken dependency. No previous version or text search is
-            substituted. Reference lists may be partial: use `terrane/batchQuery` and check
-            `complete` before concluding that these are all the uses. An incomplete search
-            with no known uses does not establish zero references. Rename still requires
-            successful analysis.
+            package using the broken dependency. A damaged declaration or import won't
+            redirect a use to an outer name. When a package needs generated declarations and
+            its consumers couldn't run successfully, navigation waits for a valid graph. No
+            previous version or text search is substituted. Reference lists may be partial:
+            use `terrane/batchQuery` and check `complete` before concluding that these are
+            all the uses. An incomplete search with no known uses does not establish zero
+            references. Rename still requires successful analysis.
 
             When a blocker prevents an answer, definition, implementation and reference
             requests return `null` by default. Editors can request definitions as you type;

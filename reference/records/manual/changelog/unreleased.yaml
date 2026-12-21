@@ -969,7 +969,8 @@ documentation:
               queue position, and zero-wait batches report a busy server rather than waiting
               behind other searches. Status and cancellation stay available while requests
               wait for analysis. Definitions and references remain available for resolved
-              names despite unrelated source errors. Check batch completeness before
+              names despite unrelated source errors. An incomplete declaration or import no
+              longer redirects navigation to an outer name. Check batch completeness before
               assuming a search found every use. Independent packages can prepare in
               parallel. Code actions are disabled; use Format Document for formatting.
   see-also:
