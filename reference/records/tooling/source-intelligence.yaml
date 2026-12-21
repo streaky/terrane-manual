@@ -276,6 +276,20 @@ documentation:
             navigation results. The same isolation applies to tests and production files.
             See [[tool.build-time-tools#editor-preparation-and-trust]].
 
+            Each server reads `lsp.memory-limit` from `~/.terrane/config.yaml` at startup.
+            The default is `16GiB` (`16G` also works). See the
+            [[tool.packages.command-line#shared-cache|configuration example]]. An invalid
+            limit reports a warning and uses the default.
+
+            This is a soft target for active heap memory, not a cap on process size. Above
+            it, the server releases idle package analyses, starting with stale and least
+            recently used ones. It keeps unsaved buffers and active requests. A large
+            analysis can exceed the target, and released memory may take time to return to
+            the system. A smaller target can mean more work when switching packages.
+            `terrane/analysisStatus` reports `evicted: true` for a released analysis. The
+            next navigation request rebuilds it on demand. If an old call hierarchy item
+            returns `ContentModified`, prepare the hierarchy again.
+
             When an error elsewhere prevents package analysis, the language server reports
             `Package analysis blocked by an error in …` in affected open documents so
             missing semantic results are not silent. The diagnostic identifies the blocking

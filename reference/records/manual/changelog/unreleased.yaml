@@ -973,6 +973,16 @@ documentation:
               longer redirects navigation to an outer name. Check batch completeness before
               assuming a search found every use. Independent packages can prepare in
               parallel. Code actions are disabled; use Format Document for formatting.
+    - id: changes-2026-12-21
+      title: "2026-12-21"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Improved — language server memory use.** The
+              [[tool.source-intelligence#language-server|server]] shares more work across
+              packages and releases idle analyses above a per-process memory target. Set
+              `lsp.memory-limit` in `~/.terrane/config.yaml` to change the `16GiB` default,
+              then restart the server. Unsaved edits are preserved.
   see-also:
     - manual.changelog
     - lang.types.references
