@@ -197,8 +197,9 @@ documentation:
           markdown: |-
             `lsp.memory-limit` applies separately to each
             [[tool.source-intelligence#language-server|language server]], not the shared
-            disk cache. The two limits are independent. Use positive integers with `B`,
-            `KiB`, `MiB` or `GiB` for sizes and `m`, `h` or `d` for times.
+            disk cache. The two limits are independent. Both accept positive integers with
+            `B`, `KiB`, `MiB` or `GiB` for sizes. `G` is another spelling of `GiB`. Use `m`,
+            `h` or `d` for times.
 
             When the cache interval expires, cache startup schedules a background collection
             rather than making a build or editor request scan the cache. The interval
