@@ -147,7 +147,8 @@ documentation:
             projection-cache reuse is reported explicitly.
 
             Packages with declaration consumers first analyze declaration metadata, run the
-            configured consumers, then analyze the expanded sources. Progress labels
+            configured consumers, then analyze the expanded sources. When only file inputs
+            are requested, the initial declaration pass is skipped. Progress labels
             distinguish these passes. Internal timings are nested wall-clock measurements:
             an enclosing phase includes its child phases, so they must not be summed. An
             internal phase reports completion only after its work succeeds.

@@ -98,10 +98,10 @@ documentation:
           markdown: |-
             A declaration consumer is an ordinary executable explicitly selected by a
             package. Its generation rules and additional validation belong to that tool;
-            neither its name nor an annotation activates a compiler-specific generator.
-            Configuration currently requires a non-empty canonical declaration selection
-            even when the tool uses it only as an anchor for file-driven generation.
-            Annotations are not required.
+            neither its name nor an annotation activates a compiler-specific generator. The
+            export determines how declarations are selected. File-only tools need no
+            declaration anchor, and annotations alone never opt a package into running a
+            tool.
         - type: markdown
           markdown: |-
             Terrane executables can use `/core/build/consumer` for the request and response
@@ -132,9 +132,12 @@ documentation:
             - type: markdown
               markdown: |-
                 Alternatively, `command` selects an existing trusted executable. Exactly one of
-                `tool` and `command` is required. Both forms accept string-array `args`, an
-                explicit non-empty selection of canonical `declarations`, and optional
-                declaration-interface file paths in `interfaces`.
+                `tool` and `command` is required. Both forms accept string-array `args` and
+                optional declaration-interface file paths in `interfaces`. Direct commands and
+                string-form exports use an explicit non-empty list of canonical `declarations`.
+                Terrane checks each consumer's selection mode and required settings before
+                analyzing declarations or running any consumer. Unknown declaration names and
+                unavailable types still require declaration metadata to diagnose.
             - type: example
               id: consumer-tool-export
               title: Export a package-owned tool
@@ -179,6 +182,80 @@ documentation:
                 tool, its export is resolved before checking the caller's selectors because the
                 export determines how those selectors are interpreted.
             - type: example
+              id: annotated-export
+              title: Export an annotation-directed tool
+              language: toml
+              mode: illustrative
+              target: null
+              timeout-ms: null
+              source: |-
+                [consumer-tools.generate]
+                path = "consumer/package.toml"
+                selection = "annotated"
+                root-annotation = "/example/annotations::application"
+                branch-annotations = ["/example/annotations::mount"]
+                member-annotations = ["/example/annotations::handler"]
+                descriptor-annotations = ["/example/annotations::response"]
+                opaque-types = ["/example/framework::context"]
+              response: null
+              diagnostic: null
+              markdown: |-
+                The export describes canonical annotation and type identities, not HTTP-specific
+                compiler behavior. A caller omitting `declarations` selects the one class marked
+                with the root annotation in its own source. Missing or multiple roots diagnose;
+                dependency declarations cannot nominate the root. A caller may instead set
+                `root = "/app::server"` to choose a particular marked class. The request's
+                `roots` identifies the selected root.
+
+                A branch method leads to other router classes through its result. The result
+                must contain a class, directly or inside an optional, list, or map. A scalar or
+                interface alone produces `S2060` naming the method. The tool can impose stricter
+                rules, such as requiring a single non-optional class.
+
+                A router contributes its directly declared branch and member methods. If a base
+                class or used trait supplies an effective method with either marker, `S2060`
+                names the method and receiver. A declaration record names its original owner,
+                not the receiver on which a tool should mount it. Override the method on the
+                receiver and apply the desired annotation there. An unmarked override does not
+                inherit the annotation.
+
+                Parameters of both kinds of method, results of member methods, and class
+                descriptors in the configured annotations identify models. A method with both
+                markers contributes its result as both router and model. Selection follows
+                public instance fields of models recursively, retaining field origins. A
+                router's state is followed only if that class is also reached as a model.
+                Configured opaque types stop model traversal, not routing. Unmarked methods and
+                unrelated annotated classes add no declarations. Shared declarations appear
+                once. Canonical identities resolve aliases, and dependency visibility applies,
+                including for source-free interfaces.
+
+                Supplying explicit `declarations` instead selects exactly those identities,
+                without `roots`, automatic discovery or graph expansion. The `root` setting is
+                valid only for automatic `annotated` selection and cannot be combined with
+                `declarations`.
+            - type: example
+              id: file-only-export
+              title: Export a file-only tool
+              language: toml
+              mode: illustrative
+              target: null
+              timeout-ms: null
+              source: |-
+                [consumer-tools.compile-files]
+                path = "consumer/package.toml"
+                selection = "files"
+              response: null
+              diagnostic: null
+              markdown: |-
+                The caller explicitly selects this export in `[consumers.<id>]` but may omit
+                `declarations` to receive an empty declaration list. Supplying a non-empty list
+                instead selects exactly those records. The tool owns its file inputs and their
+                freshness; selecting a file-only export does not run it implicitly for dependent
+                packages. If every consumer is file-only and omits selectors, generation runs
+                before declaration analysis. Authored signatures can use types these tools
+                generate. In a mixed build, the declaration consumers still require an initial
+                pass over the authored declarations before any generated units are available.
+            - type: example
               id: consumer-tool-selection
               title: Select a dependency tool
               language: toml
@@ -212,15 +289,19 @@ documentation:
                 [[lang.declarations.annotations#docs-and-metadata]]. A tool chooses which of
                 these inputs affect its result.
 
-                For class-graph selection the request also includes `roots` (explicit class
-                identities in manifest order). Field summaries carry `type_shape`, so tools can
-                distinguish an optional list from a list of optional values and resolve class
-                references by canonical identity even when the application imported an alias.
-                The shape uses `element` for optional/list, `key` and `value` for map,
-                `identity` for class, `name` for scalar, and `kind: other` for types outside
-                this traversal. A graph cannot recover these relationships from display text in
-                an older interface. Regenerate that interface if a selected model needs it;
-                exact selection does not require this extra metadata.
+                Class-graph and annotation-directed requests include `roots` identifying the
+                selected classes. Class field summaries carry `type_shape`; callable declaration
+                signatures carry `result_shape` and each parameter's `type_shape`. These shapes
+                let tools distinguish an optional list from a list of optional values and
+                resolve class references by canonical identity even when the application
+                imported an alias. The common shape vocabulary uses `element` for optional/list,
+                `key` and `value` for map, `identity` for class, `name` for scalar, and
+                `kind: other` for types outside this traversal. Class
+                `contracts.inherited_methods` links effective annotated implementations to their
+                declaration spans through `origin`; it does not copy annotations onto the class.
+                Graph traversal cannot recover missing relationships from display text.
+                Regenerate an older interface if selection needs missing shapes or inherited
+                method origins; exact selection does not require them.
 
                 Documentation consumers receive the compiler's normalized text and its raw body
                 span, not a parsed Markdown document. They can display the text as-is or
@@ -228,10 +309,11 @@ documentation:
                 of the source file in the request.
             - type: markdown
               markdown: |-
-                File-driven consumers may use a declaration such as the application's canonical
-                `main` only as a selection anchor, then read their own template, schema,
-                grammar, or resource inputs. Such tools do not need annotation metadata or
-                runtime reflection storage.
+                File-driven consumers can select a `files` export without selecting a
+                declaration. Such tools read their own template, schema, grammar, or resource
+                inputs and do not need annotation metadata or runtime reflection storage.
+                Existing exact-selection tools can continue to use a canonical declaration as an
+                anchor.
             - type: example
               id: declaration-interface-export
               title: Export metadata without executing consumers

@@ -983,6 +983,20 @@ documentation:
               packages and releases idle analyses above a per-process memory target. Set
               `lsp.memory-limit` in `~/.terrane/config.yaml` to change the `16GiB` default,
               then restart the server. Unsaved edits are preserved.
+    - id: changes-2026-12-23
+      title: "2026-12-23"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Added —
+              [[tool.build-time-tools#selecting-and-building-tools|build-time tool selection]].**
+              An `annotated` export can discover a marked application class and follow
+              annotated methods and model fields. Set `root` to choose between marked
+              classes. A `files` export needs no dummy declaration and can generate types
+              used in authored signatures when all consumers are file-only. Both modes still
+              accept explicit lists for exact selection. Callable signatures now expose
+              parameter `type_shape` and `result_shape` for results. Regenerate older
+              interfaces if automatic selection reports missing metadata.
   see-also:
     - manual.changelog
     - lang.types.references

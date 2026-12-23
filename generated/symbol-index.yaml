@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 7a1aa0bb39c2647b3d1d43377d83900a846c4e7dc03d1ec14dedf5ad61ba09a8
+  input-sha256: 564dc113c488bd4da78c913912faf98c1b48eedd488ab2a1e895be175bf25a65
 format: 1
 generated: true
 symbols:
@@ -616,6 +616,10 @@ symbols:
   record: lang.types.unions
   section: unions
   declaration: and
+- name: annotated
+  record: manual.changelog.unreleased
+  section: changes-2026-12-23
+  declaration: annotated
 - name: annotation
   record: manual.changelog.unreleased
   section: changes-2026-11-20
@@ -2339,10 +2343,30 @@ symbols:
   record: tool.packages.package-manifest
   section: fields
   declaration: consumer-tools.<name>
+- name: consumer-tools.<name>.branch-annotations
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumer-tools.<name>.branch-annotations
+- name: consumer-tools.<name>.descriptor-annotations
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumer-tools.<name>.descriptor-annotations
+- name: consumer-tools.<name>.member-annotations
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumer-tools.<name>.member-annotations
+- name: consumer-tools.<name>.opaque-types
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumer-tools.<name>.opaque-types
 - name: consumer-tools.<name>.path
   record: tool.packages.package-manifest
   section: fields
   declaration: consumer-tools.<name>.path
+- name: consumer-tools.<name>.root-annotation
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumer-tools.<name>.root-annotation
 - name: consumer-tools.<name>.selection
   record: tool.packages.package-manifest
   section: fields
@@ -2383,6 +2407,10 @@ symbols:
   record: tool.packages.package-manifest
   section: fields
   declaration: consumers.<id>.interfaces
+- name: consumers.<id>.root
+  record: tool.packages.package-manifest
+  section: fields
+  declaration: consumers.<id>.root
 - name: consumers.<id>.tool
   record: tool.packages.package-manifest
   section: fields
@@ -4048,6 +4076,10 @@ symbols:
   record: std.filesystem
   section: handles
   declaration: file-write.completed
+- name: files
+  record: manual.changelog.unreleased
+  section: changes-2026-12-23
+  declaration: files
 - name: filesystem
   record: std.filesystem
   section: authority
@@ -9537,6 +9569,10 @@ symbols:
   record: internals.projection.resolution
   section: destination-results
   declaration: result::Result
+- name: result_shape
+  record: manual.changelog.unreleased
+  section: changes-2026-12-23
+  declaration: result_shape
 - name: resume
   record: std.streams
   section: byte-text-streams
@@ -9601,6 +9637,10 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: compiler-synopsis
   declaration: function right int throws negative-shift-count; value int, count int
+- name: root
+  record: manual.changelog.unreleased
+  section: changes-2026-12-23
+  declaration: root
 - name: round
   record: lang.numerics.conversion
   section: declared-family
@@ -12969,6 +13009,10 @@ symbols:
   record: internals.projection.resolution
   section: public-paths
   declaration: Type::member
+- name: type_shape
+  record: manual.changelog.unreleased
+  section: changes-2026-12-23
+  declaration: type_shape
 - name: typed
   record: book.namespaces-imports-and-packages
   section: organizing-the-source-tree

@@ -264,10 +264,35 @@ documentation:
               repeatability: once per exported tool
               example: path = "consumer/package.toml"
             - path: consumer-tools.<name>.selection
-              type: declaration selection mode
+              type: exact, class-graph, annotated, or files
               default: exact
               repeatability: once per exported tool
               example: selection = "class-graph"
+            - path: consumer-tools.<name>.root-annotation
+              type: canonical annotation identity
+              default: required only for annotated selection
+              repeatability: once per annotated export
+              example: root-annotation = "/example/annotations::application"
+            - path: consumer-tools.<name>.branch-annotations
+              type: array of distinct canonical annotation identities
+              default: "[]"
+              repeatability: once per annotated export
+              example: branch-annotations = ["/example/annotations::mount"]
+            - path: consumer-tools.<name>.member-annotations
+              type: array of distinct canonical annotation identities
+              default: "[]"
+              repeatability: once per annotated export
+              example: member-annotations = ["/example/annotations::handler"]
+            - path: consumer-tools.<name>.descriptor-annotations
+              type: array of distinct canonical annotation identities
+              default: "[]"
+              repeatability: once per annotated export
+              example: descriptor-annotations = ["/example/annotations::response"]
+            - path: consumer-tools.<name>.opaque-types
+              type: array of distinct canonical type identities
+              default: "[]"
+              repeatability: once per annotated export
+              example: opaque-types = ["/example/framework::context"]
             - path: consumers.<id>.tool
               type: canonical dependency tool identity
               default: exactly one of tool or command
@@ -285,9 +310,14 @@ documentation:
               example: args = ["--mode", "schema"]
             - path: consumers.<id>.declarations
               type: non-empty array of canonical declaration identities
-              default: required
+              default: required except for annotated or files exports
               repeatability: once per consumer
               example: declarations = ["/app::model"]
+            - path: consumers.<id>.root
+              type: marked application class identity, only for annotated selection without declarations
+              default: discover the unique marked class
+              repeatability: once per consumer
+              example: root = "/app::server"
             - path: consumers.<id>.interfaces
               type: array of declaration-interface file paths
               default: "[]"
