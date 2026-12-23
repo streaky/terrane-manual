@@ -83,6 +83,10 @@ class DiagnosticInventoryTests(unittest.TestCase):
             (source / "tests.rs").write_text(
                 'const TEST_FILE: &str = "L6789";\n', encoding="utf-8"
             )
+            (source / "graph_tests.rs").write_text(
+                'assert_eq!(error.code, "L1234"); assert!(message.contains("/published::router"));\n',
+                encoding="utf-8",
+            )
             (source / "tests").mkdir()
             (source / "tests" / "fixture.rs").write_text(
                 'const TEST_DIR: &str = "L7890";\n', encoding="utf-8"

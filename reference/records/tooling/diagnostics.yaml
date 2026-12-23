@@ -38,11 +38,12 @@ documentation:
             limitation. If a generated entry has no authored guide yet, treat its message
             and source location as lookup data—not as a new language rule.
 
-            Extraction excludes `tests.rs`, `tests/` directories beneath the compiler source
-            root, and conventional `#[cfg(test)]` modules. It is a static lookup, not a Rust
-            macro expander or a general conditional-compilation evaluator. Message
-            extraction uses a nearby-string heuristic, so it can miss alternate message
-            branches; source locations remain the authority for exact behavior.
+            Extraction excludes `tests.rs`, `*_tests.rs`, `tests/` directories beneath the
+            compiler source root, and conventional `#[cfg(test)]` modules. It is a static
+            lookup, not a Rust macro expander or a general conditional-compilation
+            evaluator. Message extraction uses a nearby-string heuristic, so it can miss
+            alternate message branches; source locations remain the authority for exact
+            behavior.
     - id: opt-in-checks
       title: Opt-in compilation checks
       blocks:

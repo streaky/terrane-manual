@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 88a999b9b6d5856100db95fe44e5665beb3276c1e2ff63474860da81f13e186a
+  input-sha256: b6a84a7eb9f0649d42cdb918ffb3e296931ecfed32e0adb99ac865bf1573c77e
 format: 1
 generated: true
 diagnostics:
@@ -1052,7 +1052,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
     line: 888
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 934
+    line: 945
 - code: S2018
   messages:
   - compiler-owned declaration `{text}` is not kebab-case
@@ -1190,14 +1190,14 @@ diagnostics:
   - test function `{}` must be parameterless and return `none`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1385
+    line: 1381
 - code: S2052
   messages:
   - duplicate test identity `{}`
   - " },\n            if test_identity {\n                format!(\n                    "
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1237
+    line: 1233
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
     line: 465
 - code: S2053
@@ -1388,9 +1388,9 @@ diagnostics:
   - generated Rust `{}` is not canonical
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1613
+    line: 1609
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1642
+    line: 1638
 - code: S9005
   messages:
   - this is an internal compiler defect; report the source program and compiler version
@@ -1777,27 +1777,27 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/contracts.rs
     line: 267
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 485
+    line: 496
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 540
+    line: 551
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 550
+    line: 561
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 564
+    line: 575
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 570
+    line: 581
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 578
+    line: 589
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 585
+    line: 596
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 592
+    line: 603
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 624
+    line: 635
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 632
+    line: 643
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 641
+    line: 652
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
     line: 881
 - code: T0017
@@ -3297,7 +3297,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/collections.rs
     line: 1932
   - path: crates/terrane-compiler/src/semantics/model.rs
-    line: 518
+    line: 529
   - path: crates/terrane-compiler/src/semantics/ownership/exclusive_loans.rs
     line: 500
   - path: crates/terrane-compiler/src/semantics/ownership.rs
@@ -3437,7 +3437,6 @@ diagnostics:
   - assignment through a mutable reference requires a payload value, not a new reference
   - call arguments contain overlapping places while one requires an exclusive mutable reference
   - cannot access owner `{owner_name}` while a captured reference is live
-  - '{call}: {failure:?}'
   - cannot access this place while an earlier argument or receiver holds a conflicting borrow
   - cannot access a value while an earlier call argument borrows it exclusively
   - cannot access owner `{owner_name}` while an exclusive mutable reference is live
@@ -3448,8 +3447,6 @@ diagnostics:
     line: 2312
   - path: crates/terrane-compiler/src/semantics/ownership/callable_captures.rs
     line: 189
-  - path: crates/terrane-compiler/src/semantics/ownership/evaluation_tests.rs
-    line: 176
   - path: crates/terrane-compiler/src/semantics/ownership/exclusive_loans.rs
     line: 470
   - path: crates/terrane-compiler/src/semantics/ownership.rs

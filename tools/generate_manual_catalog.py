@@ -126,7 +126,7 @@ def diagnostic_source_text(text: str) -> str:
 
 
 def is_test_source(path: Path) -> bool:
-    return path.name == "tests.rs" or "tests" in path.parts
+    return path.name == "tests.rs" or path.name.endswith("_tests.rs") or "tests" in path.parts
 
 
 

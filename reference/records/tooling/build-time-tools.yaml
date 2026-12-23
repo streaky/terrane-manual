@@ -214,10 +214,11 @@ documentation:
 
                 A router contributes its directly declared branch and member methods. If a base
                 class or used trait supplies an effective method with either marker, `S2060`
-                names the method and receiver. A declaration record names its original owner,
-                not the receiver on which a tool should mount it. Override the method on the
-                receiver and apply the desired annotation there. An unmarked override does not
-                inherit the annotation.
+                names the method and receiver. For a public method supplied by a private
+                dependency class or trait, it names only the receiver. A declaration record
+                names its original owner, not the receiver on which a tool should mount it.
+                Override the method on the receiver and apply the desired annotation there. An
+                unmarked override does not inherit the annotation.
 
                 Parameters of both kinds of method, results of member methods, and class
                 descriptors in the configured annotations identify models. A method with both
@@ -298,10 +299,16 @@ documentation:
                 `key` and `value` for map, `identity` for class, `name` for scalar, and
                 `kind: other` for types outside this traversal. Class
                 `contracts.inherited_methods` links effective annotated implementations to their
-                declaration spans through `origin`; it does not copy annotations onto the class.
+                declaration spans through `origin`. When a public method's declaring type is
+                private in a dependency, the link contains only `annotation_identities` for
+                matching the tool's policy, not a method name, origin or annotation values. A
+                private base is shown as `"<private>"` in `contracts.base`, not `null`: the
+                class is still derived. These links do not annotate the receiver.
+
                 Graph traversal cannot recover missing relationships from display text.
-                Regenerate an older interface if selection needs missing shapes or inherited
-                method origins; exact selection does not require them.
+                Regenerate older interfaces that omit hidden implementations or lack required
+                shape or inherited method metadata. Exact selection does not require these
+                links.
 
                 Documentation consumers receive the compiler's normalized text and its raw body
                 span, not a parsed Markdown document. They can display the text as-is or
