@@ -29,10 +29,9 @@ documentation:
         - type: markdown
           markdown: |-
             Terrane uses one lookup view for names. Imports, lexical bindings, namespace
-            declarations, program globals, and prelude names do not occupy separate ordinary
-            and object-form tables. Lookup proceeds through lexical scope, the applicable
-            namespace tiers, program-global bindings, `/core/types`, and the prelude. A
-            nearer binding shadows a farther one.
+            declarations, and prelude names do not occupy separate ordinary and object-form
+            tables. Lookup proceeds through lexical scope, the applicable namespace tiers,
+            `/core/types`, and the prelude. A nearer binding shadows a farther one.
 
             Imports bind ordinary names directly in the importing scope. Renaming occurs at
             import time:
@@ -66,16 +65,14 @@ documentation:
             second symbol space.
 
             From a function body, namespace-level lookup can provide constants, constructs,
-            imported names, functions, types, and explicit `global` bindings. It cannot
-            provide namespace-local variables. A namespace-local variable is available only
-            to namespace-level declarations in its own namespace, not to that namespace’s
-            function bodies, descendant namespaces, or importers. Mutable state crosses a
-            function boundary through an explicit `global`, a parameter, or a return value.
-            Applying `public` to a namespace-local variable is rejected.
-
-            Plain top-level assignment creates a namespace-local variable, including in the
-            root namespace. `global` creates or replaces a program-global identity without
-            erasing the declaration’s lexical provenance or visibility.
+            imported names, functions, and types, but not namespace-local variables. Public
+            namespace constants are accessible to descendant namespaces without imports;
+            private constants are confined to their declaring namespace. Namespace-local
+            variables are available only to namespace-level declarations in their own
+            namespace. Mutable state crosses a function boundary through a parameter or a
+            return value. Applying `public` to a namespace-local variable is rejected. Plain
+            top-level assignment creates a namespace-local variable, including in the root
+            namespace.
 
             Within a lexical scope, a declaration may replace an earlier binding in source
             order, and its initializer resolves against the earlier binding. After the

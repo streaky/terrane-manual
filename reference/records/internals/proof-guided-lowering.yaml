@@ -196,8 +196,8 @@ documentation:
           markdown: |-
             Lowering may coalesce an `if`/`else` only when both branches assign to the same
             ordinary local fixed-width integer, the condition is pure, and the target is
-            neither global, projected, referenced, nor aliased through an uncertain
-            representation.
+            neither namespace storage, projected, referenced, nor aliased through an
+            uncertain representation.
 
             One branch must be an affine expression over that binding and contextual integer
             literals using only `+`, `-`, and `*`. Exact interval analysis constrains every
@@ -413,9 +413,9 @@ documentation:
             shapes would require an additional canonical effect/lifetime proof; they are
             current precision limits, not a promise that such optimisations are unsafe.
 
-            Global, captured, weak, temporary, native, guard-backed and otherwise unproved
-            owners retain independently owned staging. Complex receiver projections and
-            unknown continuations likewise keep the clone-based lowering. This fallback
+            Namespace, captured, weak, temporary, native, guard-backed and otherwise
+            unproved owners retain independently owned staging. Complex receiver projections
+            and unknown continuations likewise keep the clone-based lowering. This fallback
             preserves the already-selected identity if later evaluation replaces or consumes
             another handle. Availability-aware storage reads and existing guard release
             boundaries remain unchanged. This optimisation neither weakens source sharing

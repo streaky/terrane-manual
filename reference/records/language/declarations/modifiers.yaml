@@ -70,11 +70,9 @@ documentation:
             group; this does not permit a trailing comma in the clause itself.
 
             After a modifier not followed by a comma, parsing resumes with the declaration.
-            A comma always requires another modifier: in `with scoped-access, global x = 1`,
-            `global` occupies the modifier position and is rejected. Structural words such
-            as `global` and `constant` are not modifiers. Modifier names in this grammar are
-            single identifiers; use selective imports and aliases to select an object from
-            another namespace.
+            A comma always requires another modifier. Structural words such as `constant`
+            are not modifiers. Modifier names in this grammar are single identifiers; use
+            selective imports and aliases to select an object from another namespace.
 
             Region syntax has two separate parenthesized parts: the acquisition expression
             and the statement body. Grouping the acquisition keeps its call arguments

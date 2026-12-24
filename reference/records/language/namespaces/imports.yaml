@@ -106,11 +106,11 @@ documentation:
             `S2033`.
 
             Before installing a namespace-wide binding, Terrane checks the complete visible
-            chain: enclosing lexical scopes, the current and parent namespaces, program
-            globals, implicit `/core/types` constructs, and the prelude. If the imported
-            name denotes a different object, Terrane emits non-blocking warning `W4004`. An
-            authored top-level declaration in the importing namespace always retains its
-            name, so a conflicting imported object is skipped with `W4004`.
+            chain: enclosing lexical scopes, the current and parent namespaces, implicit
+            `/core/types` constructs, and the prelude. If the imported name denotes a
+            different object, Terrane emits non-blocking warning `W4004`. An authored
+            top-level declaration in the importing namespace always retains its name, so a
+            conflicting imported object is skipped with `W4004`.
 
             Other namespace-wide imports replace one another in source order. Across files,
             source order is determined by normalized relative source path. A replacement

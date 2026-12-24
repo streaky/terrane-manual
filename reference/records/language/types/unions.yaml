@@ -37,18 +37,17 @@ documentation:
             return types.
 
             Current declared storage and callable boundaries do not implement a general
-            heterogeneous scalar-union representation. Parameters, results, fields, globals
-            and enum payloads containing distinct non-`none` scalar alternatives report
-            `T0012`, including nested occurrences, rather than silently selecting the first
-            arm. Use an explicit enum for such boundaries. Local declared and branch-flow
-            unions remain usable for observation, reassignment within declared arms, and
-            narrowing. A proven reaching arm can cross a compatible scalar or generic
-            boundary; a still-mixed value receives a source diagnostic instead of an
-            implicit carrier conversion. Local aliases retain an independent carrier.
-            Assignment between local unions is supported when every reaching source arm is
-            admitted by the destination; a missing arm receives a source diagnostic.
-            Ordinary `T|none` optionals and aliases that normalize to one canonical arm
-            remain supported.
+            heterogeneous scalar-union representation. Parameters, results, fields and enum
+            payloads containing distinct non-`none` scalar alternatives report `T0012`,
+            including nested occurrences, rather than silently selecting the first arm. Use
+            an explicit enum for such boundaries. Local declared and branch-flow unions
+            remain usable for observation, reassignment within declared arms, and narrowing.
+            A proven reaching arm can cross a compatible scalar or generic boundary; a
+            still-mixed value receives a source diagnostic instead of an implicit carrier
+            conversion. Local aliases retain an independent carrier. Assignment between
+            local unions is supported when every reaching source arm is admitted by the
+            destination; a missing arm receives a source diagnostic. Ordinary `T|none`
+            optionals and aliases that normalize to one canonical arm remain supported.
 
             Repeated arms are normalized by canonical semantic identity. Each authored
             duplicate reports warning `W4003`, including duplicates written through

@@ -354,7 +354,8 @@ documentation:
             - **Fixed — unsupported namespace data storage.** Materialized non-scalar
               program-global and namespace data declarations report `T0226` instead of
               leaking undefined storage symbols into generated Rust. Use local objects or
-              parameters; see [[lang.declarations.globals#global-initialization]].
+              parameters; see
+              [[lang.declarations.namespace-initialization#namespace-initialization]].
             - **Added — grouped catch descriptors.** A single catch can list several
               comma-separated throwable types and share one body and optional `as` binding.
               Every alternative is validated, duplicates and unreachable alternatives are
@@ -447,7 +448,7 @@ documentation:
               interface methods report `T0012`. Global update annotations must match the
               declared type, and global reads after updates no longer produce false
               never-read warnings. See [[lang.types.generics]] and
-              [[lang.declarations.globals]].
+              [[lang.declarations.namespace-initialization]].
             - **Fixed — completion and field-transfer consistency.** Finally-only dominating
               rewrites restore usable storage; by-value capture checks cover strings,
               collections, tuples and optionals. Required non-Clone enum fields transfer
@@ -998,6 +999,18 @@ documentation:
               parameter `type_shape` and `result_shape` for results. Regenerate older
               interfaces if automatic selection reports missing metadata or a router
               inherits handlers from a private class or trait.
+    - id: changes-2026-12-24
+      title: "2026-12-24"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Removed — program-global bindings.** `global` is an ordinary identifier, not
+              a declaration qualifier. Pass mutable state through parameters and results, or
+              use a namespace constant for an immutable value. Public namespace constants
+              remain accessible to descendants without imports; function constants remain
+              lexical. Namespace initialization, class statics, thread-local facilities and
+              the prelude are unchanged. Review existing source for changed interpretation;
+              see the migration guide.
   see-also:
     - manual.changelog
     - lang.types.references

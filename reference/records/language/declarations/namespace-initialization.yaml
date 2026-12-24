@@ -1,0 +1,74 @@
+format: 1
+id: lang.declarations.namespace-initialization
+kind: topic
+
+surface: null
+
+lifecycle:
+  status: current
+  stability: experimental
+  since: "0.1"
+  deprecated-since: null
+  removed-in: null
+  replacement: null
+
+documentation:
+  status: complete
+  title: "Namespace initialization"
+  title-style: text
+  summary: >-
+    Namespace initialization follows an explicit dependency graph and diagnoses cycles at compile time.
+  tags:
+    - "names"
+    - "namespace-initialization"
+  sections:
+    - id: namespace-initialization
+      title: "Namespace Initialization"
+      blocks:
+        - type: markdown
+          markdown: |-
+            Namespace initializers form a dependency graph, including reads made directly or
+            through a called function. A cycle reports `S2024` before lowering; an
+            initializer that reads itself reports `S2023`.
+
+            Materialized namespace-level `constant` and ordinary value declarations
+            currently support scalar data only. Object and other non-scalar data
+            declarations are rejected with `T0226`; use a local binding or parameter. Local
+            objects and compiler-resolved descriptor and callable identities are unaffected.
+            Initialization blocks do not add object storage.
+        - type: example
+          id: function-read
+          title: Function-mediated initialization
+          language: terrane
+          mode: run
+          source: |-
+            namespace reference-examples/namespace-initialization
+            constant seed int = 7
+            constant result int = add-one;
+
+            function add-one int;
+                return seed + 1
+
+            function main;
+                print; result
+          response:
+            kind: stdout
+            language: text
+            display: on-run
+            content: "8"
+  see-also: []
+
+provenance:
+  specification:
+    - document: language-scoreboard
+      section: "namespace-initialization"
+  conformance:
+    - namespace-initialization-direct-cycle
+    - namespace-initialization-mediated-cycle
+    - namespace-initialization-function-read
+    - namespace-object-storage-constant
+    - namespace-object-storage-constant-block
+    - namespace-object-storage-nested
+  compiler:
+    - crates/terrane-compiler/src/semantics/ownership.rs
+    - crates/terrane-compiler/src/semantics/bindings.rs

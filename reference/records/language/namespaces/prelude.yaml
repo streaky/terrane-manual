@@ -27,8 +27,7 @@ documentation:
       blocks:
         - type: markdown
           markdown: |-
-            The version-one default prelude consists of exactly eight ordinary
-            program-global bindings:
+            The version-one default prelude consists of exactly eight ordinary bindings:
         - type: example
           id: legacy-fence-001
           title: null
@@ -94,9 +93,9 @@ documentation:
 
         - type: markdown
           markdown: |-
-            Plain-name lookup proceeds through lexical scope, namespace scope,
-            program-global scope, and then the selected prelude, so a nearer binding shadows
-            a prelude default. Namespace-wide imports include the prelude in their
+            Plain-name lookup proceeds through lexical scope, namespace scope, implicit
+            `/core/types` constructs, and then the selected prelude, so a nearer binding
+            shadows a prelude default. Namespace-wide imports include the prelude in their
             visible-chain collision check and emit non-blocking `W4004` before shadowing a
             different prelude object. Import syntax is structural rather than a prelude
             binding, so disabling the prelude does not alter import syntax or importer

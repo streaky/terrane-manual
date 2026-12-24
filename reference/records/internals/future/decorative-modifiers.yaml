@@ -42,8 +42,8 @@ documentation:
             package-supplied realization properties. Structural operations have explicit
             compiler-owned semantics: `scoped-access`, for example, bounds acquisition,
             borrowing, name visibility, and destruction. Arbitrary package modifiers cannot
-            redefine those guarantees or replace structural keywords such as `global`,
-            `constant`, visibility qualifiers, or callable qualifiers.
+            redefine those guarantees or replace structural keywords such as `constant`,
+            visibility qualifiers, or callable qualifiers.
 
             Decorative modifiers instead describe how an already-understood declaration is
             realized: storage, layout, linkage, ABI, section placement, or alignment. This
@@ -66,8 +66,8 @@ documentation:
           target: null
           timeout-ms: null
           source: |-
-            with per-cpu, aligned global counts unsigned-long = 0
-            with per-cpu, (aligned; 64) global x int = 0
+            with per-cpu, aligned counts unsigned-long = 0
+            with per-cpu, (aligned; 64) x int = 0
           response: null
           diagnostic: null
           markdown: >-
@@ -76,9 +76,7 @@ documentation:
         - type: markdown
           markdown: |-
             A comma requires another modifier. The declaration begins after the first
-            modifier expression not followed by a comma, so a trailing comma is invalid. In
-            `with per-cpu, global x = 0`, `global` is read as the next modifier and rejected
-            because it is a structural word rather than a modifier.
+            modifier expression not followed by a comma, so a trailing comma is invalid.
     - id: semantic-boundary
       title: Planned semantic boundary
       blocks:
@@ -87,8 +85,7 @@ documentation:
             A `with` clause may decorate any declaration, including an untyped local
             binding. Its use must remain independently answerable: which package supplied
             the modifier, what declaration forms it accepts, what realization it requests,
-            how it composes, and what lowering it requires. `with global` is invalid because
-            `global` remains a compiler-owned declaration form.
+            how it composes, and what lowering it requires.
 
             The general machinery is closed in its semantic operations, not hard-coded to
             one source spelling. Modifier identities and typed payloads resolve through

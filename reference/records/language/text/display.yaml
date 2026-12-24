@@ -54,8 +54,7 @@ documentation:
             implementations may be narrower. A throwing implementation retains its ordinary
             inferred throwable set: callers may catch its failures, and display never
             substitutes a fallback. Core `print` displays its arguments from left to right
-            and appends a newline. With the default prelude, `print` is already in the
-            program-global namespace: call it directly without
+            and appends a newline. With the default prelude, call `print` directly without
             `from /core/output import print`. Do not add that redundant import to ordinary
             programs, examples, or tests. Explicit imports remain useful when the prelude is
             disabled or when testing import behavior. Consumer-generated source units do not

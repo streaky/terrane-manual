@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 8051782df99413eb0b9290edb24045ee8958ba62f1de6105db8909cf7cb0fca8
+  input-sha256: fdb77e8073ed9fa87b86b011fec510149634030bac49f0434040a29e9cf3edc5
 format: 2
 generated: true
 records:
@@ -161,6 +161,9 @@ records:
     sections: []
   - id: changes-2026-12-23
     title: '2026-12-23'
+    sections: []
+  - id: changes-2026-12-24
+    title: '2026-12-24'
     sections: []
   declaration-synopsis: []
 - id: lang.declarations.annotations
@@ -435,6 +438,8 @@ records:
     - document: language-spec
       section: '15.4'
     conformance:
+    - closure-after-write
+    - closure-local-read
     - callable-throwable-contracts
     - callable-throwable-broad-to-narrow
     - callable-throwable-argument-broad-to-narrow
@@ -1213,7 +1218,7 @@ records:
   declaration-synopsis: []
 - id: lang.declarations.bindings
   title: Bindings and declaration modifiers
-  summary: Declarations support typed and inferred bindings, constants, globals, visibility, and compiler-owned
+  summary: Declarations support typed and inferred bindings, constants, visibility, and compiler-owned
     structural modifiers.
   kind: topic
   manual: reference
@@ -1280,37 +1285,35 @@ records:
     title: How the compiler implements with today
     sections: []
   declaration-synopsis: []
-- id: lang.declarations.globals
-  title: Program global initialization graph
-  summary: Program-global initialization uses an explicit dependency graph. Dependency cycles are diagnosed
-    at compile time.
+- id: lang.declarations.namespace-initialization
+  title: Namespace initialization
+  summary: Namespace initialization follows an explicit dependency graph and diagnoses cycles at compile
+    time.
   kind: topic
   manual: reference
   group: Language
   position: 29
-  source: reference/records/language/declarations/globals.yaml
+  source: reference/records/language/declarations/namespace-initialization.yaml
   lifecycle-status: current
   documentation-status: complete
   surface: null
   provenance:
     specification:
     - document: language-scoreboard
-      section: global-initialization
+      section: namespace-initialization
     conformance:
-    - global-initialization-direct-cycle
-    - global-initialization-mediated-cycle
-    - global-initialization-function-read
-    - namespace-object-storage-global
+    - namespace-initialization-direct-cycle
+    - namespace-initialization-mediated-cycle
+    - namespace-initialization-function-read
     - namespace-object-storage-constant
-    - namespace-object-storage-global-block
+    - namespace-object-storage-constant-block
     - namespace-object-storage-nested
-    - global-enum-match-unassigned
     compiler:
     - crates/terrane-compiler/src/semantics/ownership.rs
     - crates/terrane-compiler/src/semantics/bindings.rs
   sections:
-  - id: global-initialization
-    title: Program-Global Initialization
+  - id: namespace-initialization
+    title: Namespace Initialization
     sections: []
   declaration-synopsis: []
 - id: lang.errors.contracts

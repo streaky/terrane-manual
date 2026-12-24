@@ -231,14 +231,14 @@ documentation:
             arguments or future polling. Replacement swaps in a new handle and drops the old
             one after releasing the slot guard. In-flight calls retain the original object
             and inherited variant across suspension. Scalar static fields retain direct
-            `LazyLock<TerraneSharedCell<T>>` storage. Module-global scalar storage and
-            explicit native concurrency mutexes retain their separate implementations.
-            Enum-backed inheritance projects the owned handle to the selected variant with
-            safe read/write accessors, preserving dynamic method dispatch and the original
-            cell's borrow-conflict, poison, and unlock behavior without allocating another
-            cell or cloning its referent. Moving an optional resource field takes its live
-            guarded place and leaves `none`; it must not route through the owned-read
-            snapshot path or require the resource to implement Clone.
+            `LazyLock<TerraneSharedCell<T>>` storage. Explicit native concurrency mutexes
+            retain their separate implementations. Enum-backed inheritance projects the
+            owned handle to the selected variant with safe read/write accessors, preserving
+            dynamic method dispatch and the original cell's borrow-conflict, poison, and
+            unlock behavior without allocating another cell or cloning its referent. Moving
+            an optional resource field takes its live guarded place and leaves `none`; it
+            must not route through the owned-read snapshot path or require the resource to
+            implement Clone.
 
             `T0143` remains a small early error for direct receiver/argument aliases and
             local sequential copies/replacements under canonical binding identities.

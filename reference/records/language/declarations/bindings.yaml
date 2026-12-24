@@ -17,7 +17,7 @@ documentation:
   title: "Bindings and declaration modifiers"
   title-style: text
   summary: >-
-    Declarations support typed and inferred bindings, constants, globals, visibility, and compiler-owned structural modifiers.
+    Declarations support typed and inferred bindings, constants, visibility, and compiler-owned structural modifiers.
   tags:
     - "syntax"
     - "bindings"
@@ -43,7 +43,6 @@ documentation:
             name (int | none)
             constant max-size int = 1024
             private cache = map;
-            global service = service;
           response: null
           diagnostic: null
           markdown: null
@@ -131,12 +130,10 @@ documentation:
             have the same operand requirements as operators in other expression positions;
             runtime uncertainty does not change their value types.
 
-            `constant` is the immutability qualifier; `const` is not its spelling. `global`
-            is a compiler-owned structural qualifier. Visibility is public by default, and
-            the structural visibility qualifiers are `public`, `private`, and `protected`.
-            Strict visibility mode may require an explicit qualifier. Misplaced declaration
-            prefixes produce declaration syntax diagnostics, including
-            `S1029 invalid declaration prefix`.
+            `constant` is the immutability qualifier; `const` is not its spelling.
+            Visibility is public by default, and the structural visibility qualifiers are
+            `public`, `private`, and `protected`. Strict visibility mode may require an
+            explicit qualifier. Misplaced declaration prefixes produce syntax diagnostics.
 
             The bare discard forms are:
         - type: example

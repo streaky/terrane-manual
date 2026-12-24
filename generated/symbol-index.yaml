@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 8051782df99413eb0b9290edb24045ee8958ba62f1de6105db8909cf7cb0fca8
+  input-sha256: fdb77e8073ed9fa87b86b011fec510149634030bac49f0434040a29e9cf3edc5
 format: 1
 generated: true
 symbols:
@@ -2230,12 +2230,12 @@ symbols:
   section: declarations
   declaration: constant
 - name: constant
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: constant
-- name: constant
   record: lang.declarations.modifiers
   section: syntax
+  declaration: constant
+- name: constant
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
   declaration: constant
 - name: constant
   record: tool.packages.rust-dependencies
@@ -4473,10 +4473,6 @@ symbols:
   section: process
   declaration: 'flag:'
 - name: float
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: float
-- name: float
   record: lang.namespaces.name-resolution
   section: single-name-lookup
   declaration: float
@@ -4556,10 +4552,6 @@ symbols:
   record: tool.rust-package-integrations.godot
   section: gdextension-boundary
   declaration: float32
-- name: float64
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: float64
 - name: float64
   record: lang.namespaces.name-resolution
   section: single-name-lookup
@@ -5033,36 +5025,8 @@ symbols:
   section: package-manifest
   declaration: git
 - name: global
-  record: internals.future.decorative-modifiers
-  section: semantic-boundary
-  declaration: global
-- name: global
-  record: internals.future.decorative-modifiers
-  section: structural-boundary
-  declaration: global
-- name: global
-  record: internals.future.decorative-modifiers
-  section: syntax
-  declaration: global
-- name: global
-  record: lang.declarations.bindings
-  section: declarations
-  declaration: global
-- name: global
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: global
-- name: global
-  record: lang.declarations.modifiers
-  section: syntax
-  declaration: global
-- name: global
-  record: lang.namespaces.name-resolution
-  section: single-name-lookup
-  declaration: global
-- name: global
-  record: lang.namespaces.scopes
-  section: scopes
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
   declaration: global
 - name: godot
   record: tool.rust-package-integrations.godot
@@ -5633,10 +5597,6 @@ symbols:
   section: declarations
   declaration: int
 - name: int
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: int
-- name: int
   record: lang.errors.contracts
   section: throwable-inference
   declaration: int
@@ -5791,10 +5751,6 @@ symbols:
 - name: int64
   record: internals.projection.resolution
   section: destination-results
-  declaration: int64
-- name: int64
-  record: lang.declarations.globals
-  section: global-initialization
   declaration: int64
 - name: int64
   record: lang.numerics.integers
@@ -9950,10 +9906,6 @@ symbols:
   section: projection-gap-census
   declaration: S2002
 - name: S2005
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: S2005
-- name: S2005
   record: lang.namespaces.scopes
   section: scopes
   declaration: S2005
@@ -10010,9 +9962,17 @@ symbols:
   section: scopes
   declaration: S2022
 - name: S2023
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: S2023
+- name: S2023
   record: lang.namespaces.scopes
   section: scopes
   declaration: S2023
+- name: S2024
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: S2024
 - name: S2024
   record: lang.namespaces.scopes
   section: scopes
@@ -11314,10 +11274,6 @@ symbols:
   section: interfaces
   declaration: T0012
 - name: T0012
-  record: lang.declarations.globals
-  section: global-initialization
-  declaration: T0012
-- name: T0012
   record: lang.errors.contracts
   section: throwable-inference
   declaration: T0012
@@ -11622,8 +11578,8 @@ symbols:
   section: model
   declaration: T0226
 - name: T0226
-  record: lang.declarations.globals
-  section: global-initialization
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
   declaration: T0226
 - name: T0226
   record: manual.changelog.unreleased

@@ -152,10 +152,8 @@ documentation:
             unchanged native dependency library does not imply sharing Terrane semantic
             analysis.
 
-            Program-global declarations also require independent inputs: a global name from
-            one scenario can change another namespace's assignment resolution. Uncaught
-            errors that pin entrypoint names, source frames, or process exit behavior must
-            not be wrapped as native test functions.
+            Uncaught errors that pin entrypoint names, source frames, or process exit
+            behavior must not be wrapped as native test functions.
 
             Native test builds own their controlled clock independently of process support.
             Temporal scenarios can share a suite without an unrelated process import or

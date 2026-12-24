@@ -52,7 +52,7 @@ documentation:
             provenance tied to that value is bounded by the replacement, so a dependent
             reference cannot be used afterward. Uses after a move, replacement, or other
             lifetime-ending operation are source errors. Constants cannot be rebound,
-            whether their identity is lexical, namespace-local, or program-global.
+            whether their identity is lexical or namespace-local.
 
             Move state across a loop follows binding identity. A binding declared in the
             loop body is freshly initialized on every iteration, so consuming its value does
