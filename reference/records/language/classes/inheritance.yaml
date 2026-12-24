@@ -40,6 +40,17 @@ documentation:
             rules, including canonical defaults for defaultable types and explicit
             initializers for nondefaultable fields.
 
+            A subclass may replace an inherited field's initializer, but the replacement
+            must have the same resolved type (`T0063`). Inherited methods can both read and
+            write the field under the base class's contract. For example, an `int` field
+            cannot become `float64` or `int|none` even if a particular assignment would
+            convert. This rule applies to the final field after trait composition. Instance
+            and static fields occupy separate name spaces.
+
+            Each class has its own static storage. In an inherited method, `self::field`
+            selects the effective class's field. Naming the base class explicitly selects
+            the base class's field instead.
+
             Dispatch remains late-bound through base-class-typed bindings. Calls use the
             preserved value’s dynamic class, including when an operation is inherited or
             overridden. Within an instance method, `this` denotes the current instance,
@@ -68,6 +79,8 @@ provenance:
       section: "inheritance"
   conformance:
     - inherited-static-factory
+    - imported-effective-fields
+    - inherited-static-field-type
     - dispatch-slot-cross-unit-factories
     - trait-user-slot-effects
   compiler: null

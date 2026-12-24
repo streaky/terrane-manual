@@ -1029,6 +1029,10 @@ documentation:
               functions still cannot read them. See
               [[lang.declarations.namespace-initialization#namespace-initialization|namespace initialization]]
               and the migration guide.
+            - **Changed — inherited fields.** Replacing an instance or static field with a
+              different type now reports `T0063`, even if no inherited method uses it. Keep
+              the inherited type and change the initializer, or give a distinct field its
+              own name. See [[lang.classes.inheritance#inheritance|inheritance]].
   see-also:
     - manual.changelog
     - lang.types.references

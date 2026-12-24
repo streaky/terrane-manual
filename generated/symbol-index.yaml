@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 09f69f261fdf4cf426779aca2119c2278727e4c81cafd43aff828a706abfbba4
+  input-sha256: ca1046100d9d543b8cadcad5a8be0bf27d85f81b44fe8093723f9251785400e5
 format: 1
 generated: true
 symbols:
@@ -4553,6 +4553,10 @@ symbols:
   section: gdextension-boundary
   declaration: float32
 - name: float64
+  record: lang.classes.inheritance
+  section: inheritance
+  declaration: float64
+- name: float64
   record: lang.namespaces.name-resolution
   section: single-name-lookup
   declaration: float64
@@ -5595,6 +5599,10 @@ symbols:
 - name: int
   record: internals.projection.resolution
   section: destination-results
+  declaration: int
+- name: int
+  record: lang.classes.inheritance
+  section: inheritance
   declaration: int
 - name: int
   record: lang.collections.protocols
@@ -10385,6 +10393,10 @@ symbols:
   record: manual.changelog.unreleased
   section: changes-2026-12-13
   declaration: 'self::'
+- name: self::field
+  record: lang.classes.inheritance
+  section: inheritance
+  declaration: self::field
 - name: self::member
   record: lang.classes.methods
   section: receiver-mutability
@@ -11456,6 +11468,14 @@ symbols:
 - name: T0063
   record: lang.classes.fields
   section: initialization
+  declaration: T0063
+- name: T0063
+  record: lang.classes.inheritance
+  section: inheritance
+  declaration: T0063
+- name: T0063
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
   declaration: T0063
 - name: T0064
   record: book.identity-and-movement
