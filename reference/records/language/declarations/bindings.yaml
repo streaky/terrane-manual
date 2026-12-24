@@ -155,7 +155,9 @@ documentation:
             A discard requires an initializer, accepts no declaration qualifiers, and
             creates no readable binding. Its initializer is evaluated exactly once,
             optionally with destination type `T`, and the result is released at the end of
-            the statement. Discards suppress binding and store warnings.
+            the statement. Discards suppress binding and store warnings. Because a discard
+            is an executable statement, it is not allowed at namespace level (`S2034`). Move
+            it into a function.
 
             A longer name beginning with `_` remains an ordinary binding. It retains its
             value until the normal scope endpoint and suppresses the unused-binding warning,

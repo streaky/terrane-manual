@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 176de5add6ed585ae49419c660a26f01e4849110ca8eb45cb6589636f76e5e4e
+  input-sha256: 09f69f261fdf4cf426779aca2119c2278727e4c81cafd43aff828a706abfbba4
 format: 1
 generated: true
 symbols:
@@ -5285,6 +5285,10 @@ symbols:
   section: declarations
   declaration: if
 - name: if
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: if
+- name: if
   record: lang.functions.call-layout
   section: activation-and-boundaries
   declaration: if
@@ -5295,6 +5299,10 @@ symbols:
 - name: if
   record: lang.types.unions
   section: unions
+  declaration: if
+- name: if
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
   declaration: if
 - name: implementations
   record: tool.source-intelligence
@@ -6674,8 +6682,16 @@ symbols:
   section: compiler-synopsis
   declaration: function main
 - name: main
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: main
+- name: main
   record: lang.functions.declarations
   section: unreferenced
+  declaration: main
+- name: main
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
   declaration: main
 - name: main
   record: tool.diagnostics
@@ -9698,6 +9714,10 @@ symbols:
   section: local-module
   declaration: rust
 - name: rust
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: rust
+- name: rust
   record: tool.debugging
   section: commands
   declaration: rust
@@ -10005,6 +10025,18 @@ symbols:
   record: lang.namespaces.imports
   section: imports
   declaration: S2033
+- name: S2034
+  record: lang.declarations.bindings
+  section: declarations
+  declaration: S2034
+- name: S2034
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: S2034
+- name: S2034
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
+  declaration: S2034
 - name: S2060
   record: manual.changelog.unreleased
   section: changes-2026-12-12
@@ -13686,8 +13718,16 @@ symbols:
   section: declarations
   declaration: while
 - name: while
+  record: lang.declarations.namespace-initialization
+  section: namespace-initialization
+  declaration: while
+- name: while
   record: lang.functions.call-layout
   section: activation-and-boundaries
+  declaration: while
+- name: while
+  record: manual.changelog.unreleased
+  section: changes-2026-12-24
   declaration: while
 - name: widget
   record: lang.types.relations

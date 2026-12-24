@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: e0156bea388d55c696aece5ce56e61c85fec4ce624e6d5c85f19a3eac79e3143
+  input-sha256: 527d726c958d1be45cb28b5dbc5820c35f446ceec91088904233a2fab1b1e5b0
 format: 1
 generated: true
 diagnostics:
@@ -962,65 +962,65 @@ diagnostics:
   - declaration has no resolvable name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 211
+    line: 240
 - code: S2005
   messages:
   - duplicate test identity `{}::{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 268
+    line: 297
 - code: S2006
   messages:
   - malformed import
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 312
+    line: 341
 - code: S2007
   messages:
   - namespace path escapes above root
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 324
+    line: 353
 - code: S2008
   messages:
   - import has no name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 342
+    line: 371
 - code: S2009
   messages:
   - unresolved name `{}` in `{}`
   - unknown namespace `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 471
+    line: 500
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 481
+    line: 510
 - code: S2010
   messages:
   - name `{}` is inaccessible
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 446
+    line: 475
 - code: S2011
   messages:
   - object import collides on `{name}`; use an `as` alias
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 508
+    line: 537
 - code: S2012
   messages:
   - duplicate binding `{name}` in the same lexical scope
   - duplicate binding `{}` in the same lexical scope
   sources:
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 272
+    line: 264
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 342
+    line: 334
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 456
+    line: 448
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 663
+    line: 655
 - code: S2013
   messages:
   - unresolved name `{name}`
@@ -1079,7 +1079,7 @@ diagnostics:
   - plain assignment cannot replace namespace binding `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 552
+    line: 544
 - code: S2022
   messages:
   - constant binding `{name}` cannot be reassigned
@@ -1088,27 +1088,27 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/bindings.rs
     line: 51
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 529
+    line: 521
 - code: S2023
   messages:
   - binding `{}` cannot reference itself in its initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5733
+    line: 5735
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5796
+    line: 5798
 - code: S2024
   messages:
   - namespace binding initialization has a dependency cycle
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5844
+    line: 5846
 - code: S2025
   messages:
   - namespace variable `{}` cannot be public
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 223
+    line: 252
 - code: S2026
   messages:
   - namespace variable `{name}` cannot cross a function boundary
@@ -1166,7 +1166,13 @@ diagnostics:
   - namespace-wide dependency imports are not implemented; import dependency objects explicitly
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 391
+    line: 420
+- code: S2034
+  messages:
+  - executable statements are not allowed at namespace level
+  sources:
+  - path: crates/terrane-compiler/src/semantics/namespaces.rs
+    line: 128
 - code: S2050
   messages: []
   sources:
@@ -1188,7 +1194,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/compiler.rs
     line: 1233
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 268
+    line: 297
 - code: S2053
   messages:
   - test-only namespace `{}` is unavailable to production sources
@@ -1261,7 +1267,7 @@ diagnostics:
   - an explicit import alias must differ from the imported name
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 366
+    line: 395
 - code: S2110
   messages:
   - ",\n        "
@@ -3797,9 +3803,9 @@ diagnostics:
   - namespace-wide import leaves declared `{name}` from `{}` in place instead of `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 521
+    line: 550
   - path: crates/terrane-compiler/src/semantics/namespaces.rs
-    line: 538
+    line: 567
 - code: W4005
   messages:
   - function `{}` is never referenced

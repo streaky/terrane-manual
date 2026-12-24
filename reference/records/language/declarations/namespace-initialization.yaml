@@ -31,6 +31,20 @@ documentation:
             through a called function. A cycle reports `S2024` before lowering; an
             initializer that reads itself reports `S2023`.
 
+            Free value reads in `rust` and `unsafe rust` initializers also resolve visible
+            same-namespace variables and contribute dependencies, including cycle and
+            availability checks. Rust-local shadowing and the usual function boundary still
+            apply: a function cannot read a namespace variable.
+
+            Namespace scope has no implicit startup statements. Standalone calls, bare
+            expressions and control flow such as `if` and `while` report `S2034`. Delete a
+            trailing bare `main` line but keep the function declaration: an executable runs
+            its entry point automatically. Move executable work into a function such as
+            `main`, or use a function result as an initializer. Declarations, namespace and
+            import forms, and direct plain-name assignments folded into namespace
+            initialization remain legal, subject to the ordinary visibility and assignment
+            rules.
+
             A namespace `constant` needs an initializer even when it is never read. An
             ordinary namespace variable can instead receive its first value from a later
             assignment in the same file. These assignments form a single initializer in
@@ -79,6 +93,7 @@ provenance:
     - namespace-initialization-mediated-cycle
     - namespace-initialization-function-read
     - namespace-scalar-storage
+    - namespace-executable-statement
     - closure-namespace-storage
     - namespace-constant-uninitialized
     - namespace-variable-uninitialized

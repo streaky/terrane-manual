@@ -1019,6 +1019,16 @@ documentation:
               report `T0007`; an ordinary namespace variable may still be initialized by a
               later assignment in the same file. Review existing source for changed
               interpretation; see the migration guide.
+            - **Changed — namespace initialization.** Executable namespace-level statements
+              such as standalone calls, `if` and `while` now report `S2034` instead of being
+              silently ignored or producing a backend error. Delete a trailing bare `main`
+              line: executables run their entry point automatically. Move executable work
+              into a function, or use a function result as an initializer. Direct plain-name
+              assignments remain part of initialization. Inline Rust initializers can read
+              visible same-namespace variables, with dependency and availability checks;
+              functions still cannot read them. See
+              [[lang.declarations.namespace-initialization#namespace-initialization|namespace initialization]]
+              and the migration guide.
   see-also:
     - manual.changelog
     - lang.types.references
