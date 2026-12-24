@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 4ee40f17bee14b9fb41d29a0cd50c2524c4789edf68e8a2a1a24d252c6b2ea8e
+  input-sha256: cf018631382f43ad48c0cf950d5e66c97cd297f7560fef052b49e11a73233edf
 format: 1
 generated: true
 diagnostics:
@@ -1020,7 +1020,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/scopes.rs
     line: 456
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 672
+    line: 663
 - code: S2013
   messages:
   - unresolved name `{name}`
@@ -1079,33 +1079,30 @@ diagnostics:
   - plain assignment cannot replace namespace binding `{}`
   sources:
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 561
+    line: 552
 - code: S2022
   messages:
   - constant binding `{name}` cannot be reassigned
   - function `{}` cannot be reassigned
-  - constant binding `{}` cannot be reassigned
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings.rs
-    line: 41
+    line: 51
   - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 526
-  - path: crates/terrane-compiler/src/semantics/scopes.rs
-    line: 549
+    line: 529
 - code: S2023
   messages:
   - binding `{}` cannot reference itself in its initializer
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5720
+    line: 5733
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5783
+    line: 5796
 - code: S2024
   messages:
   - namespace binding initialization has a dependency cycle
   sources:
   - path: crates/terrane-compiler/src/semantics/ownership.rs
-    line: 5831
+    line: 5844
 - code: S2025
   messages:
   - namespace variable `{}` cannot be public
@@ -1426,7 +1423,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/objects.rs
     line: 3736
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 10835
+    line: 10837
   - path: crates/terrane-compiler/src/semantics/types.rs
     line: 634
   - path: crates/terrane-compiler/src/semantics/types.rs
@@ -1515,10 +1512,16 @@ diagnostics:
 - code: T0007
   messages:
   - ");\n    std::process::exit(1);\n}\n"
+  - namespace constant `{}` requires an initializer
+  - '`{}` may be read before it is assigned'
   - '`{name}` may be read before it is assigned'
   sources:
   - path: crates/terrane-compiler/src/lowering/runtime_support.rs
     line: 729
+  - path: crates/terrane-compiler/src/semantics/bindings.rs
+    line: 136
+  - path: crates/terrane-compiler/src/semantics/bindings.rs
+    line: 164
   - path: crates/terrane-compiler/src/semantics/scope_validation.rs
     line: 411
 - code: T0008
@@ -1571,6 +1574,8 @@ diagnostics:
 - code: T0012
   messages:
   - a projected &'static str parameter requires a string literal argument
+  - namespace storage does not support callable values; use a named function, local binding or parameter
+    instead
   - append-utf8-ranges expects four positional arguments
   - ) || matches!(call_member, Some(
   - callable expects {expected} arguments, found {}
@@ -1603,6 +1608,8 @@ diagnostics:
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings/callbacks.rs
     line: 1770
+  - path: crates/terrane-compiler/src/semantics/bindings.rs
+    line: 111
   - path: crates/terrane-compiler/src/semantics/calls.rs
     line: 292
   - path: crates/terrane-compiler/src/semantics/calls.rs
@@ -1808,25 +1815,25 @@ diagnostics:
   - bare `throw` is only valid inside a catch clause
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1481
+    line: 1482
 - code: T0021
   messages:
   - thrown values must implement `throwable`
   - '`{name}` is not a throwable descriptor'
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1537
+    line: 1538
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1593
+    line: 1594
 - code: T0022
   messages:
   - catch-all clause is unreachable
   - catch descriptor `{name}` is unreachable
   sources:
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1561
+    line: 1562
   - path: crates/terrane-compiler/src/semantics/analysis.rs
-    line: 1602
+    line: 1603
 - code: T0023
   messages:
   - '`.{member_name}` requires exactly {} argument{}'
@@ -2294,7 +2301,7 @@ diagnostics:
   - the selected minimal profile does not retain reflection metadata
   sources:
   - path: crates/terrane-compiler/src/semantics/objects.rs
-    line: 10853
+    line: 10855
 - code: T0071
   messages:
   - descriptor has no retained member `{member_name}`
@@ -2919,7 +2926,7 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/objects.rs
     line: 8939
   - path: crates/terrane-compiler/src/semantics/scope_flow.rs
-    line: 944
+    line: 947
   - path: crates/terrane-compiler/src/semantics/scoped_regions/native_loans.rs
     line: 176
   - path: crates/terrane-compiler/src/semantics/scoped_regions/native_loans.rs
@@ -3041,7 +3048,7 @@ diagnostics:
   - mutating collection method `.{member}` cannot discard a temporary receiver
   sources:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 438
+    line: 437
 - code: T0129
   messages:
   - returns do not converge on one native type
@@ -3664,7 +3671,7 @@ diagnostics:
   - namespace storage does not support `{}` values; use a local binding or parameter instead
   sources:
   - path: crates/terrane-compiler/src/semantics/bindings.rs
-    line: 101
+    line: 122
 - code: T0240
   messages:
   - scoped region requires an acquisition binding or assignment
@@ -3766,7 +3773,7 @@ diagnostics:
   - binding `{}` is never read
   sources:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 346
+    line: 345
 - code: W4002
   messages:
   - initial value assigned to `{}` is never read
@@ -3775,9 +3782,9 @@ diagnostics:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
     line: 316
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 349
+    line: 348
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 354
+    line: 353
 - code: W4003
   messages:
   - union arm `{text}` duplicates an earlier arm

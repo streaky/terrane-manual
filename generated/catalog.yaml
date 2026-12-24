@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: fdb77e8073ed9fa87b86b011fec510149634030bac49f0434040a29e9cf3edc5
+  input-sha256: 176de5add6ed585ae49419c660a26f01e4849110ca8eb45cb6589636f76e5e4e
 format: 2
 generated: true
 records:
@@ -1305,9 +1305,13 @@ records:
     - namespace-initialization-direct-cycle
     - namespace-initialization-mediated-cycle
     - namespace-initialization-function-read
+    - namespace-scalar-storage
+    - closure-namespace-storage
+    - namespace-constant-uninitialized
+    - namespace-variable-uninitialized
+    - namespace-callable-storage
     - namespace-object-storage-constant
     - namespace-object-storage-constant-block
-    - namespace-object-storage-nested
     compiler:
     - crates/terrane-compiler/src/semantics/ownership.rs
     - crates/terrane-compiler/src/semantics/bindings.rs

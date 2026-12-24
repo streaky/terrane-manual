@@ -31,11 +31,23 @@ documentation:
             through a called function. A cycle reports `S2024` before lowering; an
             initializer that reads itself reports `S2023`.
 
-            Materialized namespace-level `constant` and ordinary value declarations
-            currently support scalar data only. Object and other non-scalar data
-            declarations are rejected with `T0226`; use a local binding or parameter. Local
-            objects and compiler-resolved descriptor and callable identities are unaffected.
-            Initialization blocks do not add object storage.
+            A namespace `constant` needs an initializer even when it is never read. An
+            ordinary namespace variable can instead receive its first value from a later
+            assignment in the same file. These assignments form a single initializer in
+            source order; other declarations depend on its final value. A missing constant
+            initializer, a read with no assigned value, or a first assignment that reads its
+            own destination reports `T0007`.
+
+            Namespace storage supports scalar data only. A callable value, including a
+            reference to a named function, cannot be stored in a namespace binding
+            (`T0012`). Declare a named function directly, keep the callable local, or pass
+            it as a parameter. Descriptor aliases do not require value storage. Object and
+            other non-scalar data declarations report `T0226`; use a local binding or
+            parameter. Initialization blocks do not add object storage.
+
+            Closures read namespace constants directly. A parameter or local declaration can
+            shadow a namespace name; a closure that uses that nearer binding captures the
+            local value instead.
         - type: example
           id: function-read
           title: Function-mediated initialization
@@ -66,9 +78,13 @@ provenance:
     - namespace-initialization-direct-cycle
     - namespace-initialization-mediated-cycle
     - namespace-initialization-function-read
+    - namespace-scalar-storage
+    - closure-namespace-storage
+    - namespace-constant-uninitialized
+    - namespace-variable-uninitialized
+    - namespace-callable-storage
     - namespace-object-storage-constant
     - namespace-object-storage-constant-block
-    - namespace-object-storage-nested
   compiler:
     - crates/terrane-compiler/src/semantics/ownership.rs
     - crates/terrane-compiler/src/semantics/bindings.rs

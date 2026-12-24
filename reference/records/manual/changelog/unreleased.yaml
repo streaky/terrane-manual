@@ -1008,9 +1008,17 @@ documentation:
               a declaration qualifier. Pass mutable state through parameters and results, or
               use a namespace constant for an immutable value. Public namespace constants
               remain accessible to descendants without imports; function constants remain
-              lexical. Namespace initialization, class statics, thread-local facilities and
-              the prelude are unchanged. Review existing source for changed interpretation;
-              see the migration guide.
+              lexical. Class statics, thread-local facilities and the prelude are unchanged.
+              Assigning to a visible ancestor or imported constant, including a local
+              import, now reports `S2022`; an ancestor assignment could previously be
+              silently lost. Use a typed local when shadowing is intended. An ancestor's
+              private constant no longer blocks a local, and parameters may shadow visible
+              namespace constants and functions. Closures can read same-file namespace
+              constants. Storing a callable in a namespace binding now reports `T0012`.
+              Missing namespace constant initializers and reads without an assigned value
+              report `T0007`; an ordinary namespace variable may still be initialized by a
+              later assignment in the same file. Review existing source for changed
+              interpretation; see the migration guide.
   see-also:
     - manual.changelog
     - lang.types.references

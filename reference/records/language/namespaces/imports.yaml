@@ -45,7 +45,6 @@ documentation:
             from /core/collections import map as ordered-map
             import /core/filesystem
             from ../shared/config import settings
-            import with custom-import
           response: null
           diagnostic: null
           markdown: null
@@ -123,14 +122,10 @@ documentation:
             and capability analysis without widening lexical visibility. Import plans and
             inputs participate in deterministic cache keys.
 
-            Importer selection is scoped. `import with custom-import` selects an importer
-            for its scope, while `global import with custom-import` selects the program
-            fallback. An ordinary binding named `import` cannot change importer selection.
-            Only declared, precompiled, versioned host extensions execute as importers or
-            modifiers; importing does not recursively execute arbitrary Terrane source.
-            Structural processing proceeds through the manifest and lockfile, host
-            extensions, imports in source order, namespaces, build selection, and then
-            resolution, typing, and modifiers.
+            Imports use structural compile-time syntax; an ordinary binding named `import`
+            cannot change that syntax. Custom importer execution is deferred, and
+            `global import with` is not a supported form. `global` is an ordinary
+            identifier.
   see-also: []
 
 provenance:
