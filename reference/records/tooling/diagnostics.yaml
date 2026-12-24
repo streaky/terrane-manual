@@ -141,8 +141,11 @@ documentation:
 
             A library's public constants and globals can be read by downstream callers. They
             do not need a local read to avoid `W4001`, even when testing the library itself.
-            Private bindings, function locals and declarations in test files still receive
-            the usual checks.
+            A caller can also read the value a function leaves in a public global, so an
+            assignment or increment does not need a later read in the library to avoid
+            `W4002`. An update in a test uses the original declaration's visibility and
+            source role. Private bindings, function locals and globals declared in test
+            files still receive the usual checks.
 
             Reusing a local name within the same function is permitted, including in
             different control-flow branches. Declaration writes and reads follow the
