@@ -135,6 +135,15 @@ documentation:
             subsequently assigned value. Reading a later value does not make an earlier
             overwritten value used.
 
+            A read of a namespace binding counts even when the function that reads it
+            appears before the declaration or in an earlier file. Importing a name without
+            reading its value does not count as a read.
+
+            A library's public constants and globals can be read by downstream callers. They
+            do not need a local read to avoid `W4001`, even when testing the library itself.
+            Private bindings, function locals and declarations in test files still receive
+            the usual checks.
+
             Reusing a local name within the same function is permitted, including in
             different control-flow branches. Declaration writes and reads follow the
             canonical flow storage identity; separate declaration spans do not make a later,

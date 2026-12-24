@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: b6a84a7eb9f0649d42cdb918ffb3e296931ecfed32e0adb99ac865bf1573c77e
+  input-sha256: 2c1391a3d9ca45e1d1830cb5a20b808be2c604b18e28f8780d02fa5bfc3194ca
 format: 1
 generated: true
 diagnostics:
@@ -1190,7 +1190,7 @@ diagnostics:
   - test function `{}` must be parameterless and return `none`
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1381
+    line: 1382
 - code: S2052
   messages:
   - duplicate test identity `{}`
@@ -1239,7 +1239,7 @@ diagnostics:
   - 'in `{}`: {message}'
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 821
+    line: 828
   - path: crates/terrane-compiler/src/consumer_tools.rs
     line: 609
   - path: crates/terrane-compiler/src/consumers.rs
@@ -1388,9 +1388,9 @@ diagnostics:
   - generated Rust `{}` is not canonical
   sources:
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1609
+    line: 1610
   - path: crates/terrane-compiler/src/compiler.rs
-    line: 1638
+    line: 1639
 - code: S9005
   messages:
   - this is an internal compiler defect; report the source program and compiler version
@@ -3061,7 +3061,7 @@ diagnostics:
   - mutating collection method `.{member}` cannot discard a temporary receiver
   sources:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 467
+    line: 495
 - code: T0129
   messages:
   - returns do not converge on one native type
@@ -3786,18 +3786,18 @@ diagnostics:
   - binding `{}` is never read
   sources:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 375
+    line: 403
 - code: W4002
   messages:
   - initial value assigned to `{}` is never read
   - value assigned to `{}` is never read
   sources:
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 344
+    line: 362
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 378
+    line: 406
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
-    line: 383
+    line: 411
 - code: W4003
   messages:
   - union arm `{text}` duplicates an earlier arm
@@ -3817,6 +3817,8 @@ diagnostics:
   messages:
   - function `{}` is never referenced
   sources:
+  - path: crates/terrane-compiler/src/compiler.rs
+    line: 1059
   - path: crates/terrane-compiler/src/semantics/diagnostics.rs
     line: 201
 - code: W4006

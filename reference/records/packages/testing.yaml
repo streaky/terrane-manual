@@ -36,6 +36,7 @@ documentation:
             - native_test_command_reports_isolated_cases_deterministically
             - bare_test_runs_manifest_suite_with_its_fixture_root
             - test_discovery_ignores_nested_compiler_inventory
+            - native_test_discovery_warnings_are_consistent_and_deduplicated
           markdown: |-
             `terrane test` uses the current directory unless an explicit package directory
             or manifest is supplied. It discovers top-level, parameterless `test-*`
@@ -49,6 +50,11 @@ documentation:
             must be unique across tiers. For a cross-tier duplicate, discovery reports the
             later declaration and gives the first declaration's file, line, and column in
             the diagnostic help.
+
+            Discovery prints each distinct warning once across tiers. Both discovery and the
+            compiled tier's report include warnings in the package and its tests, not
+            warnings located in source dependencies. Errors in dependencies still prevent
+            compilation.
 
             `[testing]` may override each relative root. `[testing.profile]` explicitly
             selects a test profile name, capability allowlist, and panic policy; omitted
