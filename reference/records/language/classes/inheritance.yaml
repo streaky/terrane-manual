@@ -49,7 +49,13 @@ documentation:
 
             Each class has its own static storage. In an inherited method, `self::field`
             selects the effective class's field. Naming the base class explicitly selects
-            the base class's field instead.
+            the base class's field instead. The same rule applies inside a nested function,
+            named or anonymous: `self::field` reads the field when the function runs and
+            does not capture an instance.
+
+            A class that extends a projected Rust class can read its associated constants
+            with `Derived::CONSTANT`. This reads the original Rust constant unless the
+            subclass declares its own replacement of the same type.
 
             Dispatch remains late-bound through base-class-typed bindings. Calls use the
             preserved value’s dynamic class, including when an operation is inherited or
@@ -81,6 +87,8 @@ provenance:
     - inherited-static-factory
     - imported-effective-fields
     - inherited-static-field-type
+    - local-function-self-static-member
+    - projected-associated-self-constructor
     - dispatch-slot-cross-unit-factories
     - trait-user-slot-effects
   compiler: null
