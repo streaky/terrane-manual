@@ -60,6 +60,11 @@ documentation:
             use is a source error. Assignment compatibility does not introduce implicit
             cross-type coercions.
 
+            Reassigning an existing variable keeps its declared or inferred type. A variable
+            of type `T|none` accepts `none` or a value compatible with `T`, even when its
+            current value is `none`. Assigning an incompatible constructor or method result
+            reports `T0002` at the assignment value.
+
             `name = value`, `(name) = value` and `((name)) = value` are semantically
             equivalent. The parentheses only group the assignment target: they change
             neither whether the assignment introduces or updates a variable, nor its
@@ -215,5 +220,7 @@ provenance:
   specification:
     - document: language-scoreboard
       section: "declarations"
-  conformance: null
+  conformance:
+    - imported-transitive-class-upcast
+    - projected-base-optional-reassignment
   compiler: null
