@@ -34,11 +34,11 @@ documentation:
             class-subtyping relationship.
 
             A derived instance preserves its complete effective state, including fields
-            inherited through the full chain. Assigning a subclass value to a
-            base-class-typed binding preserves the dynamic value; subclass state is not
-            sliced away. Inherited typed fields remain subject to the usual initialization
-            rules, including canonical defaults for defaultable types and explicit
-            initializers for nondefaultable fields.
+            inherited through the full chain. Assigning a subclass value to a Terrane
+            base-class binding preserves the dynamic value; subclass state is not sliced
+            away. Inherited typed fields remain subject to the usual initialization rules,
+            including canonical defaults for defaultable types and explicit initializers for
+            nondefaultable fields.
 
             A subclass may replace an inherited field's initializer, but the replacement
             must have the same resolved type (`T0063`). Inherited methods can both read and
@@ -61,6 +61,12 @@ documentation:
             Projected Rust methods are not inherited as Terrane implementations. Call a
             static method on the projected class itself and an instance method on a value of
             that Rust type. Declaring a subclass does not change either call.
+
+            Extending a projected Rust class does not turn a Terrane instance into a value
+            of that Rust type. You cannot pass the instance to a parameter of the Rust type
+            (`T0012`) or assign it to a binding of that type (`T0002`). Use a value of the
+            projected type itself, for example one returned by a Rust constructor. A
+            subclass can still be used as any Terrane base in the same inheritance chain.
 
             Dispatch remains late-bound through base-class-typed bindings. Calls use the
             preserved value’s dynamic class, including when an operation is inherited or
@@ -94,6 +100,8 @@ provenance:
     - inherited-static-field-type
     - local-function-self-static-member
     - projected-associated-self-constructor
+    - projected-base-argument
+    - projected-base-assignment
     - dispatch-slot-cross-unit-factories
     - trait-user-slot-effects
   compiler: null

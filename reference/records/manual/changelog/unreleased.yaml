@@ -1045,7 +1045,10 @@ documentation:
             - **Fixed — projected base classes.** A Rust text constant can now be assigned
               or returned as a `string`, including through an inherited `self::` read.
               Calling methods on the Rust class or its instances no longer crashes
-              compilation when a Terrane class extends it.
+              compilation when a Terrane class extends it. Passing or assigning a Terrane
+              subclass instance where the Rust type is required now reports a type mismatch
+              before Rust compilation. See
+              [[lang.classes.inheritance#inheritance|inheritance]].
   see-also:
     - manual.changelog
     - lang.types.references
