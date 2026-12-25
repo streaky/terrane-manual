@@ -34,10 +34,14 @@ documentation:
             contracts and dispatch boundaries adopted with `implements`; structural
             protocols remain unnamed operation shapes.
 
-            A class has one effective member view. If inherited, class-declared, or
-            trait-contributed fields or methods conflict, the using class must resolve the
-            conflict explicitly; source order does not implicitly choose a winner.
-            Composition also does not introduce implicit same-name signature dispatch.
+            A trait can compose other traits with `uses`. Composition must be acyclic
+            (`T0054`). If two traits contribute different declarations of the same field or
+            method, an intermediate trait or the using class must declare the member
+            explicitly. Otherwise the using class reports `T0063`, even when the conflict
+            arrives through a single trait. Source order never selects a winner. Reaching
+            the same declaration by several paths is not a conflict. Instance and static
+            members are separate; composition does not introduce same-name signature
+            dispatch.
 
             A typed trait field may omit its initializer only when its declared type has a
             canonical default. The canonical defaults are `false` for `bool`, typed zero for
