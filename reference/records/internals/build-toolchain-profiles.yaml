@@ -106,19 +106,27 @@ documentation:
             `terrane_program_application` or `terrane_program_test_unit`. Stable directory
             paths alone do not prevent different projects from sharing a top-level Cargo
             executable output. Distinct target names keep tier dispatch and inspection
-            artifacts separate while compatible dependencies share a user cache. Copies in a
-            role's public `artifacts/<profile>` slot normalize executable basenames to
+            artifacts separate while compatible dependencies share a user cache. The role's
+            public `artifacts/<profile>` slot normalizes executable basenames to
             `terrane_program`. Dynamic libraries retain their role-specific target basename,
             including the Windows MSVC `.dll.lib` companion, so DLL imports and macOS
             `@rpath` install names resolve within the cached slot.
 
-            Each workspace stores its native-artifact fingerprint in `.artifact-identity`;
-            generated source, manifests, support, lock, toolchain, build environment,
-            artifact kind, and the declared profile settings determine validity. Changed
-            inputs remove that workspace's cached executables and check stamps before
-            backend validation. Test harnesses and application executables cannot share that
-            cache. Cargo keeps the final outputs under `.trn/cache/target` and reusable
-            intermediates in the [[tool.packages.command-line#shared-cache|user cache]].
+            Each published artifact has its own fingerprint. Generated source, manifests,
+            support, lock, toolchain, build environment, artifact kind and declared profile
+            settings determine validity. A check records its fingerprint only on success.
+            Changing inputs cannot authorize an old executable or invalidate an unrelated
+            role's check. Missing outputs, including required companions, need a rebuild.
+
+            Cargo stages outputs with the leased intermediates in the
+            [[tool.packages.command-line#shared-cache|user cache]]. The lease covers linking
+            and publication. Terrane retires known Cargo links to the finished file and
+            moves it into the public slot by atomic rename. Across filesystems, or if other
+            links remain, it copies to a fresh sibling, preserves permissions and renames
+            that file instead. No copy-on-write support is required. A running process
+            retains its own image; a later Cargo build cannot write through the published
+            file. Publication is atomic per file, not a power-loss guarantee.
+
             Cargo locks a build directory through linking. Native, Rustdoc and oracle builds
             prefer the first idle directory for the same compatible inputs. Overlapping
             builds can allocate up to eight directories per key, duplicating some dependency

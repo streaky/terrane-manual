@@ -171,6 +171,15 @@ documentation:
             unsaved buffer does not replace the saved file's cache entry. Editor-generated
             files are not saved in the shared syntax or mutation caches.
 
+            A full check normally leaves a small `.trn/dependencies/projection.ref` rather
+            than another copy of the projected Rust interfaces. Compatible projects share
+            the verified result. For workspace-sensitive graphs, including build scripts and
+            procedural macros, Terrane keeps separate entries in the same managed cache. A
+            reference does not prevent collection. After eviction the next check can
+            regenerate the result offline if the toolchains and Cargo sources are still
+            available. See the
+            [[tool.packages.rust-dependencies#resolution|Rust dependency cache rules]].
+
             Native trait and call checks can reuse compiled Rust dependencies across
             compatible projects. Answers belong to the project that asked the question. A
             check with all answers already known needs no probe build directory. Temporary
@@ -222,16 +231,17 @@ documentation:
             time. Neither operation removes project outputs, lockfiles, Cargo's own
             registry, or unrelated files at the configured location.
 
-            **Upgrading from per-project caches.** There is no automatic migration or
-            deletion. Stop older Terrane commands and editors first. If you work offline,
-            keep `.trn/packages/` until you have fetched and checked each project with the
-            new compiler while online. The new compiler does not search that old directory.
-            You can then remove that directory, the old `.trn/build/consumer-tool/`,
+            **Upgrading from per-project caches.** Stop older Terrane commands and editors
+            before removing any files they may still use. If you work offline, keep
+            `.trn/packages/` until you have fetched and checked each project with the new
+            compiler while online. The new compiler does not search that old directory. You
+            can then remove that directory, the old `.trn/build/consumer-tool/`,
             `.trn/cache/mutation-sites/`, and old compiler snapshots (`compilation.json`,
             `declarations.json`, `test-*.json`, `native-reconciliation.json`) directly in
             `.trn/cache/`. Do not remove the whole `.trn/` directory or the project's
-            `terrane-dependencies.lock`. `.trn/cache/target/` still holds Cargo outputs;
-            removing it while idle reclaims older intermediates but requires a rebuild.
+            `terrane-dependencies.lock`. Older `.trn/cache/target/` directories are no
+            longer needed for ordinary application, library and test builds. Removing an
+            idle old target does not remove the current artifacts in `.trn/build/`.
     - id: compilation-reuse
       title: Compilation reuse and invalidation
       blocks:
@@ -257,8 +267,9 @@ documentation:
             the latter and resolves candidates against current types and callable contracts
             rather than caching whether a binding is mutable. Renamed and deleted paths
             leave idle entries for collection: a single compilation may see only one test
-            tier. Cargo can reuse compatible intermediates independently of project-local
-            final outputs under `.trn/cache/target`.
+            tier. Cargo can reuse compatible intermediates independently of the finished
+            outputs in `.trn/build/<role>/artifacts/<profile>/`. A failed rebuild is not a
+            successful cache hit; an older file may still be present at that path.
 
             The compiler build identity includes Rust, bundled Terrane and TOML source
             inputs in the selected compiler, Rust-analysis, ABI and support crates, plus

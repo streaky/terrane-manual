@@ -1435,7 +1435,7 @@ documentation:
       blocks:
         - type: markdown
           markdown: |-
-            Terrane first checks its exact project-local projection cache. A configured
+            Terrane first checks for an exact projection of the resolved graph. A configured
             trusted HTTPS artifact may satisfy a miss only when its dependency, feature,
             target, build-toolchain, rustdoc-toolchain, rustdoc-format, projection-schema,
             and SHA-256 content identity all match. Otherwise Terrane generates rustdoc
@@ -1450,16 +1450,21 @@ documentation:
             identical inputs and evidence therefore has the same content hash; genuine
             same-input semantic drift still fails replay validation.
 
-            Project-local generated cache paths describe roles rather than source revisions:
-            `.trn/dependencies/projection.json` holds the current projection, and
-            `oracle.json` holds identity-scoped native proof batches. Cache fingerprints are
-            stored inside those files; changed inputs regenerate and atomically replace
-            them. For portable graphs the CLI and language server keep compatible Rustdoc
-            records in the [[tool.packages.command-line#shared-cache|user cache]]. Otherwise
-            `.trn/dependencies/target/terrane-rustdoc-cache` retains them locally. The
-            `owner` and `dependency` roles keep separate records. A slot identifies the
-            Cargo package ID, crate and target, so two versions of the same crate can
-            coexist.
+            For a full locally generated projection, the CLI and editor normally keep a
+            small `.trn/dependencies/projection.ref` and read the verified interfaces from
+            the [[tool.packages.command-line#shared-cache|user cache]]. Graphs eligible for
+            reuse across projects share one result. Build scripts, procedural macros, source
+            replacements and compiler overrides can make a result workspace-specific. Those
+            results and their Rustdoc records use private entries in the managed cache. A
+            missing entry can be regenerated; a project file is never promoted to a shared
+            result.
+
+            Verified HTTPS downloads and demand-filtered results stay local in
+            `.trn/dependencies/projection.json`. Proofs stay local in `oracle.json` and
+            `program-oracle.json`. Rustdoc records distinguish owner and dependency views,
+            Cargo package ID, crate and target, so two versions of one crate can coexist.
+            The cached document preserves the package identities needed to resolve equal
+            library names. Terrane removes the raw Rustdoc output after publication.
 
             Each Rustdoc record validates the shared build inputs (including the manifest,
             lock, Cargo configuration, environment and toolchain) and the package's resolved
@@ -1469,9 +1474,9 @@ documentation:
             path-override packages instead depend on their source-tree contents and the
             aggregate local-source identity. This captures a build script or inclusion
             directive reading another tracked local package, not arbitrary files outside
-            those trees. A successful local resolution prunes unused local slots, never the
-            shared store. Exact and published projection hits do not discard slots merely
-            because those paths did not need to read Rustdoc.
+            those trees. A project cannot prune another project's records. Normal user cache
+            collection can evict idle documents. An exact projection hit does not require
+            those documents or a Rustdoc invocation.
 
             Injecting exact recursive-owner and bound-owner edges deliberately rewrites only
             the generated Cargo manifest. `terrane-dependencies.lock` preserves the complete

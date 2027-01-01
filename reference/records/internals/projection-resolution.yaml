@@ -49,11 +49,20 @@ documentation:
             identity.
 
             The effective target is selected from `CARGO_BUILD_TARGET`, then Cargo's
-            `build.target`, then the pinned stable compiler's host. The project-local cache
-            uses the stable filename `.trn/dependencies/projection.json`. Its embedded
-            identity must match current inputs; a mismatch regenerates the projection and
-            atomically replaces the file rather than creating another hash-named record.
-            Matching records still require a valid content hash.
+            `build.target`, then the pinned stable compiler's host. For full generated
+            projections the CLI and editor keep `.trn/dependencies/projection.ref` with the
+            compiler identity, exact projection identity, scope and payload checksum.
+            Resolution derives the entry from the current graph, never a path supplied by a
+            project. Non-portable graphs also require the canonical workspace. An exact
+            project file cannot seed a managed result, even through batch reuse.
+
+            Readers hold the entry while verifying its bytes. A missing, truncated,
+            undecodable, checksum-damaged or obsolete entry is a miss. An intact record for
+            the current identity must also match its semantic content hash and native
+            binding identity; disagreement is an error, as are filesystem failures. An
+            in-memory batch hit requires matching artifact bytes. Editor and compiler
+            freshness checks verify the payload, not just the reference or an advertised
+            semantic hash. A verified hit can repair a missing or stale reference.
 
             Declaration bound, call, and implementation proofs use
             `.trn/dependencies/oracle.json`. Caller obligations use the separate
@@ -165,7 +174,7 @@ documentation:
             - rust-dependency-reqwest
           markdown: |-
             Projection resolution is one transaction owned by `resolve`. It checks the exact
-            project-local cache first, records bundled distribution as explicitly skipped
+            cache for the resolved inputs first, records bundled distribution as skipped
             while no release channel exists, attempts a configured published artifact, and
             otherwise generates rustdoc locally with the pinned nightly toolchain. Every
             attempted source records a status and reason, and the final projection records
@@ -176,18 +185,26 @@ documentation:
             Initial Cargo resolution updates only the private lock. On the exact-cache,
             published-artifact, and local-rustdoc paths, only full resolution applies local
             projection history and then publishes `terrane-dependencies.lock`, after
-            resolving bound-owner dependencies and completing projection-cache work. The
-            exclusive dependency workspace lock serializes manifest writes, lock seeding,
-            Cargo execution, Rustdoc output, and cache writes for each package. Full
-            resolution holds that same lock through history and package-lock publication.
-            Publishing the intermediate manifest-only graph would remove synthetic root
-            dependency edges. Failures before this completion point must not replace an
-            existing package lock or create an incomplete one. An unchanged complete graph
-            is not rewritten.
+            resolving bound-owner dependencies. A new managed payload and then its local
+            reference are published atomically only after these steps succeed. The exclusive
+            dependency workspace lock serializes manifest writes, lock seeding, Cargo
+            execution, Rustdoc output, and cache writes for each package. Full resolution
+            holds that same lock through history and package-lock publication. Publishing
+            the intermediate manifest-only graph would remove synthetic root dependency
+            edges. Failures before this completion point must not replace an existing
+            package lock or create an incomplete one. An unchanged complete graph is not
+            rewritten.
 
             Demand-filtered resolution neither creates nor replaces the package lock or
             local projection history. It can still update the private Cargo workspace and
-            the exact projection cache at `.trn/dependencies/projection.json`.
+            local `.trn/dependencies/projection.json`. Unmanaged callers and verified HTTPS
+            downloads also retain an exact local file. A downloaded artifact need not be
+            available again to reuse it offline.
+
+            Cached Rustdoc documents carry the Cargo package identities of their external
+            artifacts. Resolution restores these associations from each document, including
+            supplemental owners, before resolving ambiguous library names. The raw JSON from
+            Cargo is retired only after successful validation and publication.
 
             Changed complete locks are written to a temporary file in the package directory
             and atomically renamed over the published lock. Existing readers retain the old
@@ -219,7 +236,8 @@ documentation:
 
             The public `projection.rs` surface owns shared metadata and projection queries.
             Implementations live under `rust_interop/projection/`: `resolution.rs` owns this
-            transaction; `artifacts.rs` owns artifact validation and cache writes;
+            transaction; `storage.rs` owns managed entries and reference validation;
+            `artifacts.rs` owns published artifact validation and atomic cache writes;
             `cargo_workspace.rs` owns Cargo execution, containment, metadata, and locks;
             `reexports.rs` owns supplemental Rustdoc discovery; `dependency_owners.rs` owns
             reachability, dependency binding, canonical naming, and Cargo-root rewrites;
@@ -1914,11 +1932,11 @@ documentation:
             source import root.
 
             The ignored `.trn/projection-cache.json` is disposable local projection
-            cache/history, distinct from `terrane-dependencies.lock` and the separate
-            `.trn/dependencies/projection.json` cache. Cache format 4 groups projected
-            member names by namespace and records removals, injected exact private owner
-            dependencies, content origin, rustdoc format, projection schema, cache identity,
-            verified content hash, and resolution events.
+            cache/history, distinct from `terrane-dependencies.lock` and the separate exact
+            projection artifact. Cache format 4 groups projected member names by namespace
+            and records removals, injected exact private owner dependencies, content origin,
+            rustdoc format, projection schema, cache identity, verified content hash, and
+            resolution events.
 
             Only full resolution reads and updates this history for replay and removal
             tracking. A demand-filtered projection can omit still-available re-exports;

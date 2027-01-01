@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: a740cdd3cef3436708bf483231e13bcb740f48388471a4b645f32359b0e67975
+  input-sha256: 8823af85819090d4a1ef27be4ef8d44dd37c11da4459144bbf654366d352e96b
 format: 1
 generated: true
 symbols:
@@ -2966,10 +2966,6 @@ symbols:
 - name: dependency
   record: std.logging
   section: dependency-bridge
-  declaration: dependency
-- name: dependency
-  record: tool.packages.rust-dependencies
-  section: resolution
   declaration: dependency
 - name: dependency-error
   record: app.error-boundaries
@@ -8036,10 +8032,6 @@ symbols:
   record: book.identity-and-movement
   section: shared-references-and-ownership
   declaration: owner
-- name: owner
-  record: tool.packages.rust-dependencies
-  section: resolution
-  declaration: owner
 - name: owner/package
   record: manual.changelog.unreleased
   section: changes-2026-10-15
@@ -8796,6 +8788,10 @@ symbols:
   record: tool.debugging
   section: commands
   declaration: program
+- name: program-oracle.json
+  record: tool.packages.rust-dependencies
+  section: resolution
+  declaration: program-oracle.json
 - name: progress-label
   record: book.complete-program
   section: dividing-the-program-into-functions
@@ -10917,6 +10913,10 @@ symbols:
   record: std.filesystem
   section: error-kinds
   declaration: storage-full
+- name: storage.rs
+  record: internals.projection.resolution
+  section: resolution
+  declaration: storage.rs
 - name: str
   record: tool.packages.rust-dependencies
   section: async-members
