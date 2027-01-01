@@ -133,13 +133,18 @@ documentation:
             share a directory with an overlapping graph. They must have a dependency in
             common and agree on every common package's source, checksum, features and
             resolved dependencies. The build kind, platform, toolchain, effective Cargo
-            configuration, environment and containment must also agree.
+            configuration and containment must also agree. A new shell, working directory or
+            timing log does not by itself require another copy of the dependencies.
 
             Generated application and test builds additionally check the actual locked
             runtime graph, profile definitions and host programs, including their build
-            dependencies. A lease only selects where Cargo looks. Cargo still checks the
-            individual host and target units, flags, selected profile and source freshness.
-            Terrane does not copy Cargo fingerprints or use a different project's binary.
+            dependencies. A lease only selects where Cargo looks. As for a graph-specific
+            directory, Cargo checks individual host and target units, flags, the selected
+            profile, source freshness and declared environment inputs. A build script must
+            declare environment changes that require it to run again. This placement rule
+            does not relax the separate checks for a finished executable, compiler snapshot
+            or Rustdoc document. Terrane does not copy Cargo fingerprints or use a different
+            project's binary.
 
             Terrane searches at most eight directories per compatible build context. Each
             accepts up to sixteen graph variants and 256 distinct projected dependencies. If

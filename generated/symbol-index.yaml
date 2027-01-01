@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 62bed446b08c32f3445704d586556209c9e5c23cb46abe09324b23d836cbabaa
+  input-sha256: b3f48722732965b12b3ef1881326fdb2a822a3cc63f163d93cc41332168b33a0
 format: 1
 generated: true
 symbols:
@@ -1505,9 +1505,17 @@ symbols:
   section: compiler-synopsis
   declaration: function captures regex-captures|none throws regex-match-error; text string
 - name: Cargo.lock
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: Cargo.lock
+- name: Cargo.lock
   record: tool.packages.rust-dependencies
   section: workflow
   declaration: Cargo.lock
+- name: Cargo.toml
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: Cargo.toml
 - name: Cargo.toml
   record: tool.source-intelligence
   section: language-server
@@ -12005,6 +12013,10 @@ symbols:
   record: tool.profiling
   section: sample-profile-application-example
   declaration: terrane
+- name: terrane-build.toml
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: terrane-build.toml
 - name: terrane-debug
   record: internals.build.toolchain-profiles
   section: generated-artifacts

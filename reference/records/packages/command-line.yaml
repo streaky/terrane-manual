@@ -248,6 +248,11 @@ documentation:
             links once. Neither predicts free space exactly: directory metadata,
             compression, shared extents and open files can affect it.
 
+            Unlike a normal build, project inspection, preview and cleanup do not follow
+            symbolic links in the supplied path, including parent directories and the
+            package manifest. Supply the real path to a package with a regular
+            `package.toml`.
+
             Referenced shared storage is a separate estimate, not an amount to add across
             projects or reclaim by cleaning this one. It includes identifiable private
             entries and surviving slots observed by builds and editor preparation, including
@@ -269,6 +274,15 @@ documentation:
             use the managed cache instead; a missing proof or document can require native
             checks or Rustdoc again. Have the pinned toolchains and Cargo sources available
             for offline rebuilding.
+
+            In older `.trn/dependencies/` directories, cleanup recognizes hash-named
+            projection, owner Rustdoc and oracle JSON only with a matching generated
+            workspace and recognizable contents. It leaves `owner-rustdoc-<hash>.identity`
+            sidecars without verifiable contents. Under `.trn/build/<hash>/` it keeps
+            `Cargo.toml` and `terrane-build.toml` as evidence of workspace ownership, along
+            with `Cargo.lock`. To remove those leftovers, first stop older tools, check that
+            the workspace is obsolete and preserve any files you need, then remove only the
+            verified leftovers by hand.
 
             Cleanup skips busy, linked, ambiguous and unrelated files. It does not
             recursively delete directories. It preserves lockfiles, current artifacts,
