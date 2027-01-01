@@ -119,11 +119,23 @@ documentation:
             backend validation. Test harnesses and application executables cannot share that
             cache. Cargo keeps the final outputs under `.trn/cache/target` and reusable
             intermediates in the [[tool.packages.command-line#shared-cache|user cache]].
-            Cargo locks a build directory through linking. Native and Rustdoc builds prefer
-            the first idle directory for the same compatible inputs. Only overlapping builds
-            allocate additional directories, up to eight per key. This can duplicate
-            dependency work during contention; further builds wait for the primary
-            directory. Idle directories are eligible for normal cache collection.
+            Cargo locks a build directory through linking. Native, Rustdoc and oracle builds
+            prefer the first idle directory for the same compatible inputs. Overlapping
+            builds can allocate up to eight directories per key, duplicating some dependency
+            work. Further builds wait for the primary directory. Idle directories are
+            eligible for normal cache collection.
+
+            Oracle checks use a separate build key for their pinned nightly, target,
+            resolved Cargo graph, effective configuration, mutable sources and containment
+            policy. Giving an already resolved dependency a direct name can reuse the same
+            compiled dependencies if the non-root Cargo nodes, including features, are
+            unchanged. Caller proofs still use the fully bound graph. Only the leased build
+            directory and the probe workspace need write access under containment. The check
+            disables incremental compilation, keeps final outputs local, and discards the
+            generated package's intermediate files after reading Cargo's evidence, including
+            failed checks. The next batch clears interrupted probe work before compiling.
+            Dependencies remain available for reuse; the application and test build profiles
+            are unchanged.
 
             Buildable consumer tools keep their mutable host crate and target together in
             the locked tool entry, separate from a verified dependency's source tree. The

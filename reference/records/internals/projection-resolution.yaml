@@ -55,20 +55,31 @@ documentation:
             atomically replaces the file rather than creating another hash-named record.
             Matching records still require a valid content hash.
 
-            Native bound, call, and implementation probe reports share
-            `.trn/dependencies/oracle.json`. Its identity-scoped batch maps preserve useful
-            answers for different question batches; changing the identity discards the old
-            reports. Malformed or obsolete cache JSON, including a body incompatible with
-            the current schema under the same identity, is a cache miss and regenerates
-            native proof rather than permanently failing analysis. Actual filesystem I/O
-            failures remain errors. Writes replace the complete file atomically; a failed
-            write or replacement removes its temporary file without altering the old target.
+            Declaration bound, call, and implementation proofs use
+            `.trn/dependencies/oracle.json`. Caller obligations use the separate
+            `.trn/dependencies/program-oracle.json`. Each retains decisive answers by
+            question within the proof graph; changing its identity discards the old reports.
+            Malformed or obsolete cache JSON, including a body incompatible with the current
+            schema under the same identity, is a cache miss and regenerates native proof
+            rather than permanently failing analysis. Actual filesystem I/O failures remain
+            errors. Writes replace the complete file atomically; a failed write or
+            replacement removes its temporary file without altering the old target.
 
             Each nonempty oracle operation holds an exclusive workspace file lock across
-            cache loading, generated probe replacement, Cargo execution, and cache
-            publication. Cargo's own build lock does not protect generated probe inputs: a
-            concurrent editor or CLI must not remove another batch's sources while its
-            compiler waits, or publish evidence for a different batch.
+            cache loading, generated probe replacement, Cargo execution, attribution,
+            cleanup and cache publication. Cargo's own build lock does not protect generated
+            inputs. A cache miss leases compatible intermediate storage; neither a recycled
+            binary name nor a fresh Cargo fingerprint is proof. Cargo evidence must match
+            the current manifest, binary and generated source.
+
+            Declaration probes defer open generic owners until selection; a closed
+            specialization or a bare alias with defaults can still be checked. A borrowed
+            result with an open owner parameter is not a concrete capability question.
+            Specialization must bind the native spelling and the projected owner together.
+            Generic assertions check the trait inside the declared type and lifetime scope,
+            without assuming the queried bound. A type that is not well-formed or an error
+            outside the assertion is not a negative proof. Inconclusive evidence is not
+            saved as a reusable answer.
 
             Sysroot `core` Rustdoc surveys reuse
             `.trn/dependencies/rust-survey/sysroot/core/<target>/core.json` only when the

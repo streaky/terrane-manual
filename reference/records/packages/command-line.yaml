@@ -171,6 +171,12 @@ documentation:
             unsaved buffer does not replace the saved file's cache entry. Editor-generated
             files are not saved in the shared syntax or mutation caches.
 
+            Native trait and call checks can reuse compiled Rust dependencies across
+            compatible projects. Answers belong to the project that asked the question. A
+            check with all answers already known needs no probe build directory. Temporary
+            checks do not keep a Rust incremental history for each question. This does not
+            change incremental compilation for your application or tests.
+
             Use a private local filesystem that supports advisory locks and atomic renames.
             To relocate the cache, set an absolute `cache.directory` in
             `~/.terrane/config.yaml` or set `TERRANE_CACHE_DIR` in the process environment.
