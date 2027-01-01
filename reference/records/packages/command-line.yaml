@@ -181,10 +181,12 @@ documentation:
             [[tool.packages.rust-dependencies#resolution|Rust dependency cache rules]].
 
             Native trait and call checks can reuse compiled Rust dependencies across
-            compatible projects. Answers belong to the project that asked the question. A
-            check with all answers already known needs no probe build directory. Temporary
-            checks do not keep a Rust incremental history for each question. This does not
-            change incremental compilation for your application or tests.
+            compatible projects. Answers belong to the project that asked the question.
+            Declaration and caller answers occupy separate private entries in the user
+            cache. Either can expire without losing the other. A check with all answers
+            already known needs no probe build directory. Temporary checks do not keep a
+            Rust incremental history for each question. This does not change incremental
+            compilation for your application or tests.
 
             Use a private local filesystem that supports advisory locks and atomic renames.
             To relocate the cache, set an absolute `cache.directory` in
@@ -231,17 +233,44 @@ documentation:
             time. Neither operation removes project outputs, lockfiles, Cargo's own
             registry, or unrelated files at the configured location.
 
-            **Upgrading from per-project caches.** Stop older Terrane commands and editors
-            before removing any files they may still use. If you work offline, keep
-            `.trn/packages/` until you have fetched and checked each project with the new
-            compiler while online. The new compiler does not search that old directory. You
-            can then remove that directory, the old `.trn/build/consumer-tool/`,
-            `.trn/cache/mutation-sites/`, and old compiler snapshots (`compilation.json`,
-            `declarations.json`, `test-*.json`, `native-reconciliation.json`) directly in
-            `.trn/cache/`. Do not remove the whole `.trn/` directory or the project's
-            `terrane-dependencies.lock`. Older `.trn/cache/target/` directories are no
-            longer needed for ordinary application, library and test builds. Removing an
-            idle old target does not remove the current artifacts in `.trn/build/`.
+            **Inspecting one project.** Run `terrane cache info --project` in a package
+            directory or supply the directory or `package.toml` after `--project`. This
+            accounts for regular files under `.trn/` without building the package. It
+            separates deliverables, rebuildable work, protected data, recognized legacy
+            files and unclassified files. Logical length and allocated blocks count hard
+            links once. Neither predicts free space exactly: directory metadata,
+            compression, shared extents and open files can affect it.
+
+            Referenced shared storage is a separate estimate, not an amount to add across
+            projects or reclaim by cleaning this one. It includes identifiable private
+            entries and surviving slots observed by builds and editor preparation, including
+            earlier configurations. The observation list is bounded, best effort and itself
+            collectible. Older builds, eviction and busy entries can leave the estimate
+            incomplete. Inspection neither refreshes entry ages nor keeps entries alive
+            afterward. Only explicit inspection walks these trees.
+
+            **Upgrading from per-project caches.** Stop older commands and editors that may
+            not use today's locks. Run `terrane cache clean --project --dry-run` to preview
+            eligible files by reason and see examples of skipped paths. Run
+            `terrane cache clean --project` to repeat the checks and remove eligible files.
+            Both accept the same optional package path as inspection. Omitting `--project`
+            from `clean` instead clears idle entries in the shared user cache.
+
+            Project cleanup removes recognized old compiler snapshots, proof maps, generated
+            files from obsolete workspaces, Rustdoc records and Cargo intermediates. It can
+            also remove a staged executable that matches a published copy. Current commands
+            use the managed cache instead; a missing proof or document can require native
+            checks or Rustdoc again. Have the pinned toolchains and Cargo sources available
+            for offline rebuilding.
+
+            Cleanup skips busy, linked, ambiguous and unrelated files. It does not
+            recursively delete directories. It preserves lockfiles, current artifacts,
+            inspection sources, projection history, local `projection.json`, generated
+            consumer output, exports and nested packages. Empty directories and uncertain
+            files may remain. In particular, older `.trn/packages/` may be your only offline
+            source. The current compiler does not search it; keep it until you have fetched
+            and checked the package with the new compiler. Never remove
+            `terrane-dependencies.lock` as a cache migration step.
     - id: compilation-reuse
       title: Compilation reuse and invalidation
       blocks:

@@ -152,9 +152,12 @@ documentation:
             overlap with rebuilds. The collector skips any staged workspace still in use
             rather than waiting for the tool to finish.
 
-            Terrane does not create a workspace directory for each source revision.
-            Recognized legacy hash-named generated workspaces are removed during the
-            cutover.
+            Terrane does not create a workspace directory for each source revision. Builds
+            leave old hash-named workspaces and project Cargo targets alone.
+            [[tool.packages.command-line#shared-cache|Project cleanup]] can retire
+            identified old generated sources and individual Cargo intermediates under the
+            appropriate locks. A staged executable needs a matching published copy; a target
+            directory name or an old marker alone is not enough.
     - id: native-artifact-kind
       title: Native artifact kind
       blocks:

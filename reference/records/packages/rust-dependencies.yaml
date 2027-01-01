@@ -1460,11 +1460,13 @@ documentation:
             result.
 
             Verified HTTPS downloads and demand-filtered results stay local in
-            `.trn/dependencies/projection.json`. Proofs stay local in `oracle.json` and
-            `program-oracle.json`. Rustdoc records distinguish owner and dependency views,
-            Cargo package ID, crate and target, so two versions of one crate can coexist.
-            The cached document preserves the package identities needed to resolve equal
-            library names. Terrane removes the raw Rustdoc output after publication.
+            `.trn/dependencies/projection.json`. The CLI and editor retain declaration and
+            caller proofs in separate private entries in the user cache. An evicted answer
+            can be checked again with the same offline inputs. Rustdoc records distinguish
+            owner and dependency views, Cargo package ID, crate and target, so two versions
+            of one crate can coexist. The cached document preserves the package identities
+            needed to resolve equal library names. Terrane removes the raw Rustdoc output
+            after publication.
 
             Each Rustdoc record validates the shared build inputs (including the manifest,
             lock, Cargo configuration, environment and toolchain) and the package's resolved

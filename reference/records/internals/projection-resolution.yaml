@@ -64,22 +64,27 @@ documentation:
             freshness checks verify the payload, not just the reference or an advertised
             semantic hash. A verified hit can repair a missing or stale reference.
 
-            Declaration bound, call, and implementation proofs use
-            `.trn/dependencies/oracle.json`. Caller obligations use the separate
-            `.trn/dependencies/program-oracle.json`. Each retains decisive answers by
-            question within the proof graph; changing its identity discards the old reports.
-            Malformed or obsolete cache JSON, including a body incompatible with the current
-            schema under the same identity, is a cache miss and regenerates native proof
-            rather than permanently failing analysis. Actual filesystem I/O failures remain
-            errors. Writes replace the complete file atomically; a failed write or
-            replacement removes its temporary file without altering the old target.
+            The CLI and editor keep declaration bound, call and implementation answers
+            (`oracle.json`) and caller answers (`program-oracle.json`) in separate
+            collectible entries, private to the canonical dependency workspace. Each retains
+            decisive answers by question within one proof graph. Changing its identity
+            discards the old reports. Project-local maps are not promoted. Unmanaged
+            analysis still uses files in its own workspace. Malformed or obsolete cache
+            JSON, including a body incompatible with the current schema under the same
+            identity, is a cache miss and regenerates native proof rather than permanently
+            failing analysis. Actual filesystem I/O failures remain errors. Writes replace
+            the complete file atomically; a failed write or replacement removes its
+            temporary file without altering the old target.
 
             Each nonempty oracle operation holds an exclusive workspace file lock across
-            cache loading, generated probe replacement, Cargo execution, attribution,
-            cleanup and cache publication. Cargo's own build lock does not protect generated
-            inputs. A cache miss leases compatible intermediate storage; neither a recycled
-            binary name nor a fresh Cargo fingerprint is proof. Cargo evidence must match
-            the current manifest, binary and generated source.
+            generated probe replacement, Cargo execution, attribution and cleanup. Managed
+            answer readers and writers take the proof entry after the workspace lock and
+            retain it from lookup through any merge and atomic publication. Collection skips
+            a leased entry; it can evict idle answers independently of projections and
+            native intermediates. Cargo's own build lock does not protect generated inputs.
+            A cache miss leases compatible intermediate storage; neither a recycled binary
+            name nor a fresh Cargo fingerprint is proof. Cargo evidence must match the
+            current manifest, binary and generated source.
 
             Declaration probes defer open generic owners until selection; a closed
             specialization or a bare alias with defaults can still be checked. A borrowed
@@ -90,9 +95,9 @@ documentation:
             outside the assertion is not a negative proof. Inconclusive evidence is not
             saved as a reusable answer.
 
-            Sysroot `core` Rustdoc surveys reuse
-            `.trn/dependencies/rust-survey/sysroot/core/<target>/core.json` only when the
-            adjacent `.artifact-identity` matches the stable build toolchain, Rustdoc
+            Managed sysroot `core` Rustdoc surveys use the user cache. Unmanaged surveys use
+            `.trn/dependencies/rust-survey/sysroot/core/<target>/core.json`. Both require
+            the adjacent `.artifact-identity` to match the stable build toolchain, Rustdoc
             nightly, JSON format, and target. A missing or mismatched marker automatically
             removes that owned core cache directory before regeneration. Unrelated `.trn`
             artifacts are preserved. Strict schema validation runs before publishing the

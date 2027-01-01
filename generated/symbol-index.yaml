@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 8823af85819090d4a1ef27be4ef8d44dd37c11da4459144bbf654366d352e96b
+  input-sha256: 909b181108a68a681012c8fd1b58c76760e541c2f0b14a841a2fc82696563915
 format: 1
 generated: true
 symbols:
@@ -1832,6 +1832,10 @@ symbols:
   record: manual.changelog.unreleased
   section: changes-2026-12-20
   declaration: clean
+- name: clean
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: clean
 - name: clear
   record: internals.collections.lifetime
   section: mutation-release-points
@@ -2076,10 +2080,6 @@ symbols:
   record: lang.declarations.annotations
   section: grammar-and-targets
   declaration: command-option
-- name: compilation.json
-  record: tool.packages.command-line
-  section: shared-cache
-  declaration: compilation.json
 - name: compilation.warnings
   record: internals.testing.conformance-timing
   section: checking-independent-inputs
@@ -2827,10 +2827,6 @@ symbols:
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
   declaration: declarations
-- name: declarations.json
-  record: tool.packages.command-line
-  section: shared-cache
-  declaration: declarations.json
 - name: decode
   record: manual.changelog.unreleased
   section: changes-2026-11-24
@@ -7245,10 +7241,6 @@ symbols:
   record: internals.optimization.proof-guided-lowering
   section: borrowed-observations
   declaration: native-read-storage
-- name: native-reconciliation.json
-  record: tool.packages.command-line
-  section: shared-cache
-  declaration: native-reconciliation.json
 - name: native-socket-address
   record: std.networking.operations
   section: native-transport
@@ -7921,8 +7913,8 @@ symbols:
   section: unions
   declaration: or
 - name: oracle.json
-  record: tool.packages.rust-dependencies
-  section: resolution
+  record: internals.projection.resolution
+  section: identity
   declaration: oracle.json
 - name: ordinary-view
   record: book.classes-interfaces-and-traits
@@ -8119,6 +8111,10 @@ symbols:
 - name: package.toml
   record: tool.packages.command-line
   section: package-management
+  declaration: package.toml
+- name: package.toml
+  record: tool.packages.command-line
+  section: shared-cache
   declaration: package.toml
 - name: package.toml
   record: tool.packages.package-manifest
@@ -8789,8 +8785,8 @@ symbols:
   section: commands
   declaration: program
 - name: program-oracle.json
-  record: tool.packages.rust-dependencies
-  section: resolution
+  record: internals.projection.resolution
+  section: identity
   declaration: program-oracle.json
 - name: progress-label
   record: book.complete-program
@@ -8840,6 +8836,10 @@ symbols:
   record: internals.testing.conformance-timing
   section: generated-crate-isolation
   declaration: projection-history
+- name: projection.json
+  record: tool.packages.command-line
+  section: shared-cache
+  declaration: projection.json
 - name: projection.rs
   record: internals.projection.resolution
   section: resolution
