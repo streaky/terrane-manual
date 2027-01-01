@@ -128,10 +128,24 @@ documentation:
             file. Publication is atomic per file, not a power-loss guarantee.
 
             Cargo locks a build directory through linking. Native, Rustdoc and oracle builds
-            prefer the first idle directory for the same compatible inputs. Overlapping
-            builds can allocate up to eight directories per key, duplicating some dependency
-            work. Further builds wait for the primary directory. Idle directories are
-            eligible for normal cache collection.
+            use separate, exclusively leased directories. A generated projection consisting
+            only of pinned registry libraries without build scripts or procedural macros can
+            share a directory with an overlapping graph. They must have a dependency in
+            common and agree on every common package's source, checksum, features and
+            resolved dependencies. The build kind, platform, toolchain, effective Cargo
+            configuration, environment and containment must also agree.
+
+            Generated application and test builds additionally check the actual locked
+            runtime graph, profile definitions and host programs, including their build
+            dependencies. A lease only selects where Cargo looks. Cargo still checks the
+            individual host and target units, flags, selected profile and source freshness.
+            Terrane does not copy Cargo fingerprints or use a different project's binary.
+
+            Terrane searches at most eight directories per compatible build context. Each
+            accepts up to sixteen graph variants and 256 distinct projected dependencies. If
+            none is suitable and idle, the ordinary graph-specific policy can use up to
+            eight directories before waiting for its primary one. Busy builds can therefore
+            duplicate work. Normal collection can remove any idle directory.
 
             Oracle checks use a separate build key for their pinned nightly, target,
             resolved Cargo graph, effective configuration, mutable sources and containment
@@ -198,12 +212,9 @@ documentation:
             Cargo manifest does not inherit workspace-root profile settings.
 
             Changing the profile does not delete older Cargo artifacts. Existing
-            `target/debug` entries remain usable until a separately chosen stale- artifact
-            policy removes them, while newly compiled artifacts use the smaller profile.
-            Generated Terrane programs retain their ordinary project-local cache today. A
-            future shared generated-target pool must use exact toolchain, target, profile,
-            rustflag, support, and dependency identities plus bounded eviction; a merely
-            similar build is never a valid cache hit.
+            `target/debug` entries remain usable until removed. The generated program's
+            published output is project-local; Cargo's reusable intermediates belong to the
+            managed cache. A similar build is never evidence that the output is current.
     - id: maintenance
       title: Maintenance rule
       blocks:

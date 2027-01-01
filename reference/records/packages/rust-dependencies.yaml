@@ -1454,10 +1454,9 @@ documentation:
             small `.trn/dependencies/projection.ref` and read the verified interfaces from
             the [[tool.packages.command-line#shared-cache|user cache]]. Graphs eligible for
             reuse across projects share one result. Build scripts, procedural macros, source
-            replacements and compiler overrides can make a result workspace-specific. Those
-            results and their Rustdoc records use private entries in the managed cache. A
-            missing entry can be regenerated; a project file is never promoted to a shared
-            result.
+            replacements and compiler overrides can make the projection workspace-specific.
+            Such projections use private entries in the managed cache. A missing entry can
+            be regenerated; a project file is never promoted to a shared result.
 
             Verified HTTPS downloads and demand-filtered results stay local in
             `.trn/dependencies/projection.json`. The CLI and editor retain declaration and
@@ -1468,17 +1467,24 @@ documentation:
             needed to resolve equal library names. Terrane removes the raw Rustdoc output
             after publication.
 
-            Each Rustdoc record validates the shared build inputs (including the manifest,
-            lock, Cargo configuration, environment and toolchain) and the package's resolved
-            dependency closure. A `registry+` or `sparse+` archive marked `.cargo-ok` is
-            identified by its resolved node and lock checksum. A closure containing only
-            such archives is independent of local source edits. Path, git, vendored and
-            path-override packages instead depend on their source-tree contents and the
-            aggregate local-source identity. This captures a build script or inclusion
-            directive reading another tracked local package, not arbitrary files outside
-            those trees. A project cannot prune another project's records. Normal user cache
-            collection can evict idle documents. An exact projection hit does not require
-            those documents or a Rustdoc invocation.
+            A managed Rustdoc document can cross different project graphs when the pinned
+            Cargo reports the same library compilation and dependencies for the selected
+            target. The complete selected set must be checksum-pinned registry archives,
+            without build scripts or procedural macros. An unrelated build script does not
+            disqualify such a document. Features, target, profile, dependency edges, Cargo
+            configuration, environment, toolchain and containment still matter. A document
+            hit may require Cargo to plan the work, without generating the document again.
+
+            Otherwise Terrane keeps the manifest, lock and resolved closure in the document
+            identity and isolates workspace-sensitive results. A `registry+` or `sparse+`
+            archive marked `.cargo-ok` is identified by its resolved package and lock
+            checksum. An archive-only closure is independent of local source edits. Path,
+            git, vendored and path-override packages instead depend on their source-tree
+            contents and the aggregate local-source identity. This captures a build script
+            or inclusion directive reading another tracked local package, not arbitrary
+            files outside those trees. A project cannot prune another project's records.
+            Normal user cache collection can evict idle documents. An exact projection hit
+            does not require those documents or a Rustdoc invocation.
 
             Injecting exact recursive-owner and bound-owner edges deliberately rewrites only
             the generated Cargo manifest. `terrane-dependencies.lock` preserves the complete

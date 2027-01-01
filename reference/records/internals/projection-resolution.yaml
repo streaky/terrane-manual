@@ -161,9 +161,9 @@ documentation:
             `cache_identity` and `selected_target`. The resolution transaction combines that
             identity with local source and effective configuration fingerprints from
             `crates/terrane-compiler/src/cache_identity.rs`. Supplemental owner Rustdoc
-            caches use the same local-input fingerprint. The identity is deliberately
-            environment-specific when graph, source, configuration, target, toolchain, or
-            containment differs; it is not part of the reviewed semantic surface fixture.
+            records use the same local-input fingerprint for mutable closures. Projection
+            identity remains specific to the graph, source, configuration, target, toolchain
+            and containment. It is not part of the reviewed semantic surface fixture.
             `target_reads_cargo_config` covers target-sensitive construction, while
             `migration_detects_replay_drift` proves that one exact identity cannot admit two
             content hashes.
@@ -205,6 +205,20 @@ documentation:
             local `.trn/dependencies/projection.json`. Unmanaged callers and verified HTTPS
             downloads also retain an exact local file. A downloaded artifact need not be
             available again to reuse it offline.
+
+            For an eligible managed document, Terrane asks the pinned nightly Cargo for the
+            unit graph of the frozen Rustdoc invocation under the same containment. Metadata
+            alone can merge features from distinct host and target units. A single
+            target-library plan with one unit per package can be identified by the selected
+            checksums, sources, targets, modes, profiles, features and edges (including
+            dependency names). Unit indices are local to a plan, so the key uses resolved
+            package IDs. Both the public and hidden views also require matching execution
+            inputs, Rustdoc version, arguments and format.
+
+            A missing or ambiguous plan, a mutable source, a build script or a procedural
+            macro in that plan cannot establish independent reuse. The ordinary manifest,
+            lock, closure and workspace checks still apply in these cases. Reusing a
+            document never reuses another graph's binding, admission, history or proof.
 
             Cached Rustdoc documents carry the Cargo package identities of their external
             artifacts. Resolution restores these associations from each document, including

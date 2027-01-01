@@ -180,6 +180,13 @@ documentation:
             available. See the
             [[tool.packages.rust-dependencies#resolution|Rust dependency cache rules]].
 
+            Adding a Rust dependency need not rebuild the others. Two projects can share an
+            independent Rustdoc document even when their full projections are different. On
+            compatible registry graphs Cargo can also reuse compiled dependencies. Changed
+            features, native build inputs or a busy build directory can require another
+            copy. A shared document does not import another project's aliases, expose its
+            dependencies or change your lockfile.
+
             Native trait and call checks can reuse compiled Rust dependencies across
             compatible projects. Answers belong to the project that asked the question.
             Declaration and caller answers occupy separate private entries in the user
