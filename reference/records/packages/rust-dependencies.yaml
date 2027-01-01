@@ -219,7 +219,11 @@ documentation:
             explicitly from `/deps/<alias>/...`. Projection prefers a substantive public
             path over one beneath a `prelude` module, then chooses the shortest path and
             lexical order at equal depth. Re-exports of one item are therefore one type
-            while unrelated same-named items remain distinct.
+            while unrelated same-named items remain distinct. If two versions of a crate
+            supply the same type name through another library's signatures, import the
+            intended type from its declared dependency alias or an explicit re-export. A
+            matching path alone does not give the intermediate library an unambiguous type
+            to export.
 
             Rust associated functions remain static members of their projected class and use
             `Class::function`; they are not imported as independent namespace functions.
@@ -1456,7 +1460,10 @@ documentation:
             reuse across projects share one result. Build scripts, procedural macros, source
             replacements and compiler overrides can make the projection workspace-specific.
             Such projections use private entries in the managed cache. A missing entry can
-            be regenerated; a project file is never promoted to a shared result.
+            be regenerated; a project file is never promoted to a shared result. Rebuilding
+            the compiler does not invalidate a compatible generated interface. A projection
+            schema change does: Terrane regenerates the interface on the next check, without
+            requiring a lockfile change.
 
             Verified HTTPS downloads and demand-filtered results stay local in
             `.trn/dependencies/projection.json`. The CLI and editor retain declaration and

@@ -1052,6 +1052,17 @@ documentation:
             - **Fixed — optional assignments.** Assigning an incompatible constructor or
               method result to an existing optional variable now reports `T0002` before Rust
               compilation. See [[lang.declarations.bindings#declarations|bindings]].
+    - id: changes-2027-01-01
+      title: "2027-01-01"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Fixed — versioned Rust types.** Two versions with the same library path can
+              no longer supply each other's fields or methods through an inferred facade
+              name. Use an
+              [[tool.packages.rust-dependencies#imports|explicit owner or re-export]] for an
+              ambiguous name. Existing projections regenerate once. Compatible compiler
+              builds then reuse the verified interfaces.
   see-also:
     - manual.changelog
     - lang.types.references

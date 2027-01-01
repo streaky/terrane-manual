@@ -51,10 +51,13 @@ documentation:
             The effective target is selected from `CARGO_BUILD_TARGET`, then Cargo's
             `build.target`, then the pinned stable compiler's host. For full generated
             projections the CLI and editor keep `.trn/dependencies/projection.ref` with the
-            compiler identity, exact projection identity, scope and payload checksum.
-            Resolution derives the entry from the current graph, never a path supplied by a
-            project. Non-portable graphs also require the canonical workspace. An exact
-            project file cannot seed a managed result, even through batch reuse.
+            projection schema, exact projection identity, scope and payload checksum. The
+            schema and resolved inputs, not the build identity of the compiler executable,
+            select the managed interface. A compiler rebuild can reuse the interface without
+            reusing a compiler snapshot. Resolution derives the entry from the current
+            graph, never a path supplied by a project. Non-portable graphs also require the
+            canonical workspace. An exact project file cannot seed a managed result, even
+            through batch reuse.
 
             Readers hold the entry while verifying its bytes. A missing, truncated,
             undecodable, checksum-damaged or obsolete entry is a miss. An intact record for
@@ -1070,6 +1073,7 @@ documentation:
             - projected-constructor-selected-wrong-field-write
             - projected-constructor-selected-nonscalar-operation
             - projected-constructor-selected-collection-parameters
+            - projected-versioned-trait-defaults
           markdown: |-
             Projection metadata retains every correlated result-only Rust generic parameter,
             their one recursive result template, and each parameter's complete rendered
@@ -1130,7 +1134,14 @@ documentation:
             qualify alias documents and imported crate identities. Resolution follows the
             referencing package's dependency graph; Cargo artifact provenance distinguishes
             renamed dependencies whose library targets share a name. A document for another
-            version cannot supply the alias's target or default error.
+            version cannot supply the alias's target or default error. A signature path that
+            names more than one Rustdoc definition does not establish a unique facade
+            export. Never select a definition by traversal order. Fields keep their exact
+            package-qualified types; distinct backing types sharing a short name use the
+            usual disambiguated source names. A descriptor needs an opaque backing only when
+            the combined declarations and re-exports lack its exact native type. A fallback
+            cannot hide a declared owner's fields or methods. Explicit public aliases still
+            select their defining package.
 
             Error identity reconciliation uses the complete canonical facade inventory
             before transitive reachability or private-owner discovery. Each provider
