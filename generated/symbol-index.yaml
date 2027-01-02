@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 537499878f859a234daf751647e7243c0190156ccf02f4e1d5273a27f22184d6
+  input-sha256: 6097c3489acddec5b6295bb8e14696c1d8f48e7c332b3d262aef0d39ddbd07c1
 format: 1
 generated: true
 symbols:
@@ -1520,6 +1520,10 @@ symbols:
   record: tool.source-intelligence
   section: language-server
   declaration: Cargo.toml
+- name: CARGO_BUILD_JOBS
+  record: internals.testing.conformance-timing
+  section: collection-protocol
+  declaration: CARGO_BUILD_JOBS
 - name: CARGO_BUILD_TARGET
   record: internals.projection.resolution
   section: identity
@@ -12265,6 +12269,14 @@ symbols:
   record: internals.testing.conformance-timing
   section: collection-protocol
   declaration: TERRANE_SCORECARD_JOBS
+- name: TERRANE_TEST_BUILD_JOBS
+  record: internals.testing.conformance-timing
+  section: collection-protocol
+  declaration: TERRANE_TEST_BUILD_JOBS
+- name: TERRANE_TEST_BUILDS
+  record: internals.testing.conformance-timing
+  section: collection-protocol
+  declaration: TERRANE_TEST_BUILDS
 - name: TERRANE_TEST_TIMING_FILE
   record: internals.testing.conformance-timing
   section: collection-protocol

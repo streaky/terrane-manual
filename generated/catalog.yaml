@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 537499878f859a234daf751647e7243c0190156ccf02f4e1d5273a27f22184d6
+  input-sha256: 6097c3489acddec5b6295bb8e14696c1d8f48e7c332b3d262aef0d39ddbd07c1
 format: 2
 generated: true
 records:
@@ -3759,6 +3759,9 @@ records:
     conformance: []
     compiler:
     - docs/measure-test-times.py
+    - tools/native_build_budget.py
+    - tools/rust_coverage.py
+    - crates/terrane-rust-analysis/src/test_build.rs
     - crates/terrane-cli/tests/cli.rs
     - crates/terrane-compiler/src/check_batch.rs
     - crates/terrane-compiler/src/compilation_progress.rs

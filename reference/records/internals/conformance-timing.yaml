@@ -38,6 +38,25 @@ documentation:
             recorded as ignored rather than falsely failed; a drop guard still records a
             real active case failure. Normal test runs without the environment variable
             perform no timing-file I/O.
+        - type: markdown
+          markdown: >-
+            The timing and Rust coverage drivers budget generated native builds separately
+            from test workers. By default, at most two concurrent builds share up to eight
+            Cargo jobs, reduced to fit the available CPUs. `TERRANE_TEST_BUILD_JOBS`
+            overrides the shared job count. `TERRANE_TEST_BUILDS` limits simultaneous builds
+            and cannot exceed that count. Specify positive integers. The outer Cargo build
+            defaults to the smaller of eight jobs and the shared budget. Setting
+            `CARGO_BUILD_JOBS` instead of `TERRANE_TEST_BUILD_JOBS` selects a fixed
+            per-invocation limit while retaining the simultaneous-build limit.
+        - type: markdown
+          markdown: >-
+            Each admitted build reserves its first job before selecting a native cache
+            directory. Cargo borrows additional jobs from the same run-local jobserver.
+            Waiting builds can reuse newly warmed directories. The native lease still covers
+            publication, and the budget does not serialize execution of the resulting
+            programs. Run summaries record the scheduling settings. They are not
+            machine-wide limits, limits on linker threads, or defaults for ordinary compiler
+            invocations.
     - id: scoreboard-identity
       title: Scoreboard identity
       blocks:
@@ -376,6 +395,9 @@ provenance:
   conformance: []
   compiler:
     - docs/measure-test-times.py
+    - tools/native_build_budget.py
+    - tools/rust_coverage.py
+    - crates/terrane-rust-analysis/src/test_build.rs
     - crates/terrane-cli/tests/cli.rs
     - crates/terrane-compiler/src/check_batch.rs
     - crates/terrane-compiler/src/compilation_progress.rs
