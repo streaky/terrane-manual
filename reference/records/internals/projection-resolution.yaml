@@ -94,9 +94,13 @@ documentation:
             result with an open owner parameter is not a concrete capability question.
             Specialization must bind the native spelling and the projected owner together.
             Generic assertions check the trait inside the declared type and lifetime scope,
-            without assuming the queried bound. A type that is not well-formed or an error
-            outside the assertion is not a negative proof. Inconclusive evidence is not
-            saved as a reusable answer.
+            without assuming the queried bound. Rust can infer a type parameter used only by
+            the bound, such as an associated database type. That does not let it choose a
+            convenient lifetime. The assertion must hold for every assignment of the named
+            lifetimes allowed by their declarations. Repeated names designate the same
+            lifetime; distinct names are independent unless constrained. A type that is not
+            well-formed or an error outside the assertion is not a negative proof.
+            Inconclusive evidence is not saved as a reusable answer.
 
             Managed sysroot `core` Rustdoc surveys use the user cache. Unmanaged surveys use
             `.trn/dependencies/rust-survey/sysroot/core/<target>/core.json`. Both require
@@ -247,7 +251,11 @@ documentation:
             generated library itself must be empty. This comparison covers the observable
             result of host code; matching package names or build directories cannot.
 
-            Changed or incomplete evidence sends those questions back to Rust. A failed
+            Changed or incomplete evidence sends those questions back to Rust under the same
+            native build lease as the initial check. A dependency can embed its build path
+            in its metadata. A different lane on a later request may therefore cause a miss;
+            ignoring those bytes could hide genuine build-script output. A change between
+            checks within a lease prevents combining incompatible answers. A failed
             dependency check is an error, not a refuted bound. Inconclusive results remain
             retryable. Only positive and negative decisions travel, never source locations,
             diagnostics or project history. Calls, controls and questions with inferred
@@ -394,16 +402,19 @@ documentation:
             Rustdoc cache.
 
             Rustdoc metadata has a separate cache so projection schema or source-demand
-            changes need not rerun Rustdoc. Its identity includes the generated Cargo
-            manifest and lock, local Rust source and effective Cargo configuration identity,
-            inherited environment, exact package and crate, target, hidden-item mode,
-            containment, and pinned Rustdoc toolchain and format. Public dependency and
-            supplemental owner records are separate. A miss generates and validates the
-            document before replacing its record atomically.
+            changes need not rerun Rustdoc. Private documents include the generated Cargo
+            manifest and lock, resolved closure and relevant local sources in their
+            identity. Portable documents use the selected library units described in
+            [[internals.projection.resolution#resolution|ordered resolution]] instead. Both
+            require compatible Cargo configuration, inherited environment, exact package and
+            crate, target, hidden-item mode, containment, and pinned Rustdoc toolchain and
+            format. Public dependency and supplemental owner records are separate. A miss
+            generates and validates the document before replacing its record atomically.
 
-            A Rustdoc cache hit skips Cargo for that document. Build scripts can read
-            arbitrary inherited variables, so environments that differ only in incidental
-            shell or editor variables can still miss the same Rustdoc record.
+            A Rustdoc cache hit skips document generation. Changing directory alone does not
+            invalidate the record through shell bookkeeping. Other inherited variables can
+            still cause a miss because build scripts can read them. See
+            [[internals.build.toolchain-profiles#generated-artifacts|generated builds]].
 
             Trait recovery indexes defining Rustdoc trait declarations and prepares
             signature path maps once per document. Discovery considers all admissible

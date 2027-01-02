@@ -1063,6 +1063,16 @@ documentation:
               [[tool.packages.rust-dependencies#imports|explicit owner or re-export]] for an
               ambiguous name. Existing projections regenerate once. Compatible compiler
               builds then reuse the verified interfaces.
+    - id: changes-2027-01-02
+      title: "2027-01-02"
+      blocks:
+        - type: markdown
+          markdown: |-
+            - **Changed — native build environment.** Compiler-managed Cargo builds no
+              longer inherit `PWD`, `OLDPWD`, `SHLVL` or `_` from the invoking shell. Use
+              `CARGO_MANIFEST_DIR` for crate-relative build inputs. The program's runtime
+              environment is unchanged. See
+              [[internals.build.toolchain-profiles#generated-artifacts|generated builds]].
   see-also:
     - manual.changelog
     - lang.types.references

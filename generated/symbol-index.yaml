@@ -1,6 +1,6 @@
 generation:
   tool: tools/generate_manual_catalog.py
-  input-sha256: 6ce5d94d0f0679f5807e23d79e5177488b570f951ee6d2aa6d5752febfe2815a
+  input-sha256: 4803c895e78681adfd85b926c7badfc9fedc1ceeda823c37c25ebf1cdc8d32cf
 format: 1
 generated: true
 symbols:
@@ -1292,6 +1292,10 @@ symbols:
   record: tool.packages.package-manifest
   section: capabilities-and-effects
   declaration: build
+- name: build.jobs
+  record: internals.testing.conformance-timing
+  section: collection-protocol
+  declaration: build.jobs
 - name: build.target
   record: internals.projection.resolution
   section: identity
@@ -1552,6 +1556,18 @@ symbols:
   record: tool.packages.command-line
   section: version
   declaration: CARGO_INSTALL_ROOT
+- name: CARGO_MANIFEST_DIR
+  record: internals.build.toolchain-profiles
+  section: generated-artifacts
+  declaration: CARGO_MANIFEST_DIR
+- name: CARGO_MANIFEST_DIR
+  record: manual.changelog.unreleased
+  section: changes-2027-01-02
+  declaration: CARGO_MANIFEST_DIR
+- name: CARGO_MANIFEST_DIR
+  record: tool.packages.rust-dependencies
+  section: resolution
+  declaration: CARGO_MANIFEST_DIR
 - name: cargo_workspace.rs
   record: internals.projection.resolution
   section: resolution
@@ -6385,6 +6401,10 @@ symbols:
   record: tool.packages.command-line
   section: compilation-reuse
   declaration: LIBRARY_PATH
+- name: libterrane_program.rlib
+  record: internals.build.toolchain-profiles
+  section: generated-artifacts
+  declaration: libterrane_program.rlib
 - name: limit
   record: std.documents.typed-decoding
   section: positioned-yaml
@@ -7821,6 +7841,18 @@ symbols:
   record: internals.testing.conformance-timing
   section: compiler-phase-profiling
   declaration: ok
+- name: OLDPWD
+  record: internals.build.toolchain-profiles
+  section: generated-artifacts
+  declaration: OLDPWD
+- name: OLDPWD
+  record: manual.changelog.unreleased
+  section: changes-2027-01-02
+  declaration: OLDPWD
+- name: OLDPWD
+  record: tool.packages.rust-dependencies
+  section: resolution
+  declaration: OLDPWD
 - name: open-file
   record: std.filesystem
   section: compiler-synopsis
@@ -8952,6 +8984,18 @@ symbols:
   record: internals.projection.resolution
   section: public-paths
   declaration: public_surface
+- name: PWD
+  record: internals.build.toolchain-profiles
+  section: generated-artifacts
+  declaration: PWD
+- name: PWD
+  record: manual.changelog.unreleased
+  section: changes-2027-01-02
+  declaration: PWD
+- name: PWD
+  record: tool.packages.rust-dependencies
+  section: resolution
+  declaration: PWD
 - name: q
   record: lang.numerics.arithmetic
   section: integer-operators
@@ -10629,6 +10673,18 @@ symbols:
   record: lang.numerics.arithmetic-policies
   section: bounded-arithmetic
   declaration: shift-right
+- name: SHLVL
+  record: internals.build.toolchain-profiles
+  section: generated-artifacts
+  declaration: SHLVL
+- name: SHLVL
+  record: manual.changelog.unreleased
+  section: changes-2027-01-02
+  declaration: SHLVL
+- name: SHLVL
+  record: tool.packages.rust-dependencies
+  section: resolution
+  declaration: SHLVL
 - name: show
   record: lang.declarations.bindings
   section: declarations

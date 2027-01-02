@@ -44,15 +44,21 @@ documentation:
             from test workers. By default, at most two concurrent builds use up to eight
             Cargo jobs each. The drivers divide available CPUs between builds on smaller
             hosts, rounding down to at least one job, with one build on a single CPU.
-            `TERRANE_TEST_BUILDS` sets the maximum number of concurrent builds.
-            `CARGO_BUILD_JOBS` overrides the per-invocation job count, including discovery.
+            `TERRANE_TEST_BUILDS` sets the maximum number of concurrent builds. The drivers
+            export `CARGO_BUILD_JOBS` even for the calculated default, overriding Cargo's
+            configured `build.jobs`. Set `CARGO_BUILD_JOBS` explicitly to use a lower
+            per-invocation limit, including for discovery.
         - type: markdown
           markdown: >-
             Set `TERRANE_TEST_BUILD_JOBS` instead of `CARGO_BUILD_JOBS` to share a total job
             count across builds. Specify positive integers. The build limit cannot exceed
             the shared count. Each admitted build reserves its first job and Cargo borrows
             additional jobs from the same run-local jobserver. The outer Cargo build uses
-            the smaller of eight jobs and the shared count.
+            the smaller of eight jobs and the shared count. A disconnected build returns its
+            first job, but a killed Cargo process may leave borrowed jobs unavailable until
+            the next session. The driver warns at shutdown if tokens are missing. It cannot
+            safely replace them during the run because a surviving child may still hold
+            them.
         - type: markdown
           markdown: >-
             In either mode, admission precedes selection of a native cache directory so
