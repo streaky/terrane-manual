@@ -243,10 +243,15 @@ documentation:
             **Inspecting one project.** Run `terrane cache info --project` in a package
             directory or supply the directory or `package.toml` after `--project`. This
             accounts for regular files under `.trn/` without building the package. It
-            separates deliverables, rebuildable work, protected data, recognized legacy
-            files and unclassified files. Logical length and allocated blocks count hard
-            links once. Neither predicts free space exactly: directory metadata,
-            compression, shared extents and open files can affect it.
+            separates published artifacts, rebuildable work, protected data, recognized
+            legacy files and unclassified files. Inspection counts published files without
+            checking their fingerprints against today's inputs. For example, after a source
+            edit and a debug build, the release binary can still be from the previous
+            source. Build the selected profile before using its binary directly.
+
+            Logical length and allocated blocks count hard links once. Neither predicts free
+            space exactly: directory metadata, compression, shared extents and open files
+            can affect it.
 
             Unlike a normal build, project inspection, preview and cleanup do not follow
             symbolic links in the supplied path, including parent directories and the
@@ -277,15 +282,16 @@ documentation:
 
             In older `.trn/dependencies/` directories, cleanup recognizes hash-named
             projection, owner Rustdoc and oracle JSON only with a matching generated
-            workspace and recognizable contents. It leaves `owner-rustdoc-<hash>.identity`
-            sidecars without verifiable contents. Under `.trn/build/<hash>/` it keeps
-            `Cargo.toml` and `terrane-build.toml` as evidence of workspace ownership, along
-            with `Cargo.lock`. To remove those leftovers, first stop older tools, check that
-            the workspace is obsolete and preserve any files you need, then remove only the
-            verified leftovers by hand.
+            workspace and recognizable contents. The same checks apply to obsolete role-wide
+            `.artifact-identity` files in generated application and test workspaces. Cleanup
+            leaves `owner-rustdoc-<hash>.identity` sidecars without verifiable contents.
+            Under `.trn/build/<hash>/` it keeps `Cargo.toml` and `terrane-build.toml` as
+            evidence of workspace ownership, along with `Cargo.lock`. To remove those
+            leftovers, first stop older tools, check that the workspace is obsolete and
+            preserve any files you need, then remove only the verified leftovers by hand.
 
             Cleanup skips busy, linked, ambiguous and unrelated files. It does not
-            recursively delete directories. It preserves lockfiles, current artifacts,
+            recursively delete directories. It preserves lockfiles, all published profiles,
             inspection sources, projection history, local `projection.json`, generated
             consumer output, exports and nested packages. Empty directories and uncertain
             files may remain. In particular, older `.trn/packages/` may be your only offline

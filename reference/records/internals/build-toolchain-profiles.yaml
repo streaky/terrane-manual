@@ -176,7 +176,11 @@ documentation:
             [[tool.packages.command-line#shared-cache|Project cleanup]] can retire
             identified old generated sources and individual Cargo intermediates under the
             appropriate locks. A staged executable needs a matching published copy; a target
-            directory name or an old marker alone is not enough.
+            directory name or an old marker alone is not enough. Cleanup recognizes the
+            obsolete `.artifact-identity` at an application or test role root only with
+            matching generated manifests and exactly 64 lowercase hexadecimal digits. The
+            sysroot marker with the same name, per-artifact `.terrane-identity` files and
+            `artifacts/check-success` are not removal candidates.
     - id: native-artifact-kind
       title: Native artifact kind
       blocks:
