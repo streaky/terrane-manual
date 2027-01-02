@@ -218,6 +218,15 @@ documentation:
             package IDs. Both the public and hidden views also require matching execution
             inputs, Rustdoc version, arguments and format.
 
+            With an immutable registry resolution Terrane can remember the outcome of a
+            successful plan query, including a selection that requires private generation.
+            The frozen generated manifest and lock, resolved edges and archive locations,
+            effective configuration, execution environment, toolchain, containment, package,
+            library, target and visibility must still agree. This avoids planning the same
+            selection again. It does not infer selected units from the metadata union.
+            Missing or damaged records require a new plan. Target selection uses the same
+            effective configuration as the input fingerprint.
+
             A missing or ambiguous plan, a mutable source, a build script or a procedural
             macro in that plan cannot establish independent reuse. The ordinary manifest,
             lock, closure and workspace checks still apply in these cases. Reusing a
@@ -227,6 +236,22 @@ documentation:
             contained mixed graph. This affects only the leased intermediate directories. It
             neither makes the generated projection portable nor authorizes a document or
             proof hit.
+
+            A managed oracle first checks the asking workspace's own declaration or caller
+            answers. Within that role, a contained check may coalesce closed, non-expanding
+            type and trait assertions with equivalent Rust tokens. It can also consult a
+            bounded set of decisive results from other workspaces. This requires the same
+            proof graph, owner bindings, toolchain and environment. The generated manifest
+            and lock, Cargo's selected dependency targets, features and profiles, and the
+            contents of the selected library artifacts must match the current check. The
+            generated library itself must be empty. This comparison covers the observable
+            result of host code; matching package names or build directories cannot.
+
+            Changed or incomplete evidence sends those questions back to Rust. A failed
+            dependency check is an error, not a refuted bound. Inconclusive results remain
+            retryable. Only positive and negative decisions travel, never source locations,
+            diagnostics or project history. Calls, controls and questions with inferred
+            parameters still use only the workspace's own evidence.
 
             Cached Rustdoc documents carry the Cargo package identities of their external
             artifacts. Resolution restores these associations from each document, including

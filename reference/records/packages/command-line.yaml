@@ -190,12 +190,14 @@ documentation:
             does not import another project's aliases, expose its dependencies or change
             your lockfile.
 
-            Native trait and call checks can reuse compiled Rust dependencies across
-            compatible projects. Answers belong to the project that asked the question.
-            Declaration and caller answers occupy separate private entries in the user
-            cache. Either can expire without losing the other. A check with all answers
-            already known needs no probe build directory. Temporary checks do not keep a
-            Rust incremental history for each question. This does not change incremental
+            Terrane keeps separate private records of the Rust checks needed to declare a
+            dependency and those needed by your calls. When all the answers are already
+            known locally, no probe build directory is needed. For some trait bounds a
+            contained build can reuse another project's decision after Cargo checks that the
+            dependency inputs still match. Changed inputs or missing evidence can require
+            another check. Terrane can also reuse Cargo's plan for the same Rustdoc
+            selection. Collection can evict these records independently. Temporary checks do
+            not keep an incremental history for each question or change incremental
             compilation for your application or tests.
 
             Use a private local filesystem that supports advisory locks and atomic renames.

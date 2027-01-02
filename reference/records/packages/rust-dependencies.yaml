@@ -1467,12 +1467,15 @@ documentation:
 
             Verified HTTPS downloads and demand-filtered results stay local in
             `.trn/dependencies/projection.json`. The CLI and editor retain declaration and
-            caller proofs in separate private entries in the user cache. An evicted answer
-            can be checked again with the same offline inputs. Rustdoc records distinguish
-            owner and dependency views, Cargo package ID, crate and target, so two versions
-            of one crate can coexist. The cached document preserves the package identities
-            needed to resolve equal library names. Terrane removes the raw Rustdoc output
-            after publication.
+            caller proofs in separate private entries in the user cache. For a closed trait
+            assertion, a contained build can reuse a decisive answer from the same proof
+            context after checking the current dependency artifacts. This does not transfer
+            another project's declarations or diagnostics. An evicted answer can be checked
+            again with the same offline inputs. Rustdoc records distinguish owner and
+            dependency views, Cargo package ID, crate and target, so two versions of one
+            crate can coexist. The cached document preserves the package identities needed
+            to resolve equal library names. Terrane removes the raw Rustdoc output after
+            publication.
 
             A managed Rustdoc document can cross different project graphs when the pinned
             Cargo reports the same library compilation and dependencies for the selected
@@ -1481,6 +1484,7 @@ documentation:
             disqualify such a document. Features, target, profile, dependency edges, Cargo
             configuration, environment, toolchain and containment still matter. A document
             hit may require Cargo to plan the work, without generating the document again.
+            An identical selection on the same frozen registry graph can reuse its plan.
 
             Otherwise Terrane keeps the manifest, lock and resolved closure in the document
             identity and isolates workspace-sensitive results. A `registry+` or `sparse+`

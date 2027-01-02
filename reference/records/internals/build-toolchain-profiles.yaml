@@ -181,6 +181,14 @@ documentation:
             compiling. Dependencies remain available for reuse; the application and test
             build profiles are unchanged.
 
+            A private answer hit needs no Cargo directory. Reusing an answer from a
+            different workspace instead requires a current Cargo check. Terrane checks the
+            real misses together and uses the library target alone when every bound is a
+            candidate. Under the same lease it reads the dependency artifacts Cargo
+            selected, including fresh ones. A mounted library is read from its leased
+            directory, not the directory hidden by the mount. This extra I/O is the cost of
+            validating host-generated metadata without repeating every assertion.
+
             Buildable consumer tools keep their mutable host crate and target together in
             the locked tool entry, separate from a verified dependency's source tree. The
             provider's Cargo configuration still applies. The compiler opens a verified
