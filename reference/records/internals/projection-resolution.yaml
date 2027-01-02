@@ -223,6 +223,11 @@ documentation:
             lock, closure and workspace checks still apply in these cases. Reusing a
             document never reuses another graph's binding, admission, history or proof.
 
+            Cargo can still reuse the compilation of independent registry libraries inside a
+            contained mixed graph. This affects only the leased intermediate directories. It
+            neither makes the generated projection portable nor authorizes a document or
+            proof hit.
+
             Cached Rustdoc documents carry the Cargo package identities of their external
             artifacts. Resolution restores these associations from each document, including
             supplemental owners, before resolving ambiguous library names. The raw JSON from
